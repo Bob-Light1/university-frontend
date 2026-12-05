@@ -49,7 +49,7 @@ import {
 import { CloudUpload, Close } from '@mui/icons-material';
 
 import { AuthContext } from '../../context/AuthContext';
-import { DOCUMENT_ENUMS, getAccessibleTypes } from './DocumentShared';
+import { DOCUMENT_ENUMS, getAccessibleTypes } from './documentAccess';
 
 // ─── Validation schema ────────────────────────────────────────────────────────
 

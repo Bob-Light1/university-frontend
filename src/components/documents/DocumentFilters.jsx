@@ -21,7 +21,7 @@ import {
 } from '@mui/material';
 import { Search, FilterAltOff } from '@mui/icons-material';
 
-import { DOCUMENT_ENUMS, getAccessibleTypes } from './DocumentShared';
+import { DOCUMENT_ENUMS, getAccessibleTypes } from './documentAccess';
 
 // ─── Component ────────────────────────────────────────────────────────────────
 

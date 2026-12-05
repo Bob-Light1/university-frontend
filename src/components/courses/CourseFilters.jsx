@@ -25,7 +25,7 @@ import {
   IconButton,
 } from '@mui/material';
 import { Search, Clear, FilterList } from '@mui/icons-material';
-import { COURSE_ENUMS } from './CourseShared';
+import { COURSE_ENUMS } from './courseConstants';
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 

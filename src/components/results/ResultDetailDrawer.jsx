@@ -13,7 +13,6 @@
  *  onAuditCorrect   — async (id, { score, teacherRemarks, reason }) => void
  *  canPublish       — boolean (manager role)
  *  canAudit         — boolean (ADMIN/DIRECTOR)
- *  loading          — boolean
  */
 
 import {
@@ -32,8 +31,8 @@ import { Formik, Form } from 'formik';
 
 import {
   ResultStatusChip, EvalTypeChip, ScoreDisplay, GradeBandBadge,
-  SCORE_COLOR,
 } from './ResultShared';
+import { SCORE_COLOR } from './resultMeta';
 import { fDate, fDateTime } from '../../utils/dateFormat';
 
 // ─── Audit correction schema ──────────────────────────────────────────────────
@@ -68,7 +67,6 @@ const ResultDetailDrawer = ({
   onAuditCorrect,
   canPublish  = false,
   canAudit    = false,
-  loading     = false,
 }) => {
   const [showAudit, setShowAudit] = useState(false);
   const [actionLoading, setActionLoading] = useState(false);

@@ -14,7 +14,6 @@ import {
   TableContainer, TablePagination, TextField, FormControl,
   InputLabel, Select, MenuItem, Button, IconButton,
   InputAdornment, Avatar, Alert, Skeleton, Tooltip,
-  useTheme, useMediaQuery,
 } from '@mui/material';
 import {
   Search, FilterListOff, Business, Visibility,
@@ -103,8 +102,6 @@ const CampusCard = ({ campus: c, onView, t }) => (
 export default function DirectorCampuses() {
   const navigate = useNavigate();
   const { t }    = useAppTranslation(['admin', 'common']);
-  const theme    = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
   const [campuses,   setCampuses]   = useState([]);
   const [pagination, setPagination] = useState({ page: 1, limit: 20, total: 0 });

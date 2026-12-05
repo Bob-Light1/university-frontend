@@ -27,7 +27,7 @@
  * them through the `students` prop, which is wired to `onClassChange`.
  */
 
-import { useState, useMemo, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Dialog, DialogTitle, DialogContent, DialogActions,
   Button, Grid, TextField, MenuItem, Typography, Box,

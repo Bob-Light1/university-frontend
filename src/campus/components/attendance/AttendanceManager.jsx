@@ -51,7 +51,7 @@ import {
   reviewPostponement,
 } from '../../../services/scheduleService';
 import { getTeachers } from '../../../services/teacherService';
-import { fDate, fTime, fDateTime } from '../../../utils/dateFormat';
+import { fDate, fTime } from '../../../utils/dateFormat';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // MAIN COMPONENT
@@ -502,7 +502,6 @@ const TeacherAttendanceTab = () => {
       })
       .catch(() => setClasses([]))
       .finally(() => setClassesLoading(false));
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [campusId]);
 
   const selectClass = useCallback((classId) => {

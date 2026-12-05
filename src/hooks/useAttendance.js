@@ -19,9 +19,7 @@ import {
   getTeacherAttendanceCampusOverview,
   getSessionStudentAttendance,
   getMyStudentAttendance,
-  getMyStudentAttendanceStats,
   getMyTeacherAttendance,
-  getMyTeacherAttendanceStats,
   toggleStudentAttendance,
   toggleTeacherAttendance,
   justifyStudentAbsence,
@@ -81,7 +79,6 @@ const useAttendance = (mode = 'manager-student', contextParams = {}) => {
   const isRollCall = mode === 'teacher-rollcall';
 
   const [records,       setRecords]       = useState([]);
-  const [stats,         setStats]         = useState(null);
   const [backendSummary,setBackendSummary]= useState(null);
   const [loading,       setLoading]       = useState(false);
   const [error,         setError]         = useState(null);
@@ -224,7 +221,6 @@ const useAttendance = (mode = 'manager-student', contextParams = {}) => {
   return {
     // Data
     records,
-    stats,
     summary,
     backendSummary,
     loading,

@@ -77,7 +77,7 @@ const DEFAULT_CODE = '+237';
 const parsePhone = (fullValue) => {
   if (!fullValue) return { code: DEFAULT_CODE, local: '' };
 
-  const norm = fullValue.replace(/[\s()\-]/g, '');
+  const norm = fullValue.replace(/[\s()-]/g, '');
 
   for (const cc of SORTED_CODES) {
     if (norm.startsWith(cc.code)) {

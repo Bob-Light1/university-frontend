@@ -21,7 +21,8 @@ import { BRAND } from '../../../config/brand';
 
 import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+// Capitalized so ESLint 9 counts <Motion.div> as a use (see Reveal.jsx).
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import MenuIcon         from '@mui/icons-material/Menu';
 import CloseIcon        from '@mui/icons-material/Close';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
@@ -379,7 +380,7 @@ const Navbar = () => {
       <AnimatePresence>
         {mobileOpen && (
           <>
-            <motion.div
+            <Motion.div
               className="nav-mobile-overlay"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
@@ -387,7 +388,7 @@ const Navbar = () => {
               aria-hidden="true"
             />
 
-            <motion.div
+            <Motion.div
               id="mobile-nav-drawer"
               className="nav-mobile-drawer"
               initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
@@ -430,7 +431,7 @@ const Navbar = () => {
               }}>
                 © {new Date().getFullYear()} {BRAND.name}
               </p>
-            </motion.div>
+            </Motion.div>
           </>
         )}
       </AnimatePresence>

@@ -154,7 +154,7 @@ const ManageDepartment = ({ open, onClose, onDepartmentsUpdated }) => {
       );
       await fetchDepartments();
       onDepartmentsUpdated?.();
-    } catch (e) {
+    } catch {
       setErrorMsg('Failed to restore department');
     }
   };

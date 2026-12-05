@@ -39,7 +39,7 @@
  *    value is preserved and applied once the options list is populated.
  */
 
-import { useMemo, useCallback } from 'react';
+import { useMemo } from 'react';
 import {
   Dialog, DialogTitle, DialogContent, DialogActions,
   Button, Grid, TextField, MenuItem, Divider, Typography,

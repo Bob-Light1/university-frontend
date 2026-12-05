@@ -100,7 +100,7 @@ export default function MentorDashboard() {
       })
       .catch(() => setError('Failed to load dashboard. Please try again.'))
       .finally(() => setLoading(false));
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);
 
   if (loading) {
     return (

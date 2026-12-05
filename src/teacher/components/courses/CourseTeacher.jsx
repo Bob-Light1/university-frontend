@@ -55,8 +55,8 @@ import {
   CategoryChip,
   WorkloadSummary,
   CourseEmptyState,
-  COURSE_ENUMS,
 } from '../../../components/courses/CourseShared';
+import { COURSE_ENUMS } from '../../../components/courses/courseConstants';
 
 // ─── Course card ──────────────────────────────────────────────────────────────
 

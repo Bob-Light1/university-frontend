@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useContext } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
   Box, Typography, Tabs, Tab, Stack, Button,
   FormControl, InputLabel, Select, MenuItem,
@@ -6,7 +6,6 @@ import {
   Paper, CircularProgress, Tooltip, IconButton,
   Table, TableBody, TableCell, TableContainer,
   TableHead, TableRow, Snackbar,
-  useTheme,
 } from '@mui/material';
 import {
   CreditCard, Description, AssignmentInd, CalendarMonth,
@@ -14,7 +13,6 @@ import {
   People, School,
 } from '@mui/icons-material';
 
-import { AuthContext }                from '../../../context/AuthContext';
 import { startBatchPrintJob, listPrintJobs } from '../../../services/academicPrintService';
 import api                            from '../../../api/axiosInstance';
 
@@ -57,8 +55,6 @@ const currentMonday = () => {
 // ── Component ─────────────────────────────────────────────────────────────────
 
 const AcademicPrintPanel = () => {
-  const { user }  = useContext(AuthContext);
-  const theme     = useTheme();
 
   // ── Tab ────────────────────────────────────────────────────────────────────
   const [tab, setTab] = useState('STUDENT_CARD');
