@@ -3,7 +3,8 @@
  * @description Application component with shared deployment branding.
  */
 import Brand from './shared/Brand';
-import { BRAND } from '../config/brand';
+import { usePublicIdentity } from '../context/ShowcaseContext';
+import { roleHome } from '../config/roleHome';
 import { useEffect, useRef, useState }                   from 'react';
 import { Link, useNavigate, useLocation }   from 'react-router-dom';
 import { useFormik }                  from 'formik';
@@ -74,18 +75,6 @@ const USER_TYPES = [
   },
 ];
 
-// ── Redirect map ──────────────────────────────────────────────────────────────
-
-const REDIRECT_MAP = {
-  manager: (u) => `/campus/${u.id}`,
-  student: ()  => '/student',
-  teacher: ()  => '/teacher',
-  parent:  ()  => '/parent',
-  mentor:  ()  => '/mentor',
-  partner: ()  => '/partner',
-  staff:   ()  => '/staff',
-};
-
 // ── Admin theme ───────────────────────────────────────────────────────────────
 
 const ADMIN_GRADIENT = 'linear-gradient(135deg, #003285 0%, #2a629a 100%)';
@@ -118,6 +107,7 @@ export default function LoginPage({ variant = 'public' }) {
   const { login } = useAuth();
   const { t }     = useAppTranslation(['auth', 'common']);
   const { palette: { mode } } = useTheme();
+  const identity  = usePublicIdentity();
 
   const identifierInput = useRef(null);
   const roleButtons = useRef({});
@@ -164,8 +154,7 @@ export default function LoginPage({ variant = 'public' }) {
             { email: values.identifier.trim().toLowerCase(), password: values.password },
             'admin',
           );
-          const role = result?.data?.user?.role;
-          dest = role === 'DIRECTOR' ? '/director/dashboard' : '/admin/dashboard';
+          dest = roleHome(result?.data?.user) || '/admin/dashboard';
         } else {
           const credentials = {
             password: values.password,
@@ -173,7 +162,7 @@ export default function LoginPage({ variant = 'public' }) {
           };
           const result   = await login(credentials, userType);
           const userData = result.data.user;
-          dest = state?.from ?? (REDIRECT_MAP[userType]?.(userData) || '/');
+          dest = state?.from ?? (roleHome(userData) || '/');
         }
         setSnackbar({ open: true, message: t('login.welcomeBack'), severity: 'success' });
         setTimeout(() => navigate(dest, { replace: true }), 900);
@@ -271,7 +260,7 @@ export default function LoginPage({ variant = 'public' }) {
                 <Typography component="span" variant="body2" color="text.secondary" sx={{ lineHeight: 1.55, fontSize: '0.82rem' }}>{t(`login.roles.${value}.description`)}</Typography>
               </Box>;
             })}
-            <Box component={Link} to="/" aria-label={t('login.step1.backToHomeAria', { brand: BRAND.name })}
+            <Box component={Link} to="/" aria-label={identity.name ? t('login.step1.backToHomeAria', { brand: identity.name }) : t('login.step1.backToHome')}
               sx={{ p: 3, borderRadius: 3, border: '1px dashed', borderColor: 'divider', color: 'var(--muted)', textDecoration: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 1.5, '&:hover': { color: 'var(--ink)', bgcolor: 'action.hover' }, '&:focus-visible': { outline: '3px solid', outlineColor: 'primary.main', outlineOffset: 3 } }}>
               <HomeIcon /><Typography component="span" variant="body2">{t('login.step1.backToHome')}</Typography>
             </Box>
@@ -335,7 +324,7 @@ export default function LoginPage({ variant = 'public' }) {
                   </Box>
                 )}
 
-                <Typography variant="h2" fontWeight={900} gutterBottom><Brand /></Typography>
+                <Typography variant="h2" fontWeight={900} gutterBottom><Brand name={identity.name} product={identity.product} /></Typography>
 
                 {/* Adaptive tagline (public) or fixed (admin) */}
                 <Fade key={userType} in timeout={400}>

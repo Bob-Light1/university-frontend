@@ -3,6 +3,7 @@
  * @description Application component with shared deployment branding.
  */
 import Brand from '../../../components/shared/Brand';
+import { usePublicIdentity } from '../../../context/ShowcaseContext';
 /**
  * @file ActivateAccount.jsx
  * @description Public account-activation page.
@@ -38,6 +39,7 @@ export default function ActivateAccount() {
   const { token }  = useParams();
   const navigate   = useNavigate();
   const linkMode   = Boolean(token);
+  const identity   = usePublicIdentity();
 
   const [checking, setChecking]   = useState(linkMode);
   const [tokenValid, setTokenVal] = useState(!linkMode);
@@ -126,7 +128,7 @@ export default function ActivateAccount() {
     <CenterBox>
       <Paper elevation={3} sx={{ p: { xs: 3, sm: 4 }, width: '100%', maxWidth: 460 }}>
         <Stack spacing={1} alignItems="center" sx={{ mb: 2 }}>
-          <Brand />
+          <Brand name={identity.name} product={identity.product} />
           <CheckCircleOutline color="primary" sx={{ fontSize: 44 }} />
           <Typography variant="h5" fontWeight={700}>Activate your account</Typography>
           <Typography color="text.secondary" textAlign="center">

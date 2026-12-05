@@ -16,7 +16,8 @@
     "faq": "FAQ",
     "coursePreviews": "Anteprime dei corsi",
     "competition": "Concorso",
-    "applications": "Candidature"
+    "applications": "Candidature",
+    "showcase": "Pagina iniziale"
   },
   "dashboard": {
     "welcome": "Bentornato, {name}",
@@ -374,6 +375,86 @@
       "inscription": "Iscrizione",
       "tarifs": "Prezzi",
       "formations": "Programmi"
+    }
+  },
+  "showcase": {
+    "title": "Pagina iniziale pubblica",
+    "subtitle": "Ciò che visitatori, famiglie e partner vedono all'indirizzo dell'istituto. Solo un amministratore della piattaforma può modificarla, e ogni modifica viene registrata nel registro di audit.",
+    "lastSaved": "Ultimo salvataggio il {date} · revisione {revision}",
+    "neverSaved": "Impostazioni predefinite — mai modificate.",
+    "save": "Salva",
+    "saving": "Salvataggio…",
+    "discard": "Annulla le modifiche",
+    "saved": "Pagina iniziale salvata. I visitatori la vedranno entro circa 5 minuti.",
+    "saveError": "Impossibile salvare la pagina iniziale.",
+    "loadError": "Impossibile caricare le impostazioni della pagina iniziale.",
+    "retry": "Riprova",
+    "propagation": "Le modifiche salvate raggiungono i visitatori entro circa 5 minuti: la pagina è memorizzata nella cache per restare veloce per tutti.",
+    "conflict": "Qualcun altro ha salvato la pagina iniziale nel frattempo. Ricarica per vedere la sua versione: le modifiche non salvate andranno perse.",
+    "reload": "Ricarica",
+    "refused": "Alcune impostazioni sono state rifiutate:",
+    "mode": {
+      "title": "Presentazione",
+      "full": {
+        "label": "Vetrina completa",
+        "body": "La presentazione dell'istituto, con la discreta dicitura «Realizzato con {product}»."
+      },
+      "institution": {
+        "label": "Solo l'istituto",
+        "body": "La stessa presentazione, senza alcuna menzione della piattaforma."
+      },
+      "login": {
+        "label": "Solo accesso",
+        "body": "La pagina iniziale mostra soltanto l'accesso."
+      }
+    },
+    "sections": {
+      "title": "Sezioni",
+      "loginHint": "Le sezioni non vengono mostrate in modalità solo accesso.",
+      "figures": "Cifre chiave",
+      "benefits": "Cosa ci guadagnano le famiglie",
+      "roles": "Uno spazio per ciascuno",
+      "campuses": "Le nostre sedi",
+      "trust": "Riservatezza e sicurezza",
+      "faq": "Domande delle famiglie",
+      "closing": "Invito finale"
+    },
+    "figures": {
+      "students": "Studenti",
+      "teachers": "Docenti",
+      "campuses": "Sedi",
+      "hint": "Le cifre sono arrotondate per difetto e pubblicate solo oltre una soglia minima; al di sotto, la cifra non compare."
+    },
+    "texts": {
+      "title": "Testi personalizzati",
+      "summary": "Sostituisci la formulazione standard dell'apertura e dell'invito finale, lingua per lingua.",
+      "body": "Un campo vuoto mantiene il testo standard, tradotto in tutte le lingue. Una lingua senza testo proprio usa la lingua di riserva.",
+      "edit": "Modifica testi",
+      "none": "Nessun testo personalizzato: viene usata la formulazione standard.",
+      "count": "{count, plural, one {# testo} other {# testi}}",
+      "invalid": "Alcuni testi sono troppo lunghi. Accorciali per salvare.",
+      "defaultLocale": "Lingua di riserva",
+      "defaultLocaleHint": "Usata per una lingua senza testo proprio.",
+      "drawerTitle": "Testi personalizzati",
+      "locale": "Lingua",
+      "heroTitle": "Titolo di apertura",
+      "heroBody": "Testo di apertura",
+      "closingTitle": "Titolo dell'invito finale",
+      "closingBody": "Testo dell'invito finale",
+      "standard": "Vuoto: testo standard",
+      "counter": "{count}/{max}",
+      "tooLong": "Al massimo {max} caratteri.",
+      "done": "Fatto"
+    },
+    "preview": {
+      "title": "Anteprima",
+      "draft": "Bozza non salvata",
+      "locale": "Lingua",
+      "desktop": "Computer",
+      "mobile": "Mobile",
+      "frameTitle": "Anteprima della pagina iniziale pubblica",
+      "unavailable": "Impossibile generare l'anteprima.",
+      "fixErrors": "Correggi i testi segnalati per aggiornare l'anteprima."
     }
   }
 }

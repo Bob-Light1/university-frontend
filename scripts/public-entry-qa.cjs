@@ -1,12 +1,15 @@
 /**
  * @file public-entry-qa.cjs
  * @description Browser regression coverage for public navigation, themes and login.
+ * Runs against Vite alone: the public showcase read is answered locally in FULL
+ * mode (qa-showcase-stub.cjs), so every public section is on screen.
  */
 /* global require, process, console, __dirname, document, innerWidth, innerHeight, getComputedStyle, localStorage */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const puppeteer = require(process.env.QA_PUPPETEER || '../../backend/node_modules/puppeteer-core');
+const { showcasePayload, isShowcaseRead, respondShowcase, installShowcaseStub } = require('./qa-showcase-stub.cjs');
 const origin = process.env.HOME_QA_ORIGIN || 'http://127.0.0.1:5176';
 const out = process.env.ENTRY_QA_OUTPUT || '/tmp/public-entry-qa';
 fs.mkdirSync(out, { recursive: true });
@@ -21,6 +24,7 @@ const check = (ok, label) => { checks++; if (!ok) { failures.push(label); consol
   page.setDefaultTimeout(60000);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
+  const stub = await installShowcaseStub(page);
   await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
   await page.setViewport({width:390,height:900});
   await page.goto(origin,{waitUntil:'networkidle2'});
@@ -57,7 +61,7 @@ const check = (ok, label) => { checks++; if (!ok) { failures.push(label); consol
     if(getComputedStyle(login).backgroundColor==='rgba(0, 0, 0, 0)') issues.push('sign-in lacks button surface');
     const boxes=[...document.querySelectorAll('.product-nav-inner>.product-brand,.product-nav-controls>*')].filter(el=>el.checkVisibility()).map(el=>el.getBoundingClientRect());
     if(!boxes.every((a,i)=>boxes.every((b,j)=>i===j||a.right<=b.left+1||b.right<=a.left+1))) issues.push('header overlap');
-    for(const el of document.querySelectorAll('.product-login,.product-links>a,.product-lead,.product-feature p,.product-faq summary,.preview-slash,.preview-overline,.preview-bars small,.preview-record div>span,.preview-disclaimer,.product-preview-footnote,.product-feature-number,.product-availability,.product-role-list article>span,.product-footer p,.product-footer-bottom,.MuiInputLabel-root,.MuiFormHelperText-root,.MuiTab-root,.product-login-page .MuiTypography-root,.MuiDialog-root .MuiTypography-root,.MuiDialogActions-root button,button[type=submit]')) {
+    for(const el of document.querySelectorAll('.product-login,.product-links>a,.product-eyebrow,.product-lead,.product-hero-notes li,.product-feature p,.product-faq summary,.showcase-tabs [role=tab],.showcase-role-panel p,.showcase-role-panel li,.product-role-list p,.product-closing p,.product-footer p,.product-footer-bottom,.MuiInputLabel-root,.MuiFormHelperText-root,.MuiTab-root,.product-login-page .MuiTypography-root,.MuiDialog-root .MuiTypography-root,.MuiDialogActions-root button,button[type=submit]')) {
      if(el.checkVisibility()&&!el.closest('.Mui-disabled')&&contrast(el)<(parseFloat(getComputedStyle(el).fontSize)>=24?3:4.5)) issues.push(`text contrast: ${el.textContent.trim().slice(0,30)} (${contrast(el).toFixed(2)})`);
     }
     for(const el of document.querySelectorAll('.MuiOutlinedInput-notchedOutline')) {
@@ -92,25 +96,31 @@ const check = (ok, label) => { checks++; if (!ok) { failures.push(label); consol
   check(await page.$eval('#login-password',el=>el.type==='text'),'Password visibility control works');
   await page.click('#login-password ~ .MuiInputAdornment-root button');
   // Hold a synthetic login locally: loading/error presentation must not contact an API.
-  let pendingLogin;
-  const cors={'access-control-allow-origin':origin,'access-control-allow-headers':'content-type','access-control-allow-methods':'POST, OPTIONS'};
+  let pendingLogin,loginSeen;
+  const loginArrived=new Promise(resolve=>{loginSeen=resolve;});
+  // The sign-in sends credentials (rotating refresh cookie): the preflight must allow them.
+  const cors={'access-control-allow-origin':origin,'access-control-allow-credentials':'true','access-control-allow-headers':'content-type','access-control-allow-methods':'POST, OPTIONS'};
   const intercept=request=>{
-   if(request.method()==='OPTIONS') return request.respond({status:204,headers:cors});
-   if(request.method()==='POST') {pendingLogin=request;return;}
+   if(isShowcaseRead(request)) return respondShowcase(request,showcasePayload());
+   // Echo the requested headers: the client's header set is not this script's to restate.
+   if(request.method()==='OPTIONS') return request.respond({status:204,headers:{...cors,'access-control-allow-headers':request.headers()['access-control-request-headers']||'content-type'}});
+   if(request.method()==='POST') {pendingLogin=request;loginSeen();return;}
    return request.continue();
   };
-  await page.setRequestInterception(true);page.on('request',intercept);
+  page.off('request',stub);page.on('request',intercept);
   await page.click('button[type=submit]');await page.waitForSelector('button[type=submit]:disabled');
   for(const mode of ['light','dark']) {
    await theme(mode);await inspect(`Login pending/${mode}`);
    check(await page.$eval('#login-password',el=>el.disabled),'Pending login disables credential editing');
   }
+  // The POST follows its credentialed preflight: wait for it rather than assume it already left.
+  await Promise.race([loginArrived,new Promise(resolve=>setTimeout(resolve,10000))]);
   check(Boolean(pendingLogin),'Synthetic login request was intercepted');
   assert.ok(pendingLogin);
   await pendingLogin.respond({status:401,headers:cors,contentType:'application/json',body:JSON.stringify({message:'Synthetic QA sign-in failure'})});
   await page.waitForSelector('.MuiAlert-root');await page.waitForSelector('button[type=submit]:not(:disabled)');
   check(await page.$eval('.MuiAlert-root',el=>el.checkVisibility()),'Failed login displays themed feedback');
-  page.off('request',intercept);await page.setRequestInterception(false);
+  page.off('request',intercept);page.on('request',stub);
   await page.click('.MuiAlert-action button');
   for(const id of ['identifier','password']) {await page.focus(`#login-${id}`);await page.keyboard.down('Control');await page.keyboard.press('A');await page.keyboard.up('Control');await page.keyboard.press('Backspace');}
   await page.click('button[type=submit]');
@@ -180,7 +190,7 @@ const check = (ok, label) => { checks++; if (!ok) { failures.push(label); consol
   await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
   await page.emulateMediaFeatures([{name:'prefers-color-scheme',value:'light'}]);await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
   await theme('dark');await page.reload({waitUntil:'networkidle2'});
-  const peer=await browser.newPage();
+  const peer=await browser.newPage();await installShowcaseStub(peer);
   await peer.goto(`${origin}/login`,{waitUntil:'networkidle2'});await peer.waitForSelector('[data-login-role]');
   await page.bringToFront();await theme('light');await peer.bringToFront();
   check(await peer.waitForFunction(()=>document.documentElement.dataset.theme==='light',{timeout:3000}).then(()=>true).catch(()=>false),'Theme changes synchronize open Home/Login tabs');

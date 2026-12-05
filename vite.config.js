@@ -20,12 +20,19 @@ const htmlText = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&am
 export default defineConfig(({ mode }) => {
   const env = { ...loadEnv(mode, process.cwd(), 'VITE_'), ...process.env };
   const name = String(env.VITE_BRAND_NAME || '').trim() || 'Wewigo';
+  // Link previews (WhatsApp, Facebook…) never run JavaScript: the establishment
+  // name must be in the HTML itself when the deployment configures it.
+  const institution = String(env.VITE_INSTITUTION_NAME || '').trim();
+  const title = institution ? `${institution} — Digital campus` : `${name} — Academic management`;
+  const description = institution
+    ? `Results, timetables, payments and school life at ${institution}, in one secure space for students and families.`
+    : 'Academic operations, finances and campus teams in one connected workspace.';
   return {
   plugins: [react(), {
     name: 'deployment-brand-metadata',
     transformIndexHtml(html) {
-      return html.replace('<title>Wewigo</title>', `<title>${htmlText(name)} — Academic management</title>`)
-        .replace('</head>', `<meta name="description" content="Academic operations, finances and campus teams in one connected workspace."><meta property="og:title" content="${htmlText(name)} — Academic management"><meta property="og:description" content="Academic operations, finances and campus teams in one connected workspace."><meta property="og:type" content="website"></head>`);
+      return html.replace('<title>Wewigo</title>', `<title>${htmlText(title)}</title>`)
+        .replace('</head>', `<meta name="description" content="${htmlText(description)}"><meta property="og:title" content="${htmlText(title)}"><meta property="og:description" content="${htmlText(description)}"><meta property="og:type" content="website"></head>`);
     },
   }],
   define: {

@@ -23,6 +23,9 @@ export function resolveBrand(config = {}) {
   const salesEmail = /^[^\s@<>?&#]+@[^\s@<>?&#]+\.[^\s@<>?&#]+$/.test(email) ? email : '';
   return Object.freeze({
     name: String(config.VITE_BRAND_NAME || '').trim() || 'Wewigo',
+    // The client establishment, when the deployment names it at build time —
+    // used before the showcase answers and in link previews (no JS there).
+    institution: String(config.VITE_INSTITUTION_NAME || '').trim(),
     logo: publicUrl(config.VITE_BRAND_LOGO_URL, true),
     icon: publicUrl(config.VITE_BRAND_ICON_URL, true) || '/brand-icon.svg',
     salesHref: salesUrl || (salesEmail ? `mailto:${salesEmail}` : ''),

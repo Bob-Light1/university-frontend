@@ -532,7 +532,10 @@ const AppShell = ({ navItems: declaredItems = [], drawerLabel = '', pageTitle = 
       {/* Main content */}
       <Box
         component="main"
-        sx={{ flexGrow: 1, minHeight: '100vh', minWidth: 0, overflowX: 'hidden' }}
+        // `clip`, not `hidden`: hidden turns <main> into a scroll container that
+        // never scrolls (the window does), which silently disables every
+        // `position: sticky` inside a page — the exam timer, the showcase preview.
+        sx={{ flexGrow: 1, minHeight: '100vh', minWidth: 0, overflowX: 'clip' }}
       >
         <DrawerHeader />
         <Suspense fallback={<Loader />}>

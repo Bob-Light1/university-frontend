@@ -1,17 +1,24 @@
 /**
  * @file Footer.jsx
- * @description Single public footer with configured destinations and no placeholder actions.
+ * @description Single public footer. Its links follow the sections the
+ * showcase renders; "Powered by" and the sales link appear in FULL mode only,
+ * so an establishment that chose INSTITUTION or LOGIN never shows the platform.
  */
 import { useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Brand from '../../../components/shared/Brand';
 import { BRAND } from '../../../config/brand';
+import { SHOWCASE_MODE } from '../../../config/showcaseConstants';
+import { useShowcase } from '../../../context/ShowcaseContext';
+import { activeAnchors, enrollmentTarget, publicIdentity } from '../../components/home/showcaseModel';
+import { useOwnSpace } from '../../components/home/sections/SignInAction';
 import { useAppTranslation } from '../../../hooks/useAppTranslation';
 
-/** Keep applicant intake separate from product discovery. */
 export default function Footer() {
   const { t } = useAppTranslation('home');
   const navigate = useNavigate();
+  const { data, mode } = useShowcase();
+  const space = useOwnSpace();
   const activations = useRef([]);
   function openAdmin() {
     const now = performance.now();
@@ -21,11 +28,33 @@ export default function Footer() {
       navigate('/admin/login');
     }
   }
-  const portal = BRAND.portal;
+  const { name, product } = publicIdentity(data, mode);
+  const full = mode === SHOWCASE_MODE.FULL;
+  const enroll = enrollmentTarget(data);
+  const enrollHref = enroll?.href ?? (enroll?.choices ? '/#campuses' : null);
   return <footer className="product-footer">
     <div className="product-container">
-      <div className="product-footer-top"><div><button type="button" className="product-brand product-admin-shortcut" aria-label={`${BRAND.name} — ${t('adminShortcut')}`} onClick={openAdmin} onBlur={() => { activations.current = []; }}><Brand /></button><p>{t('footerBody')}</p></div><div className="product-footer-links"><a href="/#features">{t('features')}</a><a href="/#preview">{t('preview')}</a><Link to="/login">{t('login')}</Link><Link to="/contact">{t('contact')}</Link></div></div>
-      <div className="product-footer-bottom"><span>© {new Date().getFullYear()} {BRAND.name}</span><div>{BRAND.privacy && <a href={BRAND.privacy}>{t('privacy')}</a>}{BRAND.terms && <a href={BRAND.terms}>{t('terms')}</a>}{portal && <a data-testid="home-enrollment" href={portal}>{t('enrollment')} ↗</a>}</div></div>
+      <div className="product-footer-top">
+        <div>
+          <button type="button" className="product-brand product-admin-shortcut" aria-label={name ? `${name} — ${t('adminShortcut')}` : t('adminShortcut')} onClick={openAdmin} onBlur={() => { activations.current = []; }}><Brand name={name} product={product} /></button>
+          {mode && mode !== SHOWCASE_MODE.LOGIN && <p>{t('footerBody')}</p>}
+        </div>
+        <div className="product-footer-links">
+          {activeAnchors(data).map(({ id, label }) => <a key={id} href={`/#${id}`}>{t(label)}</a>)}
+          {space ? <Link to={space}>{t('mySpace')}</Link> : <Link to="/login">{t('login')}</Link>}
+          {full && BRAND.salesHref && <Link to="/contact">{t('contact')}</Link>}
+        </div>
+      </div>
+      <div className="product-footer-bottom">
+        <span>© {new Date().getFullYear()}{name && ` ${name}`}</span>
+        <div>
+          {BRAND.privacy && <a href={BRAND.privacy}>{t('privacy')}</a>}
+          {BRAND.terms && <a href={BRAND.terms}>{t('terms')}</a>}
+          {enrollHref && <a data-testid="home-enrollment" href={enrollHref}>{t('enrollment')} ↗</a>}
+          {full && data?.productName && <span className="product-powered" data-testid="home-powered-by">{t('poweredBy', { product: data.productName })}</span>}
+          {full && BRAND.salesHref && <a data-testid="home-sales" href={BRAND.salesHref}>{t('forInstitutions')}</a>}
+        </div>
+      </div>
     </div>
   </footer>;
 }
