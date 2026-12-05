@@ -240,7 +240,7 @@ const ParentDashboard = () => {
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
+    // Mount-only: `loading` starts true, nothing to reset before the request.
     getMyDashboard()
       .then(({ data }) => {
         if (!cancelled) setDashboard(data.data);

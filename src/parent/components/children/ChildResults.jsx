@@ -1,4 +1,5 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useMemo } from 'react';
+import useLoader from '../../../hooks/useLoader';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   Box, Typography, Paper, Stack, Chip, Avatar, CircularProgress,
@@ -82,17 +83,15 @@ const ChildHeader = ({ student, children, onSelect, onBack }) => {
 
 // ─── Main Component ───────────────────────────────────────────────────────────
 
+const NO_RESULTS = { results: [], total: 0 };
+
 const ChildResults = () => {
   const { studentId } = useParams();
   const navigate      = useNavigate();
 
   const [children, setChildren]       = useState([]);
-  const [results,  setResults]        = useState([]);
-  const [total,    setTotal]          = useState(0);
   const [page,     setPage]           = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
-  const [loading,  setLoading]        = useState(true);
-  const [error,    setError]          = useState(null);
   const [filters,  setFilters]        = useState({ academicYear: '', semester: '' });
 
   const student = children.find((c) => c._id === studentId);
@@ -105,25 +104,19 @@ const ChildResults = () => {
   }, []);
 
   // ── Fetch results when studentId / page / filters change ──────────────────
-  const fetchResults = useCallback(() => {
-    if (!studentId) return;
-    setLoading(true);
-    setError(null);
-    getChildResults(studentId, {
+  const loadResults = useMemo(() => (studentId ? () => getChildResults(studentId, {
       page:         page + 1,
       limit:        rowsPerPage,
       academicYear: filters.academicYear || undefined,
       semester:     filters.semester     || undefined,
     })
-      .then(({ data }) => {
-        setResults(data.data?.results ?? []);
-        setTotal(data.data?.total    ?? 0);
-      })
-      .catch((err) => setError(err.response?.data?.message || 'Failed to load results.'))
-      .finally(() => setLoading(false));
-  }, [studentId, page, rowsPerPage, filters]);
-
-  useEffect(() => { fetchResults(); }, [fetchResults]);
+      .then(({ data }) => ({
+        results: data.data?.results ?? [],
+        total:   data.data?.total   ?? 0,
+      })) : null), [studentId, page, rowsPerPage, filters]);
+  const { data: resultPage, loading, error: loadError } = useLoader(loadResults, NO_RESULTS);
+  const { results, total } = resultPage;
+  const error = loadError ? (loadError.response?.data?.message || 'Failed to load results.') : null;
 
   const handleSelect = (id) => navigate(`/parent/children/${id}/results`);
   const handleBack   = () => navigate('/parent');

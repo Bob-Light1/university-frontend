@@ -1,55 +1,40 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useCallback } from 'react';
+import useLoader from './useLoader';
+
+const NO_PAGE = { items: [], total: 0 };
 
 /**
  * Generic paginated-list hook.
  *
- * @param {(page: number) => Promise} fetcher  — stable callback (wrap in useCallback).
+ * @param {(page: number) => Promise} fetcher  — stable callback (wrap in useCallback);
+ *   a new identity means new filters, and the list starts again from page 1.
  *   Expected response shape: res.data?.data (array) + res.data?.pagination?.total (number).
  * @returns {{ items, total, page, setPage, loading, error, refresh }}
  */
 export default function usePaginatedList(fetcher) {
-  const [items,   setItems]   = useState([]);
-  const [total,   setTotal]   = useState(0);
-  const [page,    setPage]    = useState(1);
-  const [loading, setLoading] = useState(true);
-  const [error,   setError]   = useState(null);
-  const [tick,    setTick]    = useState(0);
+  const [page, setPage] = useState(1);
 
-  const fetcherRef = useRef(fetcher);
-  fetcherRef.current = fetcher;
+  // Back to page 1 when the filters change. Adjusted during render rather than
+  // in an effect, so the old page is never requested with the new filters.
+  const [pagedBy, setPagedBy] = useState({ fetcher });
+  if (pagedBy.fetcher !== fetcher) {
+    setPagedBy({ fetcher });
+    setPage(1);
+  }
 
-  // Reset to page 1 when fetcher reference changes (i.e. filters changed)
-  const prevFetcherRef = useRef(fetcher);
-  useEffect(() => {
-    if (prevFetcherRef.current !== fetcher) {
-      prevFetcherRef.current = fetcher;
-      setPage(1);
-    }
-  }, [fetcher]);
+  const load = useCallback(() => fetcher(page).then((res) => ({
+    items: res.data?.data ?? [],
+    total: res.data?.pagination?.total ?? 0,
+  })), [fetcher, page]);
+  const { data, loading, error, reload } = useLoader(load, NO_PAGE);
 
-  useEffect(() => {
-    let cancelled = false;
-    setLoading(true);
-    setError(null);
-
-    fetcherRef.current(page)
-      .then((res) => {
-        if (cancelled) return;
-        setItems(res.data?.data ?? []);
-        setTotal(res.data?.pagination?.total ?? 0);
-      })
-      .catch(() => {
-        if (cancelled) return;
-        setError('Failed to load data.');
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-
-    return () => { cancelled = true; };
-  }, [page, fetcher, tick]);
-
-  const refresh = useCallback(() => setTick((t) => t + 1), []);
-
-  return { items, total, page, setPage, loading, error, refresh };
+  return {
+    items: data.items,
+    total: data.total,
+    page,
+    setPage,
+    loading,
+    error: error ? 'Failed to load data.' : null,
+    refresh: reload,
+  };
 }

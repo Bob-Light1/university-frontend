@@ -167,6 +167,44 @@ const PartnerCard = ({ partner, onView, onEdit, onToggleStatus, onArchive, onRes
  *                                     has not wired the danger zone cannot show the button.
  * @param {Function} [onHardDelete]  - `(partner) => void`; opens the confirmation dialog.
  */
+// ─── Empty state ─────────────────────────────────────────────────────────────
+// Declared at module level: a component defined inside PartnerList would be a
+// new type on every render, remounting its subtree each time.
+
+const AddFirstPartner = ({ onOpenCreate }) => (onOpenCreate ? (
+  <Chip
+    icon={<Add fontSize="small" />}
+    label="Add your first partner"
+    onClick={onOpenCreate}
+    clickable
+    color="primary"
+    variant="outlined"
+    size="small"
+  />
+) : null);
+
+const EmptyRow = ({ onOpenCreate }) => (
+  <TableRow>
+    <TableCell colSpan={7} align="center" sx={{ py: 6 }}>
+      <Stack alignItems="center" spacing={1}>
+        <Typography variant="body2" color="text.secondary">
+          No partners found.
+        </Typography>
+        <AddFirstPartner onOpenCreate={onOpenCreate} />
+      </Stack>
+    </TableCell>
+  </TableRow>
+);
+
+const EmptyCards = ({ onOpenCreate }) => (
+  <Paper variant="outlined" sx={{ p: 5, borderRadius: 2, textAlign: 'center' }}>
+    <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+      No partners found.
+    </Typography>
+    <AddFirstPartner onOpenCreate={onOpenCreate} />
+  </Paper>
+);
+
 const PartnerList = ({
   partners, loading, pagination, onPageChange, onLimitChange,
   onView, onEdit, onToggleStatus, onArchive, onRestore,
@@ -175,50 +213,6 @@ const PartnerList = ({
   onHardDelete = () => {},
 }) => {
   const { page, limit, total } = pagination;
-
-  // ─── Empty state ───────────────────────────────────────────────────────────
-
-  const EmptyRow = () => (
-    <TableRow>
-      <TableCell colSpan={7} align="center" sx={{ py: 6 }}>
-        <Stack alignItems="center" spacing={1}>
-          <Typography variant="body2" color="text.secondary">
-            No partners found.
-          </Typography>
-          {onOpenCreate && (
-            <Chip
-              icon={<Add fontSize="small" />}
-              label="Add your first partner"
-              onClick={onOpenCreate}
-              clickable
-              color="primary"
-              variant="outlined"
-              size="small"
-            />
-          )}
-        </Stack>
-      </TableCell>
-    </TableRow>
-  );
-
-  const EmptyCards = () => (
-    <Paper variant="outlined" sx={{ p: 5, borderRadius: 2, textAlign: 'center' }}>
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
-        No partners found.
-      </Typography>
-      {onOpenCreate && (
-        <Chip
-          icon={<Add fontSize="small" />}
-          label="Add your first partner"
-          onClick={onOpenCreate}
-          clickable
-          color="primary"
-          variant="outlined"
-          size="small"
-        />
-      )}
-    </Paper>
-  );
 
   return (
     <Box>
@@ -241,7 +235,7 @@ const PartnerList = ({
               {loading ? (
                 Array.from({ length: 5 }).map((_, i) => <SkeletonRow key={i} />)
               ) : partners.length === 0 ? (
-                <EmptyRow />
+                <EmptyRow onOpenCreate={onOpenCreate} />
               ) : (
                 partners.map((partner) => {
                   const tierColor  = TIER_COLOR[partner.tier] ?? TIER_COLOR.silver;
@@ -381,7 +375,7 @@ const PartnerList = ({
             {Array.from({ length: 5 }).map((_, i) => <SkeletonCard key={i} />)}
           </Stack>
         ) : partners.length === 0 ? (
-          <EmptyCards />
+          <EmptyCards onOpenCreate={onOpenCreate} />
         ) : (
           <Stack spacing={1.5}>
             {partners.map((partner) => (

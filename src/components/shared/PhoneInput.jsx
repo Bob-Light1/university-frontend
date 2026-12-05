@@ -19,7 +19,7 @@
  * Le schéma Yup correspondant : yupPhone(true) depuis validationRules.js
  */
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   FormControl, InputLabel, OutlinedInput, InputAdornment,
   Select, MenuItem, FormHelperText, Typography, Stack, Divider,
@@ -114,14 +114,19 @@ export default function PhoneInput({
   disabled = false,
   size = 'medium',
 }) {
-  const [countryCode, setCountryCode] = useState(DEFAULT_CODE);
-  const [localNumber, setLocalNumber] = useState('');
+  const [countryCode, setCountryCode] = useState(() => parsePhone(value).code);
+  const [localNumber, setLocalNumber] = useState(() => parsePhone(value).local);
 
-  useEffect(() => {
+  // Re-split when the parent supplies a different value (form reset, record
+  // loaded). Adjusted during render, as React recommends for state derived
+  // from a prop, rather than in an effect that renders twice.
+  const [parsedValue, setParsedValue] = useState(value);
+  if (value !== parsedValue) {
     const { code, local } = parsePhone(value);
+    setParsedValue(value);
     setCountryCode(code);
     setLocalNumber(local);
-  }, [value]);
+  }
 
   const handleCodeChange = (newCode) => {
     setCountryCode(newCode);

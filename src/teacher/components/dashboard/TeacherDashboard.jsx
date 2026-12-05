@@ -167,7 +167,7 @@ export default function TeacherDashboard() {
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
+    // Mount-only: `loading` starts true, nothing to reset before the request.
     getTeacherDashboard()
       .then(({ data }) => { if (!cancelled) setDashboard(data.data); })
       .catch((err)     => { if (!cancelled) setError(err.response?.data?.message || 'Failed to load dashboard.'); })

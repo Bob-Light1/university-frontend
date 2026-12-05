@@ -94,7 +94,11 @@ const Navbar = () => {
   const navigate   = useNavigate();
   const location   = useLocation();
   const [scrolled,   setScrolled]   = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  // The mobile menu stays open only on the route it was opened from, so any
+  // navigation closes it without an effect.
+  const [menuOpenOn, setMenuOpenOn] = useState(null);
+  const mobileOpen    = menuOpenOn === location.pathname;
+  const setMobileOpen = (open) => setMenuOpenOn(open ? location.pathname : null);
 
   // Detect scroll — switch navbar visual state
   useEffect(() => {
@@ -103,9 +107,6 @@ const Navbar = () => {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  // Close mobile menu whenever the route changes
-  useEffect(() => { setMobileOpen(false); }, [location.pathname]);
 
   const isActive = (href) => location.pathname === href;
 
