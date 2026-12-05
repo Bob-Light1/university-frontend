@@ -5,8 +5,7 @@
 import { useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Brand from '../../../components/shared/Brand';
-import { BRAND, publicUrl } from '../../../config/brand';
-import { PORTAL_URL } from '../../../config/env';
+import { BRAND } from '../../../config/brand';
 import { useAppTranslation } from '../../../hooks/useAppTranslation';
 
 /** Keep applicant intake separate from product discovery. */
@@ -22,7 +21,7 @@ export default function Footer() {
       navigate('/admin/login');
     }
   }
-  const portal = publicUrl(PORTAL_URL);
+  const portal = BRAND.portal;
   return <footer className="product-footer">
     <div className="product-container">
       <div className="product-footer-top"><div><button type="button" className="product-brand product-admin-shortcut" aria-label={`${BRAND.name} — ${t('adminShortcut')}`} onClick={openAdmin} onBlur={() => { activations.current = []; }}><Brand /></button><p>{t('footerBody')}</p></div><div className="product-footer-links"><a href="/#features">{t('features')}</a><a href="/#preview">{t('preview')}</a><Link to="/login">{t('login')}</Link><Link to="/contact">{t('contact')}</Link></div></div>
