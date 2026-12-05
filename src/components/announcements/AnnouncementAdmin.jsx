@@ -249,8 +249,10 @@ function AnnouncementRow({
 
           {/* Edit */}
           <Tooltip title={canEdit ? t('action.edit') : t('action.editDisabled')}>
+            {/* The span lets the tooltip explain a disabled button, but it also
+                receives the tooltip's label — so the button names itself. */}
             <span>
-              <IconButton size="small" onClick={() => onEdit(announcement)} disabled={!canEdit}>
+              <IconButton size="small" aria-label={t('action.edit')} onClick={() => onEdit(announcement)} disabled={!canEdit}>
                 <Edit fontSize="small" />
               </IconButton>
             </span>
