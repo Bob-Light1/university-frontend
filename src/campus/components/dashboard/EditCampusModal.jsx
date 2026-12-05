@@ -38,7 +38,10 @@ export default function EditCampusModal({ open, handleClose, campusData, onUpdat
   const [imageError, setImageError] = React.useState('');
   const [previewUrl, setPreviewUrl] = React.useState(null);
   const [cloudinaryUrl, setCloudinaryUrl] = React.useState(null);
-  const { updateUser } = useAuth();
+  const { user, updateUser } = useAuth();
+  // The campus name is printed on official documents and shown publicly: only
+  // ADMIN / DIRECTOR may change it (backend allowlist on PUT /campus/:id).
+  const isManager = user?.role === 'CAMPUS_MANAGER';
 
   // Reset image state when modal opens with new campusData
   React.useEffect(() => {
@@ -115,7 +118,7 @@ export default function EditCampusModal({ open, handleClose, campusData, onUpdat
       setLoading(true);
       try {
         const payload = {
-          campus_name:  values.campus_name,
+          ...(!isManager && { campus_name: values.campus_name }),
           manager_name: values.manager_name,
           email:        values.email,
           ...(cloudinaryUrl && { campus_image: cloudinaryUrl }),
@@ -126,11 +129,15 @@ export default function EditCampusModal({ open, handleClose, campusData, onUpdat
         if (res.data.success) {
           const updated = res.data.data ?? res.data.updatedCampus ?? res.data;
           onUpdate(updated);
-          updateUser({
-            manager_name: updated.manager_name,
-            image_url:    updated.campus_image,
-            email:        updated.email,
-          });
+          // Only the campus manager's own session mirrors the campus identity;
+          // an ADMIN / DIRECTOR editing a campus must keep their own.
+          if (isManager) {
+            updateUser({
+              manager_name: updated.manager_name,
+              image_url:    updated.campus_image,
+              email:        updated.email,
+            });
+          }
           handleClose();
         }
       } catch (error) {
@@ -182,6 +189,7 @@ export default function EditCampusModal({ open, handleClose, campusData, onUpdat
 
             <TextField
               fullWidth name="campus_name" label="Campus Name"
+              disabled={isManager}
               value={formik.values.campus_name}
               onChange={formik.handleChange}
               error={formik.touched.campus_name && Boolean(formik.errors.campus_name)}
