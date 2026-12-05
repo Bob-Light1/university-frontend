@@ -17,7 +17,8 @@
     "coursePreviews": "Aperçus de cours",
     "competition": "Concours",
     "applications": "Candidatures",
-    "showcase": "Page d'accueil"
+    "showcase": "Page d'accueil",
+    "value": "Valeur délivrée"
   },
   "dashboard": {
     "welcome": "Bon retour, {name}",

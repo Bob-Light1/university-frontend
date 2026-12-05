@@ -17,7 +17,8 @@
     "coursePreviews": "コースプレビュー",
     "competition": "コンテスト",
     "applications": "申請",
-    "showcase": "ホームページ"
+    "showcase": "ホームページ",
+    "value": "提供価値"
   },
   "dashboard": {
     "welcome": "おかえりなさい、{name} さん",

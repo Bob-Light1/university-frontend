@@ -17,7 +17,8 @@
     "coursePreviews": "Course Previews",
     "competition": "Competition",
     "applications": "Applications",
-    "showcase": "Home page"
+    "showcase": "Home page",
+    "value": "Value delivered"
   },
   "dashboard": {
     "welcome": "Welcome back, {name}",

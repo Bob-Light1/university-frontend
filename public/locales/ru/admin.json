@@ -17,7 +17,8 @@
     "coursePreviews": "Превью курсов",
     "competition": "Конкурс",
     "applications": "Заявки",
-    "showcase": "Главная страница"
+    "showcase": "Главная страница",
+    "value": "Полученная ценность"
   },
   "dashboard": {
     "welcome": "С возвращением, {name}",

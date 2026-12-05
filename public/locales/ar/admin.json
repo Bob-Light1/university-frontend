@@ -17,7 +17,8 @@
     "coursePreviews": "معاينات الدورات",
     "competition": "المسابقة",
     "applications": "الطلبات",
-    "showcase": "الصفحة الرئيسية"
+    "showcase": "الصفحة الرئيسية",
+    "value": "القيمة المحققة"
   },
   "dashboard": {
     "welcome": "مرحبًا بعودتك، {name}",

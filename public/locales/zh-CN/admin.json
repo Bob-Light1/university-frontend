@@ -17,7 +17,8 @@
     "coursePreviews": "课程预览",
     "competition": "竞赛",
     "applications": "申请",
-    "showcase": "首页"
+    "showcase": "首页",
+    "value": "已交付价值"
   },
   "dashboard": {
     "welcome": "欢迎回来，{name}",

@@ -1,0 +1,111 @@
+{
+  "title": "提供価値",
+  "subtitle": "プラットフォームが{campus}のために行ったこと（自身の記録から集計）。",
+  "subtitleNoCampus": "プラットフォームがキャンパスのために行ったこと（自身の記録から集計）。",
+  "periodLabel": "期間",
+  "periods": {
+    "30d": "30日間",
+    "90d": "90日間",
+    "365d": "12か月"
+  },
+  "window": "{from}〜{to}（UTC）",
+  "change": "前の期間比 {change}",
+  "same": "前の期間と同じ",
+  "previousZero": "前の期間はゼロ",
+  "unused": "利用可能 — この期間は未使用です。",
+  "readOnly": "閲覧のみ",
+  "incomplete": "一部の数値は現在計測できませんでした。その他は完全です。少し後で再読み込みしてください。",
+  "notComparable": "まだ比較できません：前の期間の全体にわたってキャンパスが存在していませんでした。",
+  "empty": "このキャンパスのプランに計測対象のモジュールはありません。",
+  "method": "数値は表示期間におけるプラットフォーム自身の記録にもとづき、削除された項目は除外しています。推定値はありません。",
+  "error": "レポートを読み込めませんでした。",
+  "forbidden": "このレポートは別のキャンパスのものです。",
+  "retry": "再試行",
+  "campus": "キャンパス",
+  "noCampus": "キャンパスが見つかりません",
+  "summaryTitle": "提供価値",
+  "summarySubtitle": "直近{period}の計測値。",
+  "seeAll": "すべて表示",
+  "modules": {
+    "notification": "ご家庭との連絡",
+    "finance": "学費",
+    "result": "成績",
+    "student": "生徒の出欠",
+    "teacher": "教員の出欠",
+    "document": "書類",
+    "exam": "試験",
+    "gaet": "時間割",
+    "partner": "入学受付",
+    "announcement": "お知らせ"
+  },
+  "metrics": {
+    "familyNotifications": {
+      "label": "ご家庭に届いたメッセージ",
+      "hint": "生徒と保護者のスペースに届いた通知。"
+    },
+    "paymentReminders": {
+      "label": "支払いのリマインドと通知",
+      "hint": "届けられた学費のリマインドと支払い通知。"
+    },
+    "paymentsRecorded": {
+      "label": "記録された支払い",
+      "hint": "いずれも領収書を請求に応じて発行できます。"
+    },
+    "resultsPublished": {
+      "label": "公開された成績",
+      "hint": "生徒とご家庭に公開された成績。"
+    },
+    "studentAttendance": {
+      "label": "生徒の出欠記録",
+      "hint": "生徒について記録された出欠。"
+    },
+    "teacherAttendance": {
+      "label": "教員の出欠記録",
+      "hint": "教員について記録された出欠。"
+    },
+    "documentsCreated": {
+      "label": "作成された書類",
+      "hint": "作成、テンプレートから生成、または複製された書類。"
+    },
+    "documentsShared": {
+      "label": "共有された書類",
+      "hint": "発行された共有リンク。"
+    },
+    "documentsDownloaded": {
+      "label": "ダウンロード・印刷された書類",
+      "hint": "書類のダウンロードと印刷。"
+    },
+    "examsHeld": {
+      "label": "実施された試験",
+      "hint": "終了した試験。"
+    },
+    "examSubmissions": {
+      "label": "受け取った答案",
+      "hint": "オンラインで提出された答案。"
+    },
+    "timetablesPublished": {
+      "label": "公開された時間割",
+      "hint": "適用された自動生成の時間割。"
+    },
+    "sessionsScheduled": {
+      "label": "配置された授業",
+      "hint": "時間割ジェネレーターが配置した授業。"
+    },
+    "applicationsReceived": {
+      "label": "受け付けた出願",
+      "hint": "オンラインの事前登録（紹介を含む）。"
+    },
+    "enrollments": {
+      "label": "入学",
+      "hint": "入学した生徒になった出願。"
+    },
+    "announcementsPublished": {
+      "label": "公開されたお知らせ",
+      "hint": "キャンパスに配信されたお知らせ。"
+    },
+    "announcementReads": {
+      "label": "お知らせの閲覧",
+      "hint": "少なくともこの数：閲覧は1人につき1回と数えます。"
+    }
+  }
+}

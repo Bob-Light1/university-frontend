@@ -40,6 +40,7 @@ import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 import BadgeIcon              from '@mui/icons-material/Badge';
 import PsychologyIcon         from '@mui/icons-material/Psychology';
 import SettingsIcon           from '@mui/icons-material/Settings';
+import InsightsIcon           from '@mui/icons-material/Insights';
 import AppShell  from '../components/AppShell';
 import { useAuth } from '../hooks/useAuth';
 
@@ -59,6 +60,7 @@ export default function Campus() {
     // ── Always-visible top items ────────────────────────────────────────────
     { link: '/',                             label: 'Home',      icon: HomeIcon },
     { link: `/campus/${campusId}/dashboard`, label: 'Dashboard', icon: DashboardCustomizeIcon },
+    { link: `/campus/${campusId}/value`,     label: 'Value delivered', icon: InsightsIcon, space: 'value' },
 
     { type: 'divider', label: 'divider-top' },
 

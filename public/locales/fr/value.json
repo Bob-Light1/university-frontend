@@ -1,0 +1,111 @@
+{
+  "title": "Valeur délivrée",
+  "subtitle": "Ce que la plateforme a accompli pour {campus}, compté à partir de ses propres enregistrements.",
+  "subtitleNoCampus": "Ce que la plateforme a accompli pour le campus, compté à partir de ses propres enregistrements.",
+  "periodLabel": "Période",
+  "periods": {
+    "30d": "30 jours",
+    "90d": "90 jours",
+    "365d": "12 mois"
+  },
+  "window": "Du {from} au {to} (UTC).",
+  "change": "{change} par rapport aux {period} précédents",
+  "same": "Identique aux {period} précédents",
+  "previousZero": "Aucun sur la période précédente",
+  "unused": "Disponible — non utilisé sur cette période.",
+  "readOnly": "Lecture seule",
+  "incomplete": "Certains chiffres n'ont pas pu être mesurés pour l'instant ; les autres sont complets. Rechargez dans un moment.",
+  "notComparable": "Pas encore de comparaison : le campus n'existait pas pendant toute la période précédente.",
+  "empty": "Aucun module mesuré ne fait partie de l'offre de ce campus.",
+  "method": "Les chiffres proviennent des enregistrements de la plateforme sur la période affichée ; les éléments supprimés sont exclus. Rien n'est estimé.",
+  "error": "Le rapport n'a pas pu être chargé.",
+  "forbidden": "Ce rapport concerne un autre campus.",
+  "retry": "Réessayer",
+  "campus": "Campus",
+  "noCampus": "Aucun campus trouvé",
+  "summaryTitle": "Valeur délivrée",
+  "summarySubtitle": "Mesurée sur les {period} écoulés.",
+  "seeAll": "Tout voir",
+  "modules": {
+    "notification": "Communication avec les familles",
+    "finance": "Frais",
+    "result": "Résultats",
+    "student": "Présences des élèves",
+    "teacher": "Présences des enseignants",
+    "document": "Documents",
+    "exam": "Examens",
+    "gaet": "Emplois du temps",
+    "partner": "Admissions",
+    "announcement": "Annonces"
+  },
+  "metrics": {
+    "familyNotifications": {
+      "label": "Messages remis aux familles",
+      "hint": "Notifications remises aux élèves et aux parents dans leur espace."
+    },
+    "paymentReminders": {
+      "label": "Relances et avis de paiement",
+      "hint": "Relances de frais et avis de paiement remis."
+    },
+    "paymentsRecorded": {
+      "label": "Paiements enregistrés",
+      "hint": "Chacun avec un reçu disponible sur demande."
+    },
+    "resultsPublished": {
+      "label": "Résultats publiés",
+      "hint": "Notes rendues visibles aux élèves et aux familles."
+    },
+    "studentAttendance": {
+      "label": "Présences des élèves enregistrées",
+      "hint": "Relevés de présence saisis pour les élèves."
+    },
+    "teacherAttendance": {
+      "label": "Présences des enseignants enregistrées",
+      "hint": "Relevés de présence saisis pour les enseignants."
+    },
+    "documentsCreated": {
+      "label": "Documents produits",
+      "hint": "Créés, générés depuis un modèle ou dupliqués."
+    },
+    "documentsShared": {
+      "label": "Documents partagés",
+      "hint": "Liens de partage émis."
+    },
+    "documentsDownloaded": {
+      "label": "Documents téléchargés ou imprimés",
+      "hint": "Téléchargements et impressions de documents."
+    },
+    "examsHeld": {
+      "label": "Examens tenus",
+      "hint": "Sessions d'examen terminées."
+    },
+    "examSubmissions": {
+      "label": "Copies reçues",
+      "hint": "Copies remises en ligne."
+    },
+    "timetablesPublished": {
+      "label": "Emplois du temps publiés",
+      "hint": "Emplois du temps générés mis en application."
+    },
+    "sessionsScheduled": {
+      "label": "Séances planifiées",
+      "hint": "Séances placées par le générateur d'emplois du temps."
+    },
+    "applicationsReceived": {
+      "label": "Candidatures reçues",
+      "hint": "Préinscriptions en ligne, parrainages compris."
+    },
+    "enrollments": {
+      "label": "Inscriptions",
+      "hint": "Candidatures devenues des élèves inscrits."
+    },
+    "announcementsPublished": {
+      "label": "Annonces publiées",
+      "hint": "Annonces diffusées sur le campus."
+    },
+    "announcementReads": {
+      "label": "Lectures d'annonces",
+      "hint": "Au moins autant : une lecture est comptée une fois par personne."
+    }
+  }
+}
