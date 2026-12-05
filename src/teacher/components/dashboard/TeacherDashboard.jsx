@@ -30,6 +30,7 @@ import { getTeacherDashboard } from '../../../services/teacherService';
 import { IMAGE_BASE_URL } from '../../../config/env';
 import TeacherDashboardSkeleton from './TeacherDashboardSkeleton';
 import { fTime, fDateWeekday } from '../../../utils/dateFormat';
+import YourSpaceCard from '../../../components/shared/YourSpaceCard';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -304,6 +305,9 @@ export default function TeacherDashboard() {
           />
         </Box>
       </Paper>
+
+      {/* What this space offers — the entries the navigation shows. */}
+      <YourSpaceCard />
 
       {/* ── Pending roll-call alert ── */}
       {stats.pendingRollCallCount > 0 && (

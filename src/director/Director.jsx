@@ -14,11 +14,11 @@ import { useAppTranslation } from '../hooks/useAppTranslation';
 // Nav config — labels resolved through `t()` at render time (see Staff.jsx).
 const NAV_CONFIG = [
   { link: '/director/dashboard', tKey: 'common:nav.dashboard', icon: DashboardIcon },
-  { link: '/director/campuses',  tKey: 'nav.campuses',         icon: BusinessIcon  },
+  { link: '/director/campuses',  tKey: 'nav.campuses',         icon: BusinessIcon, space: 'campuses' },
 
   // ── AI workspace (Phase 3 — chat · search · analytics · advisors) ──
   { type: 'divider', label: 'divider-ai' },
-  { link: '/director/ai', tKey: 'nav.aiWorkspace', icon: AutoAwesomeIcon, accent: '#7b2ff7' },
+  { link: '/director/ai', tKey: 'nav.aiWorkspace', icon: AutoAwesomeIcon, accent: '#7b2ff7', space: 'ai' },
 ];
 
 export default function Director() {

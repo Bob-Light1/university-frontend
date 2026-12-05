@@ -27,6 +27,7 @@ import {
   TIER_COLOR, LEAD_STATUS_COLOR, COMMISSION_STATUS_COLOR,
   BRAND_ORANGE, BRAND_GRADIENT,
 } from '../../../theme/partnerTokens';
+import YourSpaceCard from '../../../components/shared/YourSpaceCard';
 
 // ─── KPI Card ─────────────────────────────────────────────────────────────────
 
@@ -227,6 +228,9 @@ export default function PartnerDashboard() {
           </Box>
         )}
       </Paper>
+
+      {/* What this space offers — the entries the navigation shows. */}
+      <YourSpaceCard />
 
       {/* ── KPI Cards ──────────────────────────────────────────────────────────── */}
       <Grid container spacing={2} sx={{ mb: 3 }}>

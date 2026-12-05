@@ -27,6 +27,7 @@ import { getMentorDashboard, getMyProfile } from '../../../services/mentorServic
 import { IMAGE_BASE_URL } from '../../../config/env';
 import FeatureGate from '../../../components/shared/FeatureGate';
 import { mentorPrimary } from '../../../theme/mentorTokens';
+import YourSpaceCard from '../../../components/shared/YourSpaceCard';
 
 // ─── Theme tokens ─────────────────────────────────────────────────────────────
 
@@ -162,6 +163,9 @@ export default function MentorDashboard() {
           </Box>
         </Stack>
       </Paper>
+
+      {/* What this space offers — the entries the navigation shows. */}
+      <YourSpaceCard />
 
       {/* ── KPI strip ── */}
       <Grid container spacing={2} sx={{ mb: 3 }}>

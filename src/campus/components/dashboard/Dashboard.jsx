@@ -42,6 +42,7 @@ import api from '../../../api/axiosInstance';
 import { IMAGE_BASE_URL } from '../../../config/env';
 import EditCampusModal from './EditCampusModal';
 import { useEntitlement, isVisibleState } from '../../../hooks/useFeature';
+import YourSpaceCard from '../../../components/shared/YourSpaceCard';
 
 // ─── Status chip color map ────────────────────────────────────────────────────
 
@@ -250,6 +251,9 @@ export default function CampusDashboard() {
           </IconButton>
         </Tooltip>
       </Stack>
+
+      {/* What this space offers — the entries the navigation shows. */}
+      <YourSpaceCard />
 
       <Grid container spacing={3}>
 

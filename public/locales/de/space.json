@@ -1,0 +1,141 @@
+{
+  "title": "Ihr Bereich",
+  "subtitle": "Alles, was Sie hier tun können, an einem Ort.",
+  "show": "Anzeigen",
+  "hide": "Einklappen",
+  "items": {
+    "results": {
+      "title": "Noten",
+      "body": "Noten, Durchschnitte und Zeugnisse, veröffentlicht für Schüler und Familien.",
+      "parent": "Die Noten und Durchschnitte Ihrer Kinder, sobald sie veröffentlicht sind.",
+      "student": "Ihre Noten und Durchschnitte, sobald sie veröffentlicht sind.",
+      "teacher": "Erfassen Sie die Noten Ihrer Klassen und verfolgen Sie deren Durchschnitte."
+    },
+    "attendance": {
+      "title": "Anwesenheit",
+      "body": "Anwesenheitskontrollen und Verlauf.",
+      "parent": "Fehlzeiten und Verspätungen Ihrer Kinder.",
+      "student": "Ihre Anwesenheitsübersicht.",
+      "teacher": "Erfassen Sie die Anwesenheit in Ihren Klassen."
+    },
+    "schedule": {
+      "title": "Stundenplan",
+      "body": "Unterricht, Räume und Zeiten, Woche für Woche.",
+      "parent": "Der Wochenstundenplan Ihrer Kinder.",
+      "student": "Ihr Wochenstundenplan: Unterricht, Räume und Zeiten.",
+      "teacher": "Ihr Unterrichtsplan, Woche für Woche."
+    },
+    "transcripts": {
+      "title": "Zeugnisse",
+      "body": "Zeugnisse und Notenübersichten.",
+      "parent": "Die Zeugnisse Ihrer Kinder, Abschnitt für Abschnitt."
+    },
+    "examination": {
+      "title": "Prüfungen",
+      "body": "Prüfungssitzungen, Arbeiten und Korrektur.",
+      "student": "Ihre Online-Prüfungen und deren Ergebnisse.",
+      "teacher": "Erstellen, durchführen und korrigieren Sie Ihre Prüfungen."
+    },
+    "courses": {
+      "title": "Kurse",
+      "body": "Kursmaterialien und Lehrpläne.",
+      "student": "Ihre Kursmaterialien.",
+      "teacher": "Ihre Kursmaterialien, mit Ihren Klassen geteilt."
+    },
+    "documents": {
+      "title": "Dokumente",
+      "body": "Offizielle Dokumente, Bescheinigungen und Vorlagen.",
+      "student": "Ihre Bescheinigungen und Schuldokumente.",
+      "teacher": "Ihre Dokumente und die mit Ihnen geteilten."
+    },
+    "finance": {
+      "title": "Gebühren und Zahlungen",
+      "body": "Gebühren, Zahlungen, Quittungen und Ausgaben.",
+      "student": "Ihre Gebühren, Zahlungen und Fälligkeiten."
+    },
+    "kit": {
+      "title": "Empfehlungs-Kit",
+      "body": "Ihr Empfehlungslink und QR-Code, bereit zum Teilen."
+    },
+    "leads": {
+      "title": "Meine Empfehlungen",
+      "body": "Die von Ihnen vermittelten Bewerbungen und ihr jeweiliger Stand."
+    },
+    "commissions": {
+      "title": "Provisionen",
+      "body": "Mit Ihren Empfehlungen verdiente Provisionen."
+    },
+    "notifications": {
+      "title": "Benachrichtigungen",
+      "body": "Nachrichten der Einrichtung."
+    },
+    "students": {
+      "title": "Schüler",
+      "body": "Schülerakten, Einschreibungen und Konten."
+    },
+    "teachers": {
+      "title": "Lehrkräfte",
+      "body": "Akten und Zuweisungen der Lehrkräfte."
+    },
+    "parents": {
+      "title": "Eltern",
+      "body": "Elternkonten und die betreuten Kinder."
+    },
+    "classes": {
+      "title": "Klassen",
+      "body": "Klassen, Stufen und ihre Schüler."
+    },
+    "subjects": {
+      "title": "Fächer",
+      "body": "Fächer, Gewichtungen und Fachbereiche."
+    },
+    "gaet": {
+      "title": "Automatische Stundenpläne",
+      "body": "Aus Ihren Vorgaben erzeugte Stundenpläne, ohne Konflikte."
+    },
+    "partners": {
+      "title": "Partner",
+      "body": "Empfehlungspartner, ihre Bewerbungen und Provisionen."
+    },
+    "staff": {
+      "title": "Personal",
+      "body": "Mitarbeitende und ihre Berechtigungen."
+    },
+    "mentors": {
+      "title": "Mentoren",
+      "body": "Mentoren und die von ihnen begleiteten Schüler."
+    },
+    "mentees": {
+      "title": "Meine Schüler",
+      "body": "Die Schüler, die Sie begleiten."
+    },
+    "ai": {
+      "title": "KI-Assistent",
+      "body": "Antworten auf Grundlage der Dokumente und Zahlen Ihrer Einrichtung."
+    },
+    "announcements": {
+      "title": "Mitteilungen",
+      "body": "Mitteilungen an Schüler, Familien und Personal."
+    },
+    "deliveryLog": {
+      "title": "Versandprotokoll",
+      "body": "Was an wen gesendet wurde und ob es angekommen ist."
+    },
+    "settings": {
+      "title": "Einstellungen",
+      "body": "Standort-Präferenzen, Sprachen und Formate."
+    },
+    "print": {
+      "title": "Druck",
+      "body": "Sammeldruck von Zeugnissen und Schuldokumenten."
+    },
+    "campuses": {
+      "title": "Standorte",
+      "body": "Alle Standorte der Einrichtung im Überblick."
+    },
+    "value": {
+      "title": "Erbrachter Nutzen",
+      "body": "Was die Plattform für den Standort geleistet hat, Zeitraum für Zeitraum gemessen."
+    }
+  }
+}

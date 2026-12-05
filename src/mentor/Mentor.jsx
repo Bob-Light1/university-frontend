@@ -21,11 +21,11 @@ import AppShell from '../components/AppShell';
 const navItems = [
   { link: '/',                    label: 'Home',           icon: HomeIcon },
   { link: '/mentor',              label: 'Dashboard',      icon: DashboardIcon },
-  { link: '/mentor/students',     label: 'My Students',    icon: GroupIcon },
-  { link: '/mentor/results',      label: 'Results',        icon: AssessmentIcon,   feature: 'result' },
-  { link: '/mentor/attendance',   label: 'Attendance',     icon: ChecklistIcon },
-  { link: '/mentor/courses',      label: 'Courses',        icon: MenuBookIcon,     feature: 'course' },
-  { link: '/mentor/notification', label: 'Announcements',  icon: NotificationsIcon, feature: 'announcement' },
+  { link: '/mentor/students',     label: 'My Students',    icon: GroupIcon, space: 'mentees' },
+  { link: '/mentor/results',      label: 'Results',        icon: AssessmentIcon,   feature: 'result', space: 'results' },
+  { link: '/mentor/attendance',   label: 'Attendance',     icon: ChecklistIcon, space: 'attendance' },
+  { link: '/mentor/courses',      label: 'Courses',        icon: MenuBookIcon,     feature: 'course', space: 'courses' },
+  { link: '/mentor/notification', label: 'Announcements',  icon: NotificationsIcon, feature: 'announcement', space: 'announcements' },
 ];
 
 export default function Mentor() {

@@ -66,9 +66,9 @@ export default function Campus() {
     {
       type: 'group', label: 'People', icon: GroupIcon,
       items: [
-        { link: `/campus/${campusId}/students`, label: 'Students', icon: GroupIcon,          feature: 'student' },
-        { link: `/campus/${campusId}/teachers`, label: 'Teachers', icon: RecordVoiceOverIcon, feature: 'teacher' },
-        { link: `/campus/${campusId}/parents`,  label: 'Parents',  icon: FamilyRestroomIcon,  feature: 'parent' },
+        { link: `/campus/${campusId}/students`, label: 'Students', icon: GroupIcon,          feature: 'student', space: 'students' },
+        { link: `/campus/${campusId}/teachers`, label: 'Teachers', icon: RecordVoiceOverIcon, feature: 'teacher', space: 'teachers' },
+        { link: `/campus/${campusId}/parents`,  label: 'Parents',  icon: FamilyRestroomIcon,  feature: 'parent', space: 'parents' },
       ],
     },
 
@@ -76,11 +76,11 @@ export default function Campus() {
     {
       type: 'group', label: 'Academic', icon: LibraryBooksIcon,
       items: [
-        { link: `/campus/${campusId}/classes`,       label: 'Classes',    icon: LibraryBooksIcon, feature: 'class' },
-        { link: `/campus/${campusId}/subjects`,      label: 'Subjects',   icon: SubjectIcon,      feature: 'subject' },
-        { link: `/campus/${campusId}/schedule`,      label: 'Schedule',   icon: EventNoteIcon },
-        { link: `/campus/${campusId}/schedule-gaet`, label: 'GAET',       icon: AutoAwesomeIcon,  feature: 'gaet' },
-        { link: `/campus/${campusId}/attendance`,    label: 'Attendance', icon: ChecklistRtlIcon },
+        { link: `/campus/${campusId}/classes`,       label: 'Classes',    icon: LibraryBooksIcon, feature: 'class', space: 'classes' },
+        { link: `/campus/${campusId}/subjects`,      label: 'Subjects',   icon: SubjectIcon,      feature: 'subject', space: 'subjects' },
+        { link: `/campus/${campusId}/schedule`,      label: 'Schedule',   icon: EventNoteIcon, space: 'schedule' },
+        { link: `/campus/${campusId}/schedule-gaet`, label: 'GAET',       icon: AutoAwesomeIcon,  feature: 'gaet', space: 'gaet' },
+        { link: `/campus/${campusId}/attendance`,    label: 'Attendance', icon: ChecklistRtlIcon, space: 'attendance' },
       ],
     },
 
@@ -88,8 +88,8 @@ export default function Campus() {
     {
       type: 'group', label: 'Evaluation', icon: AssessmentIcon,
       items: [
-        { link: `/campus/${campusId}/examination`, label: 'Examination', icon: ExplicitIcon,   feature: 'exam' },
-        { link: `/campus/${campusId}/results`,     label: 'Results',     icon: AssessmentIcon, feature: 'result' },
+        { link: `/campus/${campusId}/examination`, label: 'Examination', icon: ExplicitIcon,   feature: 'exam', space: 'examination' },
+        { link: `/campus/${campusId}/results`,     label: 'Results',     icon: AssessmentIcon, feature: 'result', space: 'results' },
       ],
     },
 
@@ -97,9 +97,9 @@ export default function Campus() {
     {
       type: 'group', label: 'Resources', icon: MenuBookIcon,
       items: [
-        { link: `/campus/${campusId}/courses`,   label: 'Courses',   icon: MenuBookIcon,    feature: 'course' },
-        { link: `/campus/${campusId}/documents`, label: 'Documents', icon: DescriptionIcon, feature: 'document' },
-        { link: `/campus/${campusId}/print`,     label: 'Print',     icon: PrintIcon,       feature: 'academic-print' },
+        { link: `/campus/${campusId}/courses`,   label: 'Courses',   icon: MenuBookIcon,    feature: 'course', space: 'courses' },
+        { link: `/campus/${campusId}/documents`, label: 'Documents', icon: DescriptionIcon, feature: 'document', space: 'documents' },
+        { link: `/campus/${campusId}/print`,     label: 'Print',     icon: PrintIcon,       feature: 'academic-print', space: 'print' },
       ],
     },
 
@@ -107,8 +107,8 @@ export default function Campus() {
     {
       type: 'group', label: 'Business', icon: HandshakeIcon,
       items: [
-        { link: `/campus/${campusId}/partners`, label: 'Partners', icon: HandshakeIcon,             feature: 'partner' },
-        { link: `/campus/${campusId}/finance`,  label: 'Finance',  icon: AccountBalanceWalletIcon, feature: 'finance' },
+        { link: `/campus/${campusId}/partners`, label: 'Partners', icon: HandshakeIcon,             feature: 'partner', space: 'partners' },
+        { link: `/campus/${campusId}/finance`,  label: 'Finance',  icon: AccountBalanceWalletIcon, feature: 'finance', space: 'finance' },
       ],
     },
 
@@ -116,24 +116,24 @@ export default function Campus() {
     {
       type: 'group', label: 'Personnel', icon: BadgeIcon,
       items: [
-        { link: `/campus/${campusId}/staff`,   label: 'Staff',   icon: BadgeIcon,      feature: 'staff' },
-        { link: `/campus/${campusId}/mentors`, label: 'Mentors', icon: PsychologyIcon, feature: 'mentor' },
+        { link: `/campus/${campusId}/staff`,   label: 'Staff',   icon: BadgeIcon,      feature: 'staff', space: 'staff' },
+        { link: `/campus/${campusId}/mentors`, label: 'Mentors', icon: PsychologyIcon, feature: 'mentor', space: 'mentors' },
       ],
     },
 
     // ── Announcements & notification delivery log ───────────────────────────
     // ── AI Assistant (Phase 3 — chat · search · analytics · advisors) ───────
     { type: 'divider', label: 'divider-ai' },
-    { link: `/campus/${campusId}/ai`, label: 'AI Assistant', icon: AutoAwesomeIcon, accent: '#7b2ff7', feature: 'ai' },
+    { link: `/campus/${campusId}/ai`, label: 'AI Assistant', icon: AutoAwesomeIcon, accent: '#7b2ff7', feature: 'ai', space: 'ai' },
 
     // ── Announcements & notification delivery log ───────────────────────────
     { type: 'divider', label: 'divider-announcements' },
-    { link: `/campus/${campusId}/notification`,     label: 'Announcements', icon: CampaignIcon,      feature: 'announcement' },
-    { link: `/campus/${campusId}/notification-log`, label: 'Delivery Log',  icon: MarkEmailReadIcon, feature: 'notification' },
+    { link: `/campus/${campusId}/notification`,     label: 'Announcements', icon: CampaignIcon,      feature: 'announcement', space: 'announcements' },
+    { link: `/campus/${campusId}/notification-log`, label: 'Delivery Log',  icon: MarkEmailReadIcon, feature: 'notification', space: 'deliveryLog' },
 
     // ── Always-visible bottom item ──────────────────────────────────────────
     { type: 'divider', label: 'divider-settings' },
-    { link: `/campus/${campusId}/settings`, label: 'Settings', icon: SettingsIcon, feature: 'settings' },
+    { link: `/campus/${campusId}/settings`, label: 'Settings', icon: SettingsIcon, feature: 'settings', space: 'settings' },
   ];
 
   return (

@@ -1,0 +1,141 @@
+{
+  "title": "O seu espaço",
+  "subtitle": "Tudo o que pode fazer aqui, num só lugar.",
+  "show": "Mostrar",
+  "hide": "Recolher",
+  "items": {
+    "results": {
+      "title": "Resultados",
+      "body": "Notas, médias e boletins, publicados para alunos e famílias.",
+      "parent": "As notas e médias dos seus filhos, assim que são publicadas.",
+      "student": "As suas notas e médias, assim que são publicadas.",
+      "teacher": "Registe as notas das suas turmas e acompanhe as médias."
+    },
+    "attendance": {
+      "title": "Assiduidade",
+      "body": "Chamadas e histórico de assiduidade.",
+      "parent": "As faltas e atrasos dos seus filhos.",
+      "student": "O seu registo de assiduidade.",
+      "teacher": "Faça a chamada nas suas turmas."
+    },
+    "schedule": {
+      "title": "Horário",
+      "body": "Aulas, salas e horas, semana a semana.",
+      "parent": "O horário semanal dos seus filhos.",
+      "student": "O seu horário semanal: aulas, salas e horas.",
+      "teacher": "O seu horário letivo, semana a semana."
+    },
+    "transcripts": {
+      "title": "Boletins",
+      "body": "Boletins e registos de notas.",
+      "parent": "Os boletins dos seus filhos, período a período."
+    },
+    "examination": {
+      "title": "Exames",
+      "body": "Sessões de exame, provas e correção.",
+      "student": "Os seus exames online e respetivos resultados.",
+      "teacher": "Crie, aplique e corrija os seus exames."
+    },
+    "courses": {
+      "title": "Cursos",
+      "body": "Materiais e programas dos cursos.",
+      "student": "Os seus materiais de curso.",
+      "teacher": "Os seus materiais de curso, partilhados com as suas turmas."
+    },
+    "documents": {
+      "title": "Documentos",
+      "body": "Documentos oficiais, certificados e modelos.",
+      "student": "Os seus certificados e documentos escolares.",
+      "teacher": "Os seus documentos e os partilhados consigo."
+    },
+    "finance": {
+      "title": "Propinas e pagamentos",
+      "body": "Propinas, pagamentos, recibos e despesas.",
+      "student": "As suas propinas, pagamentos e prazos."
+    },
+    "kit": {
+      "title": "Kit de recomendação",
+      "body": "A sua ligação de recomendação e o código QR, prontos a partilhar."
+    },
+    "leads": {
+      "title": "As minhas recomendações",
+      "body": "As candidaturas que trouxe e o ponto em que cada uma está."
+    },
+    "commissions": {
+      "title": "Comissões",
+      "body": "As comissões obtidas com as suas recomendações."
+    },
+    "notifications": {
+      "title": "Notificações",
+      "body": "As mensagens do estabelecimento."
+    },
+    "students": {
+      "title": "Alunos",
+      "body": "Fichas, matrículas e contas dos alunos."
+    },
+    "teachers": {
+      "title": "Professores",
+      "body": "Fichas e atribuições dos professores."
+    },
+    "parents": {
+      "title": "Encarregados de educação",
+      "body": "Contas dos encarregados e os educandos que acompanham."
+    },
+    "classes": {
+      "title": "Turmas",
+      "body": "Turmas, níveis e os respetivos alunos."
+    },
+    "subjects": {
+      "title": "Disciplinas",
+      "body": "Disciplinas, coeficientes e departamentos."
+    },
+    "gaet": {
+      "title": "Horários automáticos",
+      "body": "Horários gerados a partir das suas restrições, sem conflitos."
+    },
+    "partners": {
+      "title": "Parceiros",
+      "body": "Parceiros de recomendação, as suas candidaturas e comissões."
+    },
+    "staff": {
+      "title": "Pessoal",
+      "body": "Membros do pessoal e as respetivas permissões."
+    },
+    "mentors": {
+      "title": "Mentores",
+      "body": "Os mentores e os alunos que acompanham."
+    },
+    "mentees": {
+      "title": "Os meus alunos",
+      "body": "Os alunos que acompanha."
+    },
+    "ai": {
+      "title": "Assistente de IA",
+      "body": "Respostas baseadas nos documentos e números do seu estabelecimento."
+    },
+    "announcements": {
+      "title": "Avisos",
+      "body": "Avisos para alunos, famílias e pessoal."
+    },
+    "deliveryLog": {
+      "title": "Registo de envios",
+      "body": "O que foi enviado, a quem e se chegou."
+    },
+    "settings": {
+      "title": "Definições",
+      "body": "Preferências do campus, idiomas e formatos."
+    },
+    "print": {
+      "title": "Impressão",
+      "body": "Impressão em lote de boletins e documentos escolares."
+    },
+    "campuses": {
+      "title": "Campus",
+      "body": "Todos os campus do estabelecimento, lado a lado."
+    },
+    "value": {
+      "title": "Valor entregue",
+      "body": "O que a plataforma fez pelo campus, medido período a período."
+    }
+  }
+}

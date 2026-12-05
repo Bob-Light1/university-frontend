@@ -31,16 +31,16 @@ import { useAppTranslation } from '../hooks/useAppTranslation';
 
 // Map permission keys → nav item definition (labels resolved at render via t())
 const PERMISSION_NAV_CONFIG = [
-  { keys: ['students.read',     'students.manage'],     link: '/staff/students',      tKey: 'common:nav.students',     icon: GroupIcon          },
-  { keys: ['teachers.read',     'teachers.manage'],     link: '/staff/teachers',      tKey: 'common:nav.teachers',     icon: RecordVoiceOverIcon },
-  { keys: ['attendance.read',   'attendance.manage'],   link: '/staff/attendance',    tKey: 'common:nav.attendance',   icon: ChecklistIcon      },
-  { keys: ['results.read',      'results.manage'],      link: '/staff/results',       tKey: 'common:nav.results',      icon: AssessmentIcon,     feature: 'result' },
-  { keys: ['courses.read',      'courses.manage'],      link: '/staff/courses',       tKey: 'common:nav.courses',      icon: MenuBookIcon,       feature: 'course' },
-  { keys: ['schedule.read',     'schedule.manage'],     link: '/staff/schedule',      tKey: 'common:nav.schedule',     icon: EventNoteIcon      },
-  { keys: ['documents.read',    'documents.manage'],    link: '/staff/documents',     tKey: 'common:nav.documents',    icon: DescriptionIcon,    feature: 'document' },
-  { keys: ['examinations.read', 'examinations.manage'], link: '/staff/exams',         tKey: 'common:nav.examinations', icon: QuizIcon,           feature: 'exam' },
-  { keys: ['print'],                                    link: '/staff/print',         tKey: 'common:nav.print',        icon: PrintIcon,          feature: 'academic-print' },
-  { keys: ['announcements'],                            link: '/staff/announcements', tKey: 'common:nav.announcements',icon: CampaignIcon,       feature: 'announcement' },
+  { keys: ['students.read',     'students.manage'],     link: '/staff/students',      tKey: 'common:nav.students',     icon: GroupIcon, space: 'students' },
+  { keys: ['teachers.read',     'teachers.manage'],     link: '/staff/teachers',      tKey: 'common:nav.teachers',     icon: RecordVoiceOverIcon, space: 'teachers' },
+  { keys: ['attendance.read',   'attendance.manage'],   link: '/staff/attendance',    tKey: 'common:nav.attendance',   icon: ChecklistIcon, space: 'attendance' },
+  { keys: ['results.read',      'results.manage'],      link: '/staff/results',       tKey: 'common:nav.results',      icon: AssessmentIcon,     feature: 'result', space: 'results' },
+  { keys: ['courses.read',      'courses.manage'],      link: '/staff/courses',       tKey: 'common:nav.courses',      icon: MenuBookIcon,       feature: 'course', space: 'courses' },
+  { keys: ['schedule.read',     'schedule.manage'],     link: '/staff/schedule',      tKey: 'common:nav.schedule',     icon: EventNoteIcon, space: 'schedule' },
+  { keys: ['documents.read',    'documents.manage'],    link: '/staff/documents',     tKey: 'common:nav.documents',    icon: DescriptionIcon,    feature: 'document', space: 'documents' },
+  { keys: ['examinations.read', 'examinations.manage'], link: '/staff/exams',         tKey: 'common:nav.examinations', icon: QuizIcon,           feature: 'exam', space: 'examination' },
+  { keys: ['print'],                                    link: '/staff/print',         tKey: 'common:nav.print',        icon: PrintIcon,          feature: 'academic-print', space: 'print' },
+  { keys: ['announcements'],                            link: '/staff/announcements', tKey: 'common:nav.announcements',icon: CampaignIcon,       feature: 'announcement', space: 'announcements' },
   // NOTE: 'finance' and 'messages' permissions exist but have no staff portal
   // page/route yet — omitted from nav to avoid routing to a blank screen.
 ];
@@ -52,7 +52,7 @@ export default function Staff() {
 
   const dynamicItems = PERMISSION_NAV_CONFIG
     .filter(({ keys }) => keys.some((k) => perms.includes(k)))
-    .map(({ link, tKey, icon, feature }) => ({ link, label: t(tKey), icon, feature }));
+    .map(({ link, tKey, icon, feature, space }) => ({ link, label: t(tKey), icon, feature, space }));
 
   const navItems = [
     { link: '/',      label: t('common:nav.home'),      icon: HomeIcon      },

@@ -22,12 +22,12 @@ import AppShell from '../components/AppShell';
 const navItems = [
   { link: '/',                    label: 'Home',        icon: HomeIcon },
   { link: '/teacher',             label: 'Dashboard',   icon: DashboardCustomizeIcon },
-  { link: '/teacher/examination', label: 'Examination', icon: ExplicitIcon,    feature: 'exam' },
-  { link: '/teacher/results',     label: 'Results',     icon: AssessmentIcon,  feature: 'result' },
-  { link: '/teacher/schedule',    label: 'Schedule',    icon: EventNoteIcon },
-  { link: '/teacher/attendance',  label: 'Attendance',  icon: ChecklistRtlIcon },
-  { link: '/teacher/courses',     label: 'Courses',     icon: MenuBookIcon,    feature: 'course' },
-  { link: '/teacher/documents',   label: 'Documents',   icon: DescriptionIcon, feature: 'document' },
+  { link: '/teacher/examination', label: 'Examination', icon: ExplicitIcon,    feature: 'exam', space: 'examination' },
+  { link: '/teacher/results',     label: 'Results',     icon: AssessmentIcon,  feature: 'result', space: 'results' },
+  { link: '/teacher/schedule',    label: 'Schedule',    icon: EventNoteIcon, space: 'schedule' },
+  { link: '/teacher/attendance',  label: 'Attendance',  icon: ChecklistRtlIcon, space: 'attendance' },
+  { link: '/teacher/courses',     label: 'Courses',     icon: MenuBookIcon,    feature: 'course', space: 'courses' },
+  { link: '/teacher/documents',   label: 'Documents',   icon: DescriptionIcon, feature: 'document', space: 'documents' },
 ];
 
 export default function Teacher() {

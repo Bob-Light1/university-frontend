@@ -15,6 +15,7 @@ import { useTheme } from '@mui/material/styles';
 import { getMyDashboard } from '../../../services/parentService';
 import { IMAGE_BASE_URL } from '../../../config/env';
 import { fTime, fDateWeekday } from '../../../utils/dateFormat';
+import YourSpaceCard from '../../../components/shared/YourSpaceCard';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -323,6 +324,9 @@ const ParentDashboard = () => {
           </Typography>
         </Box>
       </Stack>
+
+      {/* What this space offers — the entries the navigation shows. */}
+      <YourSpaceCard />
 
       {/* KPI bar */}
       <Grid container spacing={2} sx={{ mb: 3 }}>
