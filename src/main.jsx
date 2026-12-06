@@ -14,16 +14,7 @@ import { AuthProvider } from './context/AuthContext.jsx'
 import { EntitlementProvider } from './context/EntitlementContext.jsx'
 import { ShowcaseProvider } from './context/ShowcaseContext.jsx'
 import { RtlProvider } from './theme/RtlProvider.jsx'
-import CircularProgress from '@mui/material/CircularProgress'
-import Box from '@mui/material/Box'
-
-function I18nLoader() {
-  return (
-    <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
-      <CircularProgress />
-    </Box>
-  );
-}
+import I18nLoader from './components/shared/I18nLoader.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

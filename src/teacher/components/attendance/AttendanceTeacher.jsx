@@ -67,12 +67,17 @@ const AttendanceTeacher = () => {
   const [tab,             setTab]             = useState(0);
   const [selectedSession, setSelectedSession] = useState(incomingSession);
 
-  useEffect(() => {
-    if (location.state?.session) {
-      setSelectedSession(location.state.session);
+  // A session handed over through navigation (e.g. from the schedule) opens
+  // the roll call, once per session. Adjusted during render, not in an effect.
+  const incomingId = incomingSession?._id;
+  const [openedId, setOpenedId] = useState(incomingId);
+  if (incomingId !== openedId) {
+    setOpenedId(incomingId);
+    if (incomingSession) {
+      setSelectedSession(incomingSession);
       setTab(0);
     }
-  }, [location.state?.session?._id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }
 
   return (
     <Box sx={{ p: { xs: 2, md: 3 } }}>

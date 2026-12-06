@@ -179,7 +179,7 @@ export const createCourseSchema = (isApproved = false) =>
       .trim()
       .uppercase()
       .matches(
-        /^[A-Z0-9\-]{2,30}$/,
+        /^[A-Z0-9-]{2,30}$/,
         'Course code must be uppercase alphanumeric with dashes (e.g. CS-101)',
       ),
 

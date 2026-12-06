@@ -12,7 +12,7 @@
  *  /campus/attendance  → <Attendance /> renders this component
  */
 
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useMemo } from 'react';
 import {
   Box, Typography, Tabs, Tab, Stack, Chip, Button,
   Alert, CircularProgress, Paper, Snackbar,
@@ -34,6 +34,7 @@ import { useAuth } from '../../../hooks/useAuth';
 import KPICards             from '../../../components/shared/KpiCard';
 import useAttendance        from '../../../hooks/useAttendance';
 import useFormSnackbar      from '../../../hooks/useFormSnackBar';
+import useLoader            from '../../../hooks/useLoader';
 import {
   AttendanceStatusChip,
   AttendanceSummaryBar,
@@ -51,11 +52,20 @@ import {
   reviewPostponement,
 } from '../../../services/scheduleService';
 import { getTeachers } from '../../../services/teacherService';
-import { fDate, fTime, fDateTime } from '../../../utils/dateFormat';
+import { fDate, fTime } from '../../../utils/dateFormat';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // MAIN COMPONENT
 // ─────────────────────────────────────────────────────────────────────────────
+
+/** Classes of a campus in alphabetical order; an empty list when the request fails. */
+const fetchCampusClasses = (campusId) => api.get(`/class/campus/${campusId}`)
+  .then((res) => (res.data?.data || [])
+    .slice()
+    .sort((a, b) => (a.className || '').localeCompare(b.className || '')))
+  .catch(() => []);
+
+const NO_ROWS = [];
 
 const AttendanceManager = () => {
   const [tab, setTab] = useState(0);
@@ -100,8 +110,6 @@ const StudentAttendanceTab = () => {
   const { snackbar, showSnackbar, closeSnackbar } = useFormSnackbar();
 
   // ── Class selector ──────────────────────────────────────────────────────────
-  const [classes,          setClasses]          = useState([]);
-  const [classesLoading,   setClassesLoading]   = useState(true);
   const [selectedClassId,  setSelectedClassId]  = useState(null); // null = show all
 
   // ── Student selector (within selected class) ────────────────────────────────
@@ -124,27 +132,20 @@ const StudentAttendanceTab = () => {
   // KPI source: prefer server-aggregated summary (whole dataset, not just current page)
   const displaySummary = backendSummary || summary;
 
-  // ── Load classes alphabetically ─────────────────────────────────────────────
-  useEffect(() => {
-    if (!campusId) return;
-    setClassesLoading(true);
-    api.get(`/class/campus/${campusId}`)
-      .then((res) => {
-        const list = (res.data?.data || [])
-          .slice()
-          .sort((a, b) => (a.className || '').localeCompare(b.className || ''));
-        setClasses(list);
-        // Auto-select first class
-        if (list.length > 0) {
-          const firstId = list[0]._id;
-          setSelectedClassId(firstId);
-          handleFilterChange('classId', firstId);
-        }
-      })
-      .catch(() => setClasses([]))
-      .finally(() => setClassesLoading(false));
+  // ── Load classes alphabetically, then select the first one ──────────────────
+  const loadClasses = useMemo(() => (campusId
+    ? () => fetchCampusClasses(campusId).then((list) => {
+      if (list.length > 0) {
+        setSelectedClassId(list[0]._id);
+        handleFilterChange('classId', list[0]._id);
+      }
+      return list;
+    })
+    : null
+  // Only a campus change reloads; the filter setter is not a reason to refetch.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [campusId]);
+  ), [campusId]);
+  const { data: classes, loading: classesLoading } = useLoader(loadClasses, NO_ROWS);
 
   // ── Load students when class changes ────────────────────────────────────────
   useEffect(() => {
@@ -477,8 +478,6 @@ const TeacherAttendanceTab = () => {
   const [initOpen,     setInitOpen]     = useState(false);
 
   // ── Class selector ──────────────────────────────────────────────────────────
-  const [classes,        setClasses]        = useState([]);
-  const [classesLoading, setClassesLoading] = useState(true);
   const [selectedClassId,setSelectedClassId]= useState(null);
 
   const {
@@ -490,20 +489,8 @@ const TeacherAttendanceTab = () => {
   const displaySummary = backendSummary || summary;
 
   // ── Load classes ────────────────────────────────────────────────────────────
-  useEffect(() => {
-    if (!campusId) return;
-    setClassesLoading(true);
-    api.get(`/class/campus/${campusId}`)
-      .then((res) => {
-        const list = (res.data?.data || [])
-          .slice()
-          .sort((a, b) => (a.className || '').localeCompare(b.className || ''));
-        setClasses(list);
-      })
-      .catch(() => setClasses([]))
-      .finally(() => setClassesLoading(false));
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [campusId]);
+  const loadClasses = useMemo(() => (campusId ? () => fetchCampusClasses(campusId) : null), [campusId]);
+  const { data: classes, loading: classesLoading } = useLoader(loadClasses, NO_ROWS);
 
   const selectClass = useCallback((classId) => {
     setSelectedClassId(classId);
@@ -1096,8 +1083,6 @@ const InitAttendanceDialog = ({ open, onClose, onSuccess, campusId }) => {
   const handleClose = () => { document.activeElement?.blur(); onClose(); };
   const { snackbar, showSnackbar, closeSnackbar } = useFormSnackbar();
 
-  const [campusClasses,  setCampusClasses]  = useState([]);
-  const [classesLoading, setClassesLoading] = useState(false);
   const [selectedClassId,setSelectedClassId]= useState('');
 
   const [teacherOptions, setTeacherOptions] = useState([]);
@@ -1108,25 +1093,12 @@ const InitAttendanceDialog = ({ open, onClose, onSuccess, campusId }) => {
 
   // { [sessionId]: { status: 'present'|'absent'|'late'|'', lateMinutes: 15, remarks: '' } }
   const [attendance,      setAttendance]      = useState({});
-  const [pendingSessions, setPendingSessions] = useState([]);
-  const [sessionsLoading, setSessionsLoading] = useState(false);
 
   const [submitting, setSubmitting] = useState(false);
 
-  // Load campus classes on dialog open
-  useEffect(() => {
-    if (!campusId || !open) return;
-    setClassesLoading(true);
-    api.get(`/class/campus/${campusId}`)
-      .then((res) => {
-        const list = (res.data?.data || [])
-          .slice()
-          .sort((a, b) => (a.className || '').localeCompare(b.className || ''));
-        setCampusClasses(list);
-      })
-      .catch(() => setCampusClasses([]))
-      .finally(() => setClassesLoading(false));
-  }, [campusId, open]);
+  // Load campus classes each time the dialog opens
+  const loadClasses = useMemo(() => (campusId && open ? () => fetchCampusClasses(campusId) : null), [campusId, open]);
+  const { data: campusClasses, loading: classesLoading } = useLoader(loadClasses, NO_ROWS);
 
   // Search teachers (debounced)
   useEffect(() => {
@@ -1142,17 +1114,21 @@ const InitAttendanceDialog = ({ open, onClose, onSuccess, campusId }) => {
   }, [teacherInput]);
 
   // Load pending sessions when teacher or date changes
-  useEffect(() => {
-    if (!teacher || !date) { setPendingSessions([]); setAttendance({}); return; }
-    setSessionsLoading(true);
-    getTeacherPendingSessions(String(teacher._id), date)
-      .then((res) => {
-        setPendingSessions(Array.isArray(res.data?.data) ? res.data.data : []);
-        setAttendance({});
-      })
-      .catch(() => setPendingSessions([]))
-      .finally(() => setSessionsLoading(false));
-  }, [teacher, date]);
+  const loadSessions = useMemo(() => (teacher && date
+    ? () => getTeacherPendingSessions(String(teacher._id), date)
+      .then((res) => (Array.isArray(res.data?.data) ? res.data.data : []))
+      .catch(() => [])
+    : null), [teacher, date]);
+  const { data: pendingSessions, loading: sessionsLoading } = useLoader(loadSessions, NO_ROWS);
+
+  // Marks belong to one teacher's sessions on one day: a new query starts blank.
+  // Boxed in an object: useState/setState would call a bare function as an
+  // initializer/updater instead of storing it.
+  const [marksFor, setMarksFor] = useState({ query: loadSessions });
+  if (marksFor.query !== loadSessions) {
+    setMarksFor({ query: loadSessions });
+    setAttendance({});
+  }
 
   const updateAtt = (sessionId, field, value) => {
     setAttendance((prev) => ({

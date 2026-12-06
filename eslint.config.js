@@ -23,7 +23,14 @@ export default defineConfig([
       },
     },
     rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      // ESLint 9 does not count JSX as a use (`<Icon />`), so a capitalized name
+      // is taken to be a component, whether declared or received as a parameter.
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^[A-Z_]' }],
     },
+  },
+  {
+    // The build configuration and maintenance scripts run under Node, not in the browser.
+    files: ['vite.config.js', 'scripts/**/*.js'],
+    languageOptions: { globals: globals.node },
   },
 ])

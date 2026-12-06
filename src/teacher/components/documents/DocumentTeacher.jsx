@@ -9,7 +9,7 @@
  *   - Cannot access STUDENT_TRANSCRIPT, TEACHER_PAYSLIP, etc.
  */
 
-import { useState, useEffect, useCallback, useContext } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
   Box,
   Typography,
@@ -81,7 +81,7 @@ const DocumentTeacher = () => {
 
   useEffect(() => { fetch(); }, [fetch, filters]);
 
-  const handleFormSuccess = useCallback((doc) => {
+  const handleFormSuccess = useCallback(() => {
     setFormOpen(false);
     setEditDoc(null);
     setSnack({ severity: 'success', message: `Document saved.` });

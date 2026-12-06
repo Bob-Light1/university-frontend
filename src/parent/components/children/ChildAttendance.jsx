@@ -1,4 +1,5 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useMemo } from 'react';
+import useLoader from '../../../hooks/useLoader';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   Box, Typography, Paper, Stack, Chip, Avatar, CircularProgress,
@@ -90,19 +91,16 @@ const ChildHeader = ({ student, children, onSelect, onBack }) => {
 
 // ─── Main Component ───────────────────────────────────────────────────────────
 
+const NO_ATTENDANCE = { records: [], summary: null, total: 0 };
+
 const ChildAttendance = () => {
   const { studentId } = useParams();
   const navigate      = useNavigate();
   const theme         = useTheme();
 
   const [children,    setChildren]    = useState([]);
-  const [records,     setRecords]     = useState([]);
-  const [summary,     setSummary]     = useState(null);
-  const [total,       setTotal]       = useState(0);
   const [page,        setPage]        = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(20);
-  const [loading,     setLoading]     = useState(true);
-  const [error,       setError]       = useState(null);
   const [filters,     setFilters]     = useState({ academicYear: '', semester: '', status: '' });
 
   const student = children.find((c) => c._id === studentId);
@@ -113,27 +111,21 @@ const ChildAttendance = () => {
       .catch(() => {});
   }, []);
 
-  const fetchAttendance = useCallback(() => {
-    if (!studentId) return;
-    setLoading(true);
-    setError(null);
-    getChildAttendance(studentId, {
+  const loadAttendance = useMemo(() => (studentId ? () => getChildAttendance(studentId, {
       page:         page + 1,
       limit:        rowsPerPage,
       academicYear: filters.academicYear || undefined,
       semester:     filters.semester     || undefined,
       status:       filters.status !== '' ? filters.status : undefined,
     })
-      .then(({ data }) => {
-        setRecords(data.data?.records ?? []);
-        setSummary(data.data?.summary ?? null);
-        setTotal(data.data?.total    ?? 0);
-      })
-      .catch((err) => setError(err.response?.data?.message || 'Failed to load attendance.'))
-      .finally(() => setLoading(false));
-  }, [studentId, page, rowsPerPage, filters]);
-
-  useEffect(() => { fetchAttendance(); }, [fetchAttendance]);
+      .then(({ data }) => ({
+        records: data.data?.records ?? [],
+        summary: data.data?.summary ?? null,
+        total:   data.data?.total   ?? 0,
+      })) : null), [studentId, page, rowsPerPage, filters]);
+  const { data: attendance, loading, error: loadError } = useLoader(loadAttendance, NO_ATTENDANCE);
+  const { records, summary, total } = attendance;
+  const error = loadError ? (loadError.response?.data?.message || 'Failed to load attendance.') : null;
 
   const handleSelect = (id) => navigate(`/parent/children/${id}/attendance`);
   const handleBack   = () => navigate('/parent');

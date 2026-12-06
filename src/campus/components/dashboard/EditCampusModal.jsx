@@ -72,7 +72,7 @@ export default function EditCampusModal({ open, handleClose, campusData, onUpdat
         { timeout: 30000 },
       );
       setCloudinaryUrl(cloudRes.data.secure_url);
-    } catch (err) {
+    } catch {
       setImageError('Image upload failed. Please try again.');
       setPreviewUrl(null);
       setCloudinaryUrl(null);

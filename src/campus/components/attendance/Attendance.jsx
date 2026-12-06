@@ -32,7 +32,7 @@ const ROLE_COMPONENTS = {
 };
 
 const Attendance = () => {
-  const { user, getUserRole } = useContext(AuthContext);
+  const { getUserRole } = useContext(AuthContext);
   const role = getUserRole();
 
   const Component = ROLE_COMPONENTS[role];

@@ -79,8 +79,8 @@ import {
   VisibilityChip,
   VersionBadge,
   WorkloadSummary,
-  COURSE_ENUMS,
 } from './CourseShared';
+import { COURSE_ENUMS } from './courseConstants';
 import { format } from 'date-fns';
 
 // ─── Constants ────────────────────────────────────────────────────────────────

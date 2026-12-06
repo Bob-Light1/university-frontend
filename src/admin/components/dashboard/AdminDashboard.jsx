@@ -17,7 +17,7 @@ import {
   Box, Typography, Paper, Stack, Chip, Divider,
   Table, TableBody, TableCell, TableHead, TableRow,
   TableContainer, Button, Avatar, CircularProgress,
-  Alert, Skeleton, useTheme, useMediaQuery,
+  Alert, Skeleton, useTheme,
 } from '@mui/material';
 import {
   Business, CheckCircle, Block, AddBusiness,
@@ -63,7 +63,6 @@ export default function AdminDashboard() {
   const { user }  = useAuth();
   const { t }     = useAppTranslation(['admin', 'common']);
   const theme     = useTheme();
-  const isMobile  = useMediaQuery(theme.breakpoints.down('md'));
 
   const [campuses, setCampuses] = useState([]);
   const [profile,  setProfile]  = useState(null);

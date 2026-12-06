@@ -34,8 +34,8 @@ import { getResultById, getTranscript } from '../../../services/resultService';
 import ResultDetailDrawer from '../../../components/results/ResultDetailDrawer';
 import {
   ResultStatusChip, EvalTypeChip, ScoreDisplay, ResultEmptyState,
-  SCORE_COLOR, RESULT_STATUS_META, formatScore,
 } from '../../../components/results/ResultShared';
+import { SCORE_COLOR, RESULT_STATUS_META, formatScore } from '../../../components/results/resultMeta';
 
 // ─── Progress bar with colour ─────────────────────────────────────────────────
 
@@ -140,7 +140,7 @@ const ResultStudent = () => {
 
   const {
     results, summary, loading, error,
-    pagination, filters,
+    pagination,
     handleFilterChange, setPage,
   } = useResult('student');
 

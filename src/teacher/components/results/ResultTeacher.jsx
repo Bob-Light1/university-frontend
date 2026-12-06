@@ -82,7 +82,6 @@ const ResultTeacher = () => {
   const [classes,       setClasses]       = useState([]);
   const [subjects,      setSubjects]      = useState([]);
   const [gradingScales, setGradingScales] = useState([]);
-  const [refLoading,    setRefLoading]    = useState(false);
   const [refError,      setRefError]      = useState('');
 
   // ── Students (loaded on-demand per form — isolated to avoid cross-form contamination) ──
@@ -110,7 +109,6 @@ const ResultTeacher = () => {
     if (!teacherId) return;
 
     const load = async () => {
-      setRefLoading(true);
       setRefError('');
       try {
         const [cls, sub, scales] = await Promise.all([
@@ -143,8 +141,6 @@ const ResultTeacher = () => {
       } catch (err) {
         console.error('ResultTeacher: failed to load reference data', err);
         setRefError('Failed to load form data. Please refresh the page.');
-      } finally {
-        setRefLoading(false);
       }
     };
 

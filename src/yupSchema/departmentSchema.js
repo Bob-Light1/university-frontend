@@ -2,9 +2,8 @@ import * as Yup from 'yup';
 
 /**
  * Yup validation schema for Department creation / update form.
- * @param {boolean} isEdit - Whether we are editing an existing department
  */
-export const departmentSchema = (isEdit = false) =>
+export const departmentSchema = () =>
   Yup.object().shape({
     name: Yup.string()
       .trim()

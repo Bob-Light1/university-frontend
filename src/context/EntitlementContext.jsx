@@ -41,6 +41,8 @@ import { onFeatureRefusal } from '../api/featureRefusal';
 import { useAppTranslation } from '../hooks/useAppTranslation';
 import { FEATURE_ERROR_CODES, FEATURE_STATES } from '../config/featureConstants';
 
+// The established public context export is read by useFeature (same convention as AuthContext).
+// eslint-disable-next-line react-refresh/only-export-components
 export const EntitlementContext = createContext(undefined);
 
 /**

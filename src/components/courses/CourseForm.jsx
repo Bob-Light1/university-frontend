@@ -52,7 +52,7 @@ import {
 } from '@mui/icons-material';
 import { Formik, Form, FieldArray, getIn } from 'formik';
 import { useState } from 'react';
-import { COURSE_ENUMS } from './CourseShared';
+import { COURSE_ENUMS } from './courseConstants';
 import { createCourseSchema } from '../../yupSchema/createCourseSchema';
 
 // ─── Empty initial values ─────────────────────────────────────────────────────

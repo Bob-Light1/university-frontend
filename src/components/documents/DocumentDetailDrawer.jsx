@@ -80,11 +80,8 @@ import {
   DocumentVersionBadge,
   FileSizeDisplay,
   AuditActionChip,
-  canUserEdit,
-  canUserShare,
-  canUserWorkflow,
-  getMimeLabel,
 } from './DocumentShared';
+import { canUserEdit, canUserShare, canUserWorkflow, getMimeLabel } from './documentAccess';
 import { fDate, fDateTime } from '../../utils/dateFormat';
 
 // ─── Constants ────────────────────────────────────────────────────────────────

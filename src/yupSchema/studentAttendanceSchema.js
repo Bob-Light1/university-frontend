@@ -23,12 +23,6 @@ const objectId = (label = 'ID') =>
     .matches(OBJECT_ID_REGEX, `${label} must be a valid identifier`)
     .required(`${label} is required`);
 
-const optionalObjectId = (label = 'ID') =>
-  Yup.string()
-    .matches(OBJECT_ID_REGEX, `${label} must be a valid identifier`)
-    .nullable()
-    .default(null);
-
 // ─── MAIN SCHEMA ──────────────────────────────────────────────────────────────
 
 /**

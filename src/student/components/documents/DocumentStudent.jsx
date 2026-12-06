@@ -51,8 +51,8 @@ import {
   DocumentTypeChip,
   OfficialBadge,
   DocumentEmptyState,
-  getMimeLabel,
 } from '../../../components/documents/DocumentShared';
+import { getMimeLabel } from '../../../components/documents/documentAccess';
 import { fDate } from '../../../utils/dateFormat';
 
 // ─── Component ────────────────────────────────────────────────────────────────

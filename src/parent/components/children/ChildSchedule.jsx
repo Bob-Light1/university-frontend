@@ -1,4 +1,5 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useMemo } from 'react';
+import useLoader from '../../../hooks/useLoader';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   Box, Typography, Paper, Stack, Chip, Avatar, CircularProgress,
@@ -144,14 +145,13 @@ const SessionCard = ({ session }) => {
 
 // ─── Main Component ───────────────────────────────────────────────────────────
 
+const NO_SCHEDULE = [];
+
 const ChildSchedule = () => {
   const { studentId } = useParams();
   const navigate      = useNavigate();
 
   const [children, setChildren] = useState([]);
-  const [schedule, setSchedule] = useState([]);
-  const [loading,  setLoading]  = useState(true);
-  const [error,    setError]    = useState(null);
   const [days,     setDays]     = useState(7);
 
   const student = children.find((c) => c._id === studentId);
@@ -162,17 +162,11 @@ const ChildSchedule = () => {
       .catch(() => {});
   }, []);
 
-  const fetchSchedule = useCallback(() => {
-    if (!studentId) return;
-    setLoading(true);
-    setError(null);
-    getChildSchedule(studentId, { days })
-      .then(({ data }) => setSchedule(data.data?.schedule ?? []))
-      .catch((err) => setError(err.response?.data?.message || 'Failed to load schedule.'))
-      .finally(() => setLoading(false));
-  }, [studentId, days]);
-
-  useEffect(() => { fetchSchedule(); }, [fetchSchedule]);
+  const loadSchedule = useMemo(() => (studentId
+    ? () => getChildSchedule(studentId, { days }).then(({ data }) => data.data?.schedule ?? [])
+    : null), [studentId, days]);
+  const { data: schedule, loading, error: loadError } = useLoader(loadSchedule, NO_SCHEDULE);
+  const error = loadError ? (loadError.response?.data?.message || 'Failed to load schedule.') : null;
 
   const handleSelect = (id) => navigate(`/parent/children/${id}/schedule`);
   const handleBack   = () => navigate('/parent');

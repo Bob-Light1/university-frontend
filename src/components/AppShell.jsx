@@ -130,7 +130,7 @@ const readGroupState = () => {
 
 const writeGroupState = (state) => {
   try { localStorage.setItem(LS_GROUPS_KEY, JSON.stringify(state)); }
-  catch {}
+  catch { /* Storage unavailable (private mode, quota): the open groups are only a preference. */ }
 };
 
 /**
