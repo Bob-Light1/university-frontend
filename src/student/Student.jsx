@@ -23,13 +23,13 @@ import AppShell from '../components/AppShell';
 const navItems = [
   { link: '/',                    label: 'Home',        icon: HomeIcon },
   { link: '/student',             label: 'Dashboard',   icon: DashboardCustomizeIcon },
-  { link: '/student/examination', label: 'Examination', icon: ExplicitIcon,   feature: 'exam' },
-  { link: '/student/results',     label: 'Results',     icon: AssessmentIcon, feature: 'result' },
-  { link: '/student/schedule',    label: 'Schedule',    icon: EventNoteIcon },
-  { link: '/student/attendance',  label: 'Attendance',  icon: ChecklistRtlIcon },
-  { link: '/student/courses',     label: 'Courses',     icon: MenuBookIcon,   feature: 'course' },
-  { link: '/student/documents',   label: 'Documents',   icon: DescriptionIcon, feature: 'document' },
-  { link: '/student/finance',     label: 'Finance',     icon: AccountBalanceWalletIcon, feature: 'finance' },
+  { link: '/student/examination', label: 'Examination', icon: ExplicitIcon,   feature: 'exam', space: 'examination' },
+  { link: '/student/results',     label: 'Results',     icon: AssessmentIcon, feature: 'result', space: 'results' },
+  { link: '/student/schedule',    label: 'Schedule',    icon: EventNoteIcon, space: 'schedule' },
+  { link: '/student/attendance',  label: 'Attendance',  icon: ChecklistRtlIcon, space: 'attendance' },
+  { link: '/student/courses',     label: 'Courses',     icon: MenuBookIcon,   feature: 'course', space: 'courses' },
+  { link: '/student/documents',   label: 'Documents',   icon: DescriptionIcon, feature: 'document', space: 'documents' },
+  { link: '/student/finance',     label: 'Finance',     icon: AccountBalanceWalletIcon, feature: 'finance', space: 'finance' },
 ];
 
 export default function Student() {

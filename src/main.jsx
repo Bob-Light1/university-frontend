@@ -12,6 +12,7 @@ import App from './App.jsx'
 import { BrowserRouter } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext.jsx'
 import { EntitlementProvider } from './context/EntitlementContext.jsx'
+import { ShowcaseProvider } from './context/ShowcaseContext.jsx'
 import { RtlProvider } from './theme/RtlProvider.jsx'
 import CircularProgress from '@mui/material/CircularProgress'
 import Box from '@mui/material/Box'
@@ -37,8 +38,11 @@ createRoot(document.getElementById('root')).render(
                 i18n Suspense boundary (it renders a themed, translated Snackbar
                 for the write-in-flight case). */}
             <EntitlementProvider>
-              <BrandMetadata />
-              <App />
+              {/* Lazy: fetches only when a public page asks (useShowcase). */}
+              <ShowcaseProvider>
+                <BrandMetadata />
+                <App />
+              </ShowcaseProvider>
             </EntitlementProvider>
           </Suspense>
         </RtlProvider>

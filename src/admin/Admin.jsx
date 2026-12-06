@@ -16,6 +16,7 @@ import EmojiEventsIcon     from '@mui/icons-material/EmojiEvents';
 import HandshakeIcon       from '@mui/icons-material/Handshake';
 import AutoAwesomeIcon     from '@mui/icons-material/AutoAwesome';
 import TuneIcon            from '@mui/icons-material/Tune';
+import WebIcon             from '@mui/icons-material/Web';
 
 import AppShell from '../components/AppShell';
 import { useAppTranslation } from '../hooks/useAppTranslation';
@@ -30,6 +31,7 @@ const NAV_CONFIG = [
   { link: '/admin/entitlement',    tKey: 'common:features.pilot.estate.nav', icon: TuneIcon    },
   { link: '/admin/accounts',       tKey: 'nav.adminAccounts',        icon: ManageAccountsIcon },
   { link: '/admin/announcements',  tKey: 'common:nav.announcements', icon: CampaignIcon       },
+  { link: '/admin/showcase',       tKey: 'nav.showcase',             icon: WebIcon            },
 
   // ── AI workspace (Phase 3 — chat · search · analytics · advisors) ──
   { type: 'divider', label: 'divider-ai' },

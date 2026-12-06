@@ -16,7 +16,9 @@
     "faq": "FAQ",
     "coursePreviews": "Course Previews",
     "competition": "Competition",
-    "applications": "Applications"
+    "applications": "Applications",
+    "showcase": "Home page",
+    "value": "Value delivered"
   },
   "dashboard": {
     "welcome": "Welcome back, {name}",
@@ -374,6 +376,86 @@
       "inscription": "Registration",
       "tarifs": "Pricing",
       "formations": "Programs"
+    }
+  },
+  "showcase": {
+    "title": "Public home page",
+    "subtitle": "What visitors, families and partners see at the establishment's address. Only a platform administrator can change it, and every change is recorded in the audit journal.",
+    "lastSaved": "Last saved {date} · revision {revision}",
+    "neverSaved": "Default settings — never changed.",
+    "save": "Save",
+    "saving": "Saving…",
+    "discard": "Discard changes",
+    "saved": "Home page saved. Visitors will see it within about 5 minutes.",
+    "saveError": "The home page could not be saved.",
+    "loadError": "The home page settings could not be loaded.",
+    "retry": "Retry",
+    "propagation": "Saved changes reach visitors within about 5 minutes: the page is cached so that it stays fast for everyone.",
+    "conflict": "Someone else saved the home page in the meantime. Reload to see their version — your unsaved changes will be lost.",
+    "reload": "Reload",
+    "refused": "Some settings were refused:",
+    "mode": {
+      "title": "Presentation",
+      "full": {
+        "label": "Full showcase",
+        "body": "The establishment's presentation, with a discreet “Powered by {product}” credit."
+      },
+      "institution": {
+        "label": "Establishment only",
+        "body": "The same presentation, with no mention of the platform anywhere."
+      },
+      "login": {
+        "label": "Sign-in only",
+        "body": "The home page shows nothing but the sign-in entry."
+      }
+    },
+    "sections": {
+      "title": "Sections",
+      "loginHint": "Sections are not shown in sign-in only mode.",
+      "figures": "Key figures",
+      "benefits": "What families gain",
+      "roles": "A space for everyone",
+      "campuses": "Our campuses",
+      "trust": "Privacy and security",
+      "faq": "Family questions",
+      "closing": "Closing call to action"
+    },
+    "figures": {
+      "students": "Students",
+      "teachers": "Teachers",
+      "campuses": "Campuses",
+      "hint": "Figures are rounded down and published only above a minimum threshold; a figure below it is simply not shown."
+    },
+    "texts": {
+      "title": "Custom texts",
+      "summary": "Replace the standard wording of the opening and of the closing call, language by language.",
+      "body": "An empty field keeps the standard text, translated into every language. A language with no text of its own uses the fallback language.",
+      "edit": "Edit texts",
+      "none": "No custom text — the standard wording is used.",
+      "count": "{count, plural, one {# text} other {# texts}}",
+      "invalid": "Some texts are too long. Shorten them to save.",
+      "defaultLocale": "Fallback language",
+      "defaultLocaleHint": "Used for a language without its own text.",
+      "drawerTitle": "Custom texts",
+      "locale": "Language",
+      "heroTitle": "Opening title",
+      "heroBody": "Opening text",
+      "closingTitle": "Closing title",
+      "closingBody": "Closing text",
+      "standard": "Empty: standard text",
+      "counter": "{count}/{max}",
+      "tooLong": "At most {max} characters.",
+      "done": "Done"
+    },
+    "preview": {
+      "title": "Preview",
+      "draft": "Unsaved draft",
+      "locale": "Language",
+      "desktop": "Desktop",
+      "mobile": "Mobile",
+      "frameTitle": "Preview of the public home page",
+      "unavailable": "The preview could not be built.",
+      "fixErrors": "Fix the highlighted texts to update the preview."
     }
   }
 }

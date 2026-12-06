@@ -1,0 +1,111 @@
+{
+  "title": "Erbrachter Nutzen",
+  "subtitle": "Was die Plattform für {campus} geleistet hat, gezählt aus ihren eigenen Daten.",
+  "subtitleNoCampus": "Was die Plattform für den Standort geleistet hat, gezählt aus ihren eigenen Daten.",
+  "periodLabel": "Zeitraum",
+  "periods": {
+    "30d": "30 Tage",
+    "90d": "90 Tage",
+    "365d": "12 Monate"
+  },
+  "window": "Vom {from} bis {to} (UTC).",
+  "change": "{change} gegenüber dem Vorzeitraum",
+  "same": "Unverändert gegenüber dem Vorzeitraum",
+  "previousZero": "Keine im vorherigen Zeitraum",
+  "unused": "Verfügbar — in diesem Zeitraum nicht genutzt.",
+  "readOnly": "Nur Lesen",
+  "incomplete": "Einige Zahlen konnten gerade nicht gemessen werden; die übrigen sind vollständig. Laden Sie gleich neu.",
+  "notComparable": "Noch kein Vergleich: Den Standort gab es nicht während des gesamten vorherigen Zeitraums.",
+  "empty": "Kein gemessenes Modul gehört zum Angebot dieses Standorts.",
+  "method": "Die Zahlen stammen aus den Daten der Plattform im angezeigten Zeitraum; gelöschte Einträge sind ausgeschlossen. Nichts ist geschätzt.",
+  "error": "Der Bericht konnte nicht geladen werden.",
+  "forbidden": "Dieser Bericht gehört zu einem anderen Standort.",
+  "retry": "Erneut versuchen",
+  "campus": "Standort",
+  "noCampus": "Kein Standort gefunden",
+  "summaryTitle": "Erbrachter Nutzen",
+  "summarySubtitle": "Gemessen über die letzten {period}.",
+  "seeAll": "Alles ansehen",
+  "modules": {
+    "notification": "Kommunikation mit Familien",
+    "finance": "Gebühren",
+    "result": "Noten",
+    "student": "Anwesenheit der Schüler",
+    "teacher": "Anwesenheit der Lehrkräfte",
+    "document": "Dokumente",
+    "exam": "Prüfungen",
+    "gaet": "Stundenpläne",
+    "partner": "Aufnahmen",
+    "announcement": "Mitteilungen"
+  },
+  "metrics": {
+    "familyNotifications": {
+      "label": "An Familien zugestellte Nachrichten",
+      "hint": "In der App an Schüler und Eltern zugestellte Benachrichtigungen."
+    },
+    "paymentReminders": {
+      "label": "Zahlungserinnerungen und -hinweise",
+      "hint": "Zugestellte Gebührenerinnerungen und Zahlungshinweise."
+    },
+    "paymentsRecorded": {
+      "label": "Erfasste Zahlungen",
+      "hint": "Jeweils mit einer auf Anfrage verfügbaren Quittung."
+    },
+    "resultsPublished": {
+      "label": "Veröffentlichte Noten",
+      "hint": "Für Schüler und Familien sichtbar gemachte Noten."
+    },
+    "studentAttendance": {
+      "label": "Anwesenheitseinträge der Schüler",
+      "hint": "Für Schüler erfasste Anwesenheiten."
+    },
+    "teacherAttendance": {
+      "label": "Anwesenheitseinträge der Lehrkräfte",
+      "hint": "Für Lehrkräfte erfasste Anwesenheiten."
+    },
+    "documentsCreated": {
+      "label": "Erstellte Dokumente",
+      "hint": "Erstellt, aus einer Vorlage erzeugt oder dupliziert."
+    },
+    "documentsShared": {
+      "label": "Geteilte Dokumente",
+      "hint": "Ausgegebene Freigabelinks."
+    },
+    "documentsDownloaded": {
+      "label": "Heruntergeladene oder gedruckte Dokumente",
+      "hint": "Downloads und Ausdrucke von Dokumenten."
+    },
+    "examsHeld": {
+      "label": "Durchgeführte Prüfungen",
+      "hint": "Abgeschlossene Prüfungssitzungen."
+    },
+    "examSubmissions": {
+      "label": "Eingegangene Prüfungsarbeiten",
+      "hint": "Online abgegebene Arbeiten."
+    },
+    "timetablesPublished": {
+      "label": "Veröffentlichte Stundenpläne",
+      "hint": "In Kraft gesetzte erzeugte Stundenpläne."
+    },
+    "sessionsScheduled": {
+      "label": "Geplante Unterrichtseinheiten",
+      "hint": "Vom Stundenplangenerator platzierte Einheiten."
+    },
+    "applicationsReceived": {
+      "label": "Eingegangene Bewerbungen",
+      "hint": "Online-Voranmeldungen, Empfehlungen eingeschlossen."
+    },
+    "enrollments": {
+      "label": "Einschreibungen",
+      "hint": "Bewerbungen, aus denen eingeschriebene Schüler wurden."
+    },
+    "announcementsPublished": {
+      "label": "Veröffentlichte Mitteilungen",
+      "hint": "Am Standort verbreitete Mitteilungen."
+    },
+    "announcementReads": {
+      "label": "Gelesene Mitteilungen",
+      "hint": "Mindestens so viele: Ein Lesen zählt einmal pro Person."
+    }
+  }
+}

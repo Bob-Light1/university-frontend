@@ -1,0 +1,141 @@
+{
+  "title": "Il tuo spazio",
+  "subtitle": "Tutto ciò che puoi fare qui, in un unico posto.",
+  "show": "Mostra",
+  "hide": "Comprimi",
+  "items": {
+    "results": {
+      "title": "Risultati",
+      "body": "Voti, medie e pagelle, pubblicati per studenti e famiglie.",
+      "parent": "I voti e le medie dei tuoi figli, appena pubblicati.",
+      "student": "I tuoi voti e le tue medie, appena pubblicati.",
+      "teacher": "Inserisci i voti delle tue classi e seguine le medie."
+    },
+    "attendance": {
+      "title": "Presenze",
+      "body": "Appelli e storico delle presenze.",
+      "parent": "Le assenze e i ritardi dei tuoi figli.",
+      "student": "Il tuo registro presenze.",
+      "teacher": "Fai l'appello nelle tue classi."
+    },
+    "schedule": {
+      "title": "Orario",
+      "body": "Lezioni, aule e orari, settimana per settimana.",
+      "parent": "L'orario settimanale dei tuoi figli.",
+      "student": "Il tuo orario settimanale: lezioni, aule e orari.",
+      "teacher": "Il tuo orario di insegnamento, settimana per settimana."
+    },
+    "transcripts": {
+      "title": "Pagelle",
+      "body": "Pagelle e riepiloghi dei voti.",
+      "parent": "Le pagelle dei tuoi figli, periodo per periodo."
+    },
+    "examination": {
+      "title": "Esami",
+      "body": "Sessioni d'esame, elaborati e correzione.",
+      "student": "I tuoi esami online e i loro risultati.",
+      "teacher": "Crea, somministra e correggi i tuoi esami."
+    },
+    "courses": {
+      "title": "Corsi",
+      "body": "Materiali e programmi dei corsi.",
+      "student": "I tuoi materiali di corso.",
+      "teacher": "I tuoi materiali di corso, condivisi con le tue classi."
+    },
+    "documents": {
+      "title": "Documenti",
+      "body": "Documenti ufficiali, certificati e modelli.",
+      "student": "I tuoi certificati e documenti scolastici.",
+      "teacher": "I tuoi documenti e quelli condivisi con te."
+    },
+    "finance": {
+      "title": "Rette e pagamenti",
+      "body": "Rette, pagamenti, ricevute e spese.",
+      "student": "Le tue rette, i pagamenti e le scadenze."
+    },
+    "kit": {
+      "title": "Kit di segnalazione",
+      "body": "Il tuo link di segnalazione e il codice QR, pronti da condividere."
+    },
+    "leads": {
+      "title": "Le mie segnalazioni",
+      "body": "Le candidature che hai portato e lo stato di ciascuna."
+    },
+    "commissions": {
+      "title": "Commissioni",
+      "body": "Le commissioni maturate sulle tue segnalazioni."
+    },
+    "notifications": {
+      "title": "Notifiche",
+      "body": "I messaggi dell'istituto."
+    },
+    "students": {
+      "title": "Studenti",
+      "body": "Schede, iscrizioni e account degli studenti."
+    },
+    "teachers": {
+      "title": "Docenti",
+      "body": "Schede e incarichi dei docenti."
+    },
+    "parents": {
+      "title": "Genitori",
+      "body": "Account dei genitori e figli seguiti."
+    },
+    "classes": {
+      "title": "Classi",
+      "body": "Classi, livelli e i loro studenti."
+    },
+    "subjects": {
+      "title": "Materie",
+      "body": "Materie, coefficienti e dipartimenti."
+    },
+    "gaet": {
+      "title": "Orari automatici",
+      "body": "Orari generati dai tuoi vincoli, senza conflitti."
+    },
+    "partners": {
+      "title": "Partner",
+      "body": "Partner di segnalazione, le loro candidature e commissioni."
+    },
+    "staff": {
+      "title": "Personale",
+      "body": "I membri del personale e i loro permessi."
+    },
+    "mentors": {
+      "title": "Mentori",
+      "body": "I mentori e gli studenti che seguono."
+    },
+    "mentees": {
+      "title": "I miei studenti",
+      "body": "Gli studenti che accompagni."
+    },
+    "ai": {
+      "title": "Assistente IA",
+      "body": "Risposte tratte dai documenti e dai dati del tuo istituto."
+    },
+    "announcements": {
+      "title": "Annunci",
+      "body": "Annunci a studenti, famiglie e personale."
+    },
+    "deliveryLog": {
+      "title": "Registro invii",
+      "body": "Cosa è stato inviato, a chi e se è arrivato."
+    },
+    "settings": {
+      "title": "Impostazioni",
+      "body": "Preferenze della sede, lingue e formati."
+    },
+    "print": {
+      "title": "Stampa",
+      "body": "Stampa in blocco di pagelle e documenti scolastici."
+    },
+    "campuses": {
+      "title": "Sedi",
+      "body": "Tutte le sedi dell'istituto, una accanto all'altra."
+    },
+    "value": {
+      "title": "Valore generato",
+      "body": "Ciò che la piattaforma ha fatto per la sede, misurato periodo per periodo."
+    }
+  }
+}

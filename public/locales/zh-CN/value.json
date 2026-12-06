@@ -1,0 +1,111 @@
+{
+  "title": "已交付价值",
+  "subtitle": "平台为 {campus} 所做的工作，依据平台自身的记录统计。",
+  "subtitleNoCampus": "平台为校区所做的工作，依据平台自身的记录统计。",
+  "periodLabel": "周期",
+  "periods": {
+    "30d": "30 天",
+    "90d": "90 天",
+    "365d": "12 个月"
+  },
+  "window": "{from} 至 {to}（UTC）",
+  "change": "较上一周期 {change}",
+  "same": "与上一周期持平",
+  "previousZero": "上一周期为零",
+  "unused": "已可用——本周期未使用。",
+  "readOnly": "只读",
+  "incomplete": "部分数据暂时无法计量；其余数据完整。请稍后重新加载。",
+  "notComparable": "暂无对比：上一周期内该校区尚未完整存在。",
+  "empty": "该校区的套餐中没有可计量的模块。",
+  "method": "数据来自平台在所示周期内的记录，已删除的项目不计入。没有任何估算。",
+  "error": "无法加载报告。",
+  "forbidden": "此报告属于其他校区。",
+  "retry": "重试",
+  "campus": "校区",
+  "noCampus": "未找到校区",
+  "summaryTitle": "已交付价值",
+  "summarySubtitle": "最近 {period} 的计量。",
+  "seeAll": "查看全部",
+  "modules": {
+    "notification": "家校沟通",
+    "finance": "费用",
+    "result": "成绩",
+    "student": "学生考勤",
+    "teacher": "教师考勤",
+    "document": "文件",
+    "exam": "考试",
+    "gaet": "课表",
+    "partner": "招生",
+    "announcement": "公告"
+  },
+  "metrics": {
+    "familyNotifications": {
+      "label": "送达家庭的消息",
+      "hint": "送达学生和家长空间的通知。"
+    },
+    "paymentReminders": {
+      "label": "缴费提醒与通知",
+      "hint": "已送达的费用提醒和缴费通知。"
+    },
+    "paymentsRecorded": {
+      "label": "已登记的缴费",
+      "hint": "每笔均可按需提供收据。"
+    },
+    "resultsPublished": {
+      "label": "已发布的成绩",
+      "hint": "对学生和家庭可见的成绩。"
+    },
+    "studentAttendance": {
+      "label": "学生考勤记录",
+      "hint": "为学生登记的考勤。"
+    },
+    "teacherAttendance": {
+      "label": "教师考勤记录",
+      "hint": "为教师登记的考勤。"
+    },
+    "documentsCreated": {
+      "label": "生成的文件",
+      "hint": "新建、由模板生成或复制的文件。"
+    },
+    "documentsShared": {
+      "label": "共享的文件",
+      "hint": "已发出的共享链接。"
+    },
+    "documentsDownloaded": {
+      "label": "下载或打印的文件",
+      "hint": "文件的下载与打印。"
+    },
+    "examsHeld": {
+      "label": "已举行的考试",
+      "hint": "已结束的考试场次。"
+    },
+    "examSubmissions": {
+      "label": "收到的答卷",
+      "hint": "在线提交的答卷。"
+    },
+    "timetablesPublished": {
+      "label": "已发布的课表",
+      "hint": "已生效的自动生成课表。"
+    },
+    "sessionsScheduled": {
+      "label": "已排课时",
+      "hint": "由排课生成器安排的课时。"
+    },
+    "applicationsReceived": {
+      "label": "收到的申请",
+      "hint": "在线预报名，含推荐。"
+    },
+    "enrollments": {
+      "label": "注册入学",
+      "hint": "转为注册学生的申请。"
+    },
+    "announcementsPublished": {
+      "label": "已发布的公告",
+      "hint": "在校区发布的公告。"
+    },
+    "announcementReads": {
+      "label": "公告阅读",
+      "hint": "至少这么多：每人阅读只计一次。"
+    }
+  }
+}

@@ -1,53 +1,43 @@
 # Current task and handoff
 
-Last updated: 2026-10-01.
-Status: COMPLETED — frontend CI security audit correction.
-Branch: `main`; starting commit: `be1c165`.
+Last updated: 2026-11-01.
+Status: COMPLETED — phase 1-B row 7 WhatsApp Business, source/local acceptance.
+Branch: main. Scoped local commits requested; no push, deployment or live Meta send.
 
-## Objective and changes
+## Delivered scope
 
-Resolve the GitHub Actions security audit failure without weakening its blocking
-`npm audit --audit-level=high` step. The working tree was clean at task start.
+The [backend contract and evidence](../../backend/docs/architecture/features/whatsapp-business.md)
+own D-R11 quotas 500/2,000/5,000 per campus/UTC month, four event families,
+approved templates, explicit phone-bound consent and external activation.
 
-- `package.json`: raise the Axios minimum from `^1.13.2` to `^1.20.0`.
-- `package-lock.json`: Axios 1.19.0 → 1.20.0 and transitive development dependency
-  brace-expansion 1.1.18 → 1.1.21. These are the only changed package resolutions.
-- `.github/workflows/frontend.yml`: remove the obsolete audit-result comment;
-  keep the existing blocking command and workflow behavior.
+Shared identity-local consent hook, Formik/Yup dialog and account-menu entry serve
+all nine authenticated roles. Shared/parent legacy WhatsApp switches and summary
+chips are retired. The delivery log shows separate provider receipts, safe translated
+reasons and server-owned monthly usage; started submissions cannot be replayed.
+All ten locales are wired through existing Axios/session transport and
+VITE_API_BASE_URL. No new public-portal/AI contract or environment variable.
+Bounded existing AppNavBar/ParentProfile lint corrections accompany the touched UI.
 
-The initial audit reproduced two high-severity package findings: Axios and
-brace-expansion. Both were fixed by compatible updates; no force flag, major
-upgrade or audit exception was used.
+## Observed verification
 
-## Verification in this task
+Actual frontend production build, touched-file lint and 190 locale/namespace
+combinations pass. Backend full Jest passes 99 suites / 1,815 tests; later
+settings extraction passes 39 targeted tests and 102 facade assertions. The owned
+WhatsApp real-data journey passes 48/48; fixture/base checks pass 36/36 and 25/25.
+Complete browser replay passes 224/224, including 22 WhatsApp checks, with the
+focused flags unset. All six final consent/log captures are inspected in both
+themes for administrator and campus manager; enabled/read_only/hidden originating
+modules retain readable core history. Backend lint/audit and course 67/67 pass.
 
-Using Node 20.20.2 and npm 10.8.2, matching the workflow's Node 20 major:
+ERP-WA-001–005 are registered through the existing Workbench editor and CLI;
+exact saved/revision bodies, unchanged prior cases/revisions and idempotent import
+are verified. No manual verdict is claimed. The backend note retains the failed
+readiness attempts and their corrections; no deliberate mutation remains.
+No executable frontend source changed after the validated build.
 
-- `npm audit fix`: PASS; two packages changed, zero vulnerabilities.
-- `npm install 'axios@^1.20.0'`: PASS; declared minimum and lockfile synchronized.
-- `npm ci`: PASS; clean installation, zero vulnerabilities.
-- `npm audit --audit-level=high` after clean installation: PASS; zero vulnerabilities.
-- Manifest/lockfile/installed-version assertions: PASS; only the two affected
-  package entries changed, with no added or removed dependency entries.
-- `node scripts/check-missing-keys.js`: PASS; 190 locale/namespace combinations.
-- `npm run build` with the workflow's `VITE_API_BASE_URL`: PASS; Vite reports
-  a non-blocking chunk-size warning (>500 kB).
-- Final whitespace, documentation-link and tracked-file checks: PASS.
+## Remaining boundary
 
-No application source was edited, so touched-source lint does not apply.
-No browser acceptance or GitHub Actions rerun is claimed for this task.
-
-## Preserved boundaries
-
-The completed AP-01–AP-09 work and its remaining acceptance boundaries are owned by
-[the backend correction note](../../backend/docs/architecture/features/admin-portal-audit-corrections.md).
-The earlier public-entry audit remains in
-[its feature note](architecture/features/public-entry-audit.md).
-Existing full-tree lint debt, four course-count snapshot failures, unexecuted
-administrator combinations and external-integration gaps remain outside this
-security dependency correction; no roadmap or QA work item is closed here.
-
-## Next action
-
-The correction is ready for GitHub. Push the local correction commit to run
-GitHub Actions against it. No push or deployment has been performed.
+No frontend implementation remains for this work item. No Meta account/configuration
+exists; real activation remains separate under the owner-approved backend runbook.
+CH-0 independent review, deployed AI SLOs, GED release DDL and hosted portal CI
+keep their owning gates. No later roadmap phase or independent Workbench increment.

@@ -10,6 +10,7 @@ const DirectorProfile   = lazy(() => import('../director/components/profile/Dire
 
 // ─── Phase 3 — AI workspace (shared with the Admin portal) ────────────────────
 const AiWorkspace       = lazy(() => import('../components/ai/AiWorkspace'));
+const ValueDeliveredPage = lazy(() => import('../components/value/ValueDeliveredPage'));
 
 export const directorRoutes = (
   <Route path="/director">
@@ -18,6 +19,7 @@ export const directorRoutes = (
         <Route index        element={<DirectorDashboard />} />
         <Route path="dashboard" element={<DirectorDashboard />} />
         <Route path="campuses"  element={<DirectorCampuses />}  />
+        <Route path="value"     element={<ValueDeliveredPage pick />} />
         <Route path="ai"        element={<AiWorkspace />}       />
         <Route path="profile"   element={<DirectorProfile />}   />
       </Route>

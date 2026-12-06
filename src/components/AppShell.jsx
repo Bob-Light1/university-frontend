@@ -8,7 +8,9 @@
  *                           240 px on hamburger click.
  *
  * navItems types:
- *   { link, label, icon, disabled?, accent?, feature? } — regular item
+ *   { link, label, icon, disabled?, accent?, feature?, space? } — regular item
+ *     `space` — key of the entry's description in the `space` namespace; the
+ *     entry then appears on the dashboard's "Your space" card.
  *   { type: 'divider', label: '<unique-key>' }       — horizontal separator
  *   { type: 'group', label, icon, items: [...] }     — collapsible section
  *     └ items follow the same shape as regular items
@@ -27,6 +29,9 @@
  *     under the cursor is a bug report.
  *   · a group whose children are all filtered out disappears with them, and so
  *     do the dividers that would otherwise stack up around it.
+ *
+ * The filtered entries are also provided to the routed pages (NavItemsContext),
+ * so a page describing "what you can do here" never keeps a list of its own.
  *
  * Group state (open/closed) is persisted in localStorage under the key
  * 'appshell_groups'.  The group that contains the active route is
@@ -53,6 +58,7 @@ import {
   useMediaQuery,
 } from '@mui/material';
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
+import { NavItemsProvider } from '../context/NavItemsContext';
 import ChevronLeftIcon  from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import ExpandLessIcon   from '@mui/icons-material/ExpandLess';
@@ -532,11 +538,17 @@ const AppShell = ({ navItems: declaredItems = [], drawerLabel = '', pageTitle = 
       {/* Main content */}
       <Box
         component="main"
-        sx={{ flexGrow: 1, minHeight: '100vh', minWidth: 0, overflowX: 'hidden' }}
+        // `clip`, not `hidden`: hidden turns <main> into a scroll container that
+        // never scrolls (the window does), which silently disables every
+        // `position: sticky` inside a page — the exam timer, the showcase preview.
+        sx={{ flexGrow: 1, minHeight: '100vh', minWidth: 0, overflowX: 'clip' }}
       >
         <DrawerHeader />
         <Suspense fallback={<Loader />}>
-          <Outlet />
+          {/* Pages read the entries the drawer shows (YourSpaceCard): one filter, one list. */}
+          <NavItemsProvider items={navItems}>
+            <Outlet />
+          </NavItemsProvider>
         </Suspense>
       </Box>
     </Box>

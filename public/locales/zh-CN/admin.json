@@ -16,7 +16,9 @@
     "faq": "常见问题",
     "coursePreviews": "课程预览",
     "competition": "竞赛",
-    "applications": "申请"
+    "applications": "申请",
+    "showcase": "首页",
+    "value": "已交付价值"
   },
   "dashboard": {
     "welcome": "欢迎回来，{name}",
@@ -374,6 +376,86 @@
       "inscription": "注册",
       "tarifs": "价格",
       "formations": "项目"
+    }
+  },
+  "showcase": {
+    "title": "公开首页",
+    "subtitle": "访客、家庭和合作伙伴在学校网址上看到的内容。只有平台管理员可以修改，每次修改都会记录在审计日志中。",
+    "lastSaved": "最后保存于 {date} · 修订版 {revision}",
+    "neverSaved": "默认设置——从未修改。",
+    "save": "保存",
+    "saving": "正在保存…",
+    "discard": "放弃修改",
+    "saved": "首页已保存。访客将在约 5 分钟内看到。",
+    "saveError": "无法保存首页。",
+    "loadError": "无法加载首页设置。",
+    "retry": "重试",
+    "propagation": "保存的修改约 5 分钟内对访客生效：页面会被缓存，以便对所有人保持快速。",
+    "conflict": "在此期间有其他人保存了首页。请重新加载查看其版本——您未保存的修改将会丢失。",
+    "reload": "重新加载",
+    "refused": "部分设置被拒绝：",
+    "mode": {
+      "title": "展示方式",
+      "full": {
+        "label": "完整展示",
+        "body": "学校介绍，并附有低调的“由 {product} 提供技术支持”字样。"
+      },
+      "institution": {
+        "label": "仅学校",
+        "body": "相同的介绍，完全不提及平台。"
+      },
+      "login": {
+        "label": "仅登录",
+        "body": "首页只显示登录入口。"
+      }
+    },
+    "sections": {
+      "title": "栏目",
+      "loginHint": "仅登录模式下不显示栏目。",
+      "figures": "关键数据",
+      "benefits": "家庭的收获",
+      "roles": "人人都有专属空间",
+      "campuses": "我们的校区",
+      "trust": "隐私与安全",
+      "faq": "家庭常见问题",
+      "closing": "结尾号召"
+    },
+    "figures": {
+      "students": "学生",
+      "teachers": "教师",
+      "campuses": "校区",
+      "hint": "数据向下取整，且仅在超过最低门槛时公布；低于门槛的数据不会显示。"
+    },
+    "texts": {
+      "title": "自定义文字",
+      "summary": "逐个语言替换开篇和结尾号召的标准措辞。",
+      "body": "留空则保留已翻译成所有语言的标准文字。没有自定义文字的语言将使用备用语言。",
+      "edit": "编辑文字",
+      "none": "没有自定义文字——使用标准措辞。",
+      "count": "{count, plural, other {# 段文字}}",
+      "invalid": "部分文字过长。请缩短后再保存。",
+      "defaultLocale": "备用语言",
+      "defaultLocaleHint": "用于没有自定义文字的语言。",
+      "drawerTitle": "自定义文字",
+      "locale": "语言",
+      "heroTitle": "开篇标题",
+      "heroBody": "开篇正文",
+      "closingTitle": "结尾标题",
+      "closingBody": "结尾正文",
+      "standard": "留空：标准文字",
+      "counter": "{count}/{max}",
+      "tooLong": "最多 {max} 个字符。",
+      "done": "完成"
+    },
+    "preview": {
+      "title": "预览",
+      "draft": "未保存的草稿",
+      "locale": "语言",
+      "desktop": "桌面",
+      "mobile": "手机",
+      "frameTitle": "公开首页预览",
+      "unavailable": "无法生成预览。",
+      "fixErrors": "请修正标出的文字以更新预览。"
     }
   }
 }

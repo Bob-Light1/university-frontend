@@ -70,7 +70,7 @@ everything here only decides what is worth drawing.
 | `routes/FeatureGuard.jsx` | Route gate. **Composed with `ProtectedRoute`, never substituted** — one asks about the role, the other about the campus. `read_only` **passes**, and the frozen banner is rendered above the page. |
 | `shared/FeatureGate.jsx` | Section/button. `mode="read"` hides on `hidden`; `mode="write"` also hides on `read_only`. |
 | `shared/FeatureFrozenNotice.jsx` | The single frozen-module banner. Per-button granularity is **out of v1**: announce once above the surface. |
-| `components/AppShell.jsx` | Nav item declares `feature: '<key>'`; **filtering happens there and nowhere else.** |
+| `components/AppShell.jsx` | Nav item declares `feature: '<key>'`; **filtering happens there and nowhere else.** The filtered list is provided to pages through `context/NavItemsContext.jsx` (`useVisibleNavItems()`), which `shared/YourSpaceCard.jsx` reads — never a second feature list. |
 | `hooks/useModuleLabel.js` | Registry key → translated module name. Never show a raw key. |
 | `hooks/useEntitlementPilot.js` | Engine shared by both pilot screens. **No rule is decided frontend-side** — `allowedStates` and the justification minimum travel on the payload. |
 
@@ -158,7 +158,7 @@ Mutating affordances inside are subject to §2 (`FeatureGate mode="write"`) and 
 ## 7. API — Axios
 
 - **Always** the singleton: `import api from '../api/axiosInstance'`. **Never** `fetch()` or a direct `axios` import
-  (exceptions: `AuthContext.jsx` login and the existing `streamAiChat` SSE transport in
+  (exceptions: the cookie-aware `api/sessionClient.js` lifecycle transport and the existing `streamAiChat` SSE transport in
   `services/aiService.js`, which uses fetch + ReadableStream).
 - The interceptor owns three cross-cutting behaviours — never re-implement them per call: refresh-token replay,
   forced logout on refresh failure, entitlement refusal (§2).
@@ -177,6 +177,17 @@ const { user, login, logout, isAuthenticated, hasRole, updateUser } = useAuth();
 //         profileImage?, preferredLanguage?, preferredLocale?, timezone? }
 ```
 `updateUser` — partial merge into user state (used by `LanguageSelector` after save).
+
+`api/sessionClient.js` owns cookie login, refresh and server revocation. It uses
+`VITE_API_BASE_URL`, credentials and the backend-required request header. The
+backend owns the error codes and durations (cross-brick transport tests pin the
+mirror). Bootstrap verifies the live session before restoring cached identity;
+Axios refreshes only expired access, and SSE obtains current access before opening
+a stream. Parallel refresh coalesces; supported tabs serialize cookie operations
+through Web Locks. Old-session responses cannot clear a newer login or retry its
+mutation under a different actor. Logout waits for server revocation. Access is
+15 minutes and the absolute refresh session is seven days; the refresh cookie is
+HttpOnly. See [backend contract and evidence](../backend/docs/architecture/features/auth-session-hardening.md).
 
 ---
 
@@ -247,9 +258,30 @@ Upload → `ProfileImageUploader` / `ImportDialog`; **`react-dropzone` is a depe
 
 ## 12. Role layouts
 
+The mentor workspace is guarded on `mentor` before its layout mounts. A hidden
+module renders the shared translated refusal instead of mounting a dashboard whose
+API calls are refused. Authentication and role guards remain outside this guard. Dashboard shortcuts
+for Results and Courses use the shared read gate, preserving frozen history and
+removing shortcuts for hidden modules.
+
 One folder per role — `src/<role>/<Role>.jsx` served at `/<role>/` — and **all nine wrap `AppShell`**, declaring their own
 `navItems` with `feature` keys (§2). Two exceptions: CAMPUS_MANAGER is `campus/Campus.jsx` at `/campus/:campusId/`,
 and `client/Client.jsx` is the public Tailwind area with no `AppShell`.
+
+**"Your space" card** — every role dashboard (8) renders `shared/YourSpaceCard.jsx` under its header. It lists
+the drawer entries that declare a `space: '<id>'` key, with their text in the `space` namespace
+(`items.<id>.title` / `.body`, and `items.<id>.<role>` where the generic wording reads as written for staff).
+Adding a navigation entry worth presenting = add its `space` key and the texts in 10 locales. Fold state is
+remembered per role on the device (`erp_space_card:<role>`).
+
+**Value delivered** — `components/value/` (`ValueDeliveredPage`, `ValueSummaryCard`, `CampusPicker`), routes
+`/campus/:campusId/value` and `/director/value?campus=`. It renders exactly the metric keys the backend returns,
+grouped by `module` in server order: there is **no metric list in the frontend**. Zero is shown as "available —
+not used", never hidden; change against the previous period is neutral text with an arrow, never a success or
+failure colour.
+
+`<main>` in `AppShell` uses `overflow-x: clip`, not `hidden`: `hidden` makes it a scroll container that never
+scrolls, which silently disables every `position: sticky` inside a page.
 
 ---
 
@@ -287,18 +319,56 @@ Discard: JSX already written to disk, resolved stack traces, superseded design a
 
 ## Product home and deployment identity
 
-The public home sells the academic software; applicant recruitment remains in the
-Next.js portal configured by `VITE_PORTAL_URL`. The local preview uses synthetic
-illustrative data and performs no business API requests.
+The public home presents the **client establishment** (backend
+`docs/architecture/INSTITUTION_SHOWCASE.md`). `context/ShowcaseContext.jsx` makes **one**
+anonymous `GET /campus/showcase?locale=` (`credentials: 'omit'`), shared by Home, Navbar,
+Footer, metadata, sign-in and activation; it is lazy, so signed-in workspaces never request it.
+Modes `full` / `institution` / `login`; the product name and mark appear only in `full`
+(`publicIdentity()` / `usePublicIdentity()` — never `BRAND.name` directly on a signed-out page).
+**Fail closed**: until the answer arrives nothing names the product, and if it fails the page
+is sign-in only. Sections live in `client/components/home/sections/` and render only what the
+payload switches on; anchors derive from the active sections. The ADMIN screen
+`admin/components/showcase/` edits a draft previewed live in `/showcase-preview` (same-origin
+iframe fed by `postMessage`, built server-side by `POST /admin/showcase/preview`).
+`VITE_INSTITUTION_NAME` puts the establishment name in the HTML for link previews.
+Applicant recruitment remains in the Next.js portal; enrollment links come from the backend.
+Browser QA scripts in `scripts/` answer the showcase read locally (`qa-showcase-stub.cjs`).
 
 `src/config/brand.js` owns public product configuration. Set `VITE_BRAND_NAME`
 (default Wewigo), optional `VITE_BRAND_LOGO_URL` and `VITE_BRAND_ICON_URL` before
 building. HTTPS asset URLs or root-relative asset paths are accepted. Rebuild after
 changing these values; branding is deployment-wide, not editable per campus.
 `VITE_SALES_URL` (HTTPS) takes priority over `VITE_SALES_EMAIL`; without either,
-actions lead to the product preview. Optional `VITE_PRIVACY_URL` and `VITE_TERMS_URL`
+there is no commercial contact (and no `/contact` page). It is shown in `full` mode only. Optional `VITE_PRIVACY_URL` and `VITE_TERMS_URL`
 are shown only when configured with valid destinations. No default sales address.
 Keep backend `PRODUCT_BRAND_NAME` and portal `NEXT_PUBLIC_PRODUCT_BRAND_NAME` aligned.
 Existing campus names/logos and the portal's establishment override remain independent.
 The public language selector stores the preference locally without an anonymous
 settings PATCH. Product texts are in the lazy `home` namespace in all ten locales.
+
+## Admission dossier integration
+
+The existing partner lead drawer uses `useAdmissionDossier`, a serialized mutation/
+refresh hook, and `leadService` for private files, requirement configuration, access
+rotation/revocation and optimistic business transitions. `admissionConstants.js`
+mirrors backend statuses/roles/errors and is pinned by the backend contract suite.
+Director/admin alone sees admission; management can finalize a pending student
+with validated class, demographics and username. ActivationResultDialog displays
+one-time credentials from the finalization response; subsequent reads require
+explicit reissue. Read-only scoped identities keep history and cannot mutate.
+The [backend admission note](../backend/docs/architecture/features/online-admission.md)
+owns the API and unfinished acceptance gates. No new environment variable is added.
+
+## WhatsApp Business consent and delivery
+
+All nine authenticated account menus expose the shared
+`components/notifications/WhatsAppConsentDialog.jsx`. The identity-local
+`useWhatsAppConsent` hook and `notificationService` consume the backend's own-consent
+endpoints; `whatsappConsentSchema` mirrors its explicit international-number
+validation. Existing actor channel flags never grant consent. The version comes
+from the server, and the dialog explains scope and withdrawal in all ten locales.
+`NotificationLog` displays provider receipts separately from submission status,
+translates safe skip codes and reads the authenticated campus's UTC-month usage.
+A submission already started is never offered for replay. The backend
+[contract and acceptance](../backend/docs/architecture/features/whatsapp-business.md)
+own policy, transport and release readiness; no Meta credential belongs in Vite.

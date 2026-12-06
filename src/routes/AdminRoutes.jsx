@@ -15,6 +15,7 @@ const EntitlementEstate = lazy(() => import('../admin/components/campuses/Entitl
 const AdminAccounts       = lazy(() => import('../admin/components/accounts/AdminAccounts'));
 const AdminProfile        = lazy(() => import('../admin/components/profile/AdminProfile'));
 const AdminAnnouncements  = lazy(() => import('../admin/components/announcements/AdminAnnouncements'));
+const ShowcaseSettings    = lazy(() => import('../admin/components/showcase/ShowcaseSettings'));
 
 // ─── Phase 2 — Portal content management ──────────────────────────────────────
 const TestimonialsAdmin   = lazy(() => import('../admin/components/portal/TestimonialsAdmin'));
@@ -49,6 +50,8 @@ export const adminRoutes = (
         <Route path="accounts"       element={<AdminAccounts />}      />
         <Route path="profile"        element={<AdminProfile />}       />
         <Route path="announcements"  element={<AdminAnnouncements />} />
+        {/* Public home page of the establishment (institution showcase) */}
+        <Route path="showcase"       element={<ShowcaseSettings />}   />
 
         {/* Phase 3 — AI workspace (chat · search · analytics · advisors) */}
         <Route path="ai"             element={<AiWorkspace />}        />

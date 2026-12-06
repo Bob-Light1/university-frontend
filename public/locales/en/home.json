@@ -7,128 +7,213 @@
   "menu": "Menu",
   "language": "Language",
   "login": "Sign in",
-  "features": "Platform",
-  "preview": "Product tour",
-  "faq": "FAQ",
-  "requestDemo": "Request a demo",
-  "explore": "Explore the platform",
   "contact": "Contact",
   "privacy": "Privacy",
   "terms": "Terms",
   "enrollment": "Looking to enroll?",
-  "eyebrow": "Built for academic institutions",
-  "heroTitle": "Your institution.",
-  "heroAccent": "One connected workspace.",
-  "heroBody": "Bring academic operations, finances and campus teams together. Give everyone the tools they need to move education forward.",
-  "roleAccess": "Role-based access",
-  "multiCampus": "Multi-campus management",
-  "previewEyebrow": "A closer look at your workspace",
-  "tryTabs": "Try the tabs",
-  "previewFootnote": "A clear view of everyday operations.",
-  "workspace": "Workspace",
-  "overview": "Overview",
-  "academics": "Academics",
-  "finance": "Finance",
-  "sampleCampus": "Example campus",
-  "illustration": "Illustration",
-  "sampleData": "Sample data",
-  "sampleRecord": "Illustrative activity",
-  "chartDescription": "Illustrative activity across seven periods",
-  "previewDisclaimer": "Interactive illustration · Synthetic data · No live account",
-  "featuresEyebrow": "The essentials, connected",
-  "featuresTitle": "Less fragmentation. More clarity.",
-  "featuresBody": "From daily administration to campus oversight, keep the work that matters in one place.",
-  "availability": "Available modules depend on your campus configuration and offer.",
-  "rolesEyebrow": "A shared platform. A space for everyone.",
-  "rolesTitle": "The right tools, for every role.",
-  "rolesBody": "Connect leadership, teams and families around the same institution, with access appropriate to each role.",
-  "accessWorkspace": "Access your workspace",
-  "faqEyebrow": "A few useful answers",
-  "faqTitle": "Clarity from the start.",
-  "faqBody": "Understand how the platform fits your institution.",
-  "closingEyebrow": "Make room for what matters",
-  "closingTitle": "Bring your teams together.",
-  "closingBody": "Discover a more connected way to manage your institution.",
-  "footerBody": "Academic operations, people and campuses. Connected.",
   "contactTitle": "Let's talk about your institution.",
   "contactBody": "Tell us about your institution and your needs. Our team is here to help.",
-  "facts": {
-    "title0": "Multi-campus by design",
-    "body0": "Keep your institutions connected.",
-    "title1": "Multilingual workspaces",
-    "body1": "Work in the language you know.",
-    "title2": "Access that fits each role",
-    "body2": "Tools matched to responsibilities."
-  },
-  "featureTitles": {
-    "0": "Academic administration",
-    "1": "Schedules & attendance",
-    "2": "Results & examinations",
-    "3": "Financial tracking",
-    "4": "Documents & communication",
-    "5": "Campus oversight"
-  },
-  "featureBodies": {
-    "0": "Organize student records, classes, subjects and teaching teams.",
-    "1": "Coordinate timetables and record attendance in the same workspace.",
-    "2": "Manage examinations, grades and publication of results.",
-    "3": "Track fees, recorded payments, balances and receipts.",
-    "4": "Keep documents and announcements within reach of your teams.",
-    "5": "Bring campus operations together while keeping access scoped."
-  },
-  "roleTitles": {
-    "0": "Leadership & management",
-    "1": "Teaching & administration",
-    "2": "Students & families"
-  },
-  "roleBodies": {
-    "0": "Follow campus activity and coordinate the teams responsible for daily operations.",
-    "1": "Organize classes, attendance, results and documents using dedicated workspaces.",
-    "2": "Find schedules, published results and the information available to your role."
-  },
-  "questions": {
-    "0": "Can I manage several campuses?",
-    "1": "Does everyone see the same information?",
-    "2": "Which languages are available?",
-    "3": "Are all modules available to everyone?",
-    "4": "Where do applicants register?"
-  },
-  "answers": {
-    "0": "Yes. The platform includes multi-campus oversight and workspaces scoped to individual campuses.",
-    "1": "No. Access depends on the authenticated role, campus and applicable ownership rules.",
-    "2": "The ERP currently supports ten interface languages, including Arabic with right-to-left layouts. Use the language selector to explore them.",
-    "3": "Module availability depends on the offer and configuration of each campus. Product illustrations do not grant access to these modules.",
-    "4": "Applications, programs and applicant activities belong to the separate public portal. Use the enrollment link in the footer."
-  },
-  "previewTitles": {
-    "overview": "Your campus at a glance",
-    "academics": "Academic activity",
-    "finance": "Financial overview"
-  },
-  "charts": {
-    "overview": "Campus activity",
-    "academics": "Attendance overview",
-    "finance": "Recorded payments"
-  },
-  "records": {
-    "overview": "Academic records updated",
-    "academics": "Examination results published",
-    "finance": "Payment receipt issued"
-  },
-  "metricLabels": {
-    "overview0": "Students",
-    "overview1": "Classes",
-    "overview2": "Campuses",
-    "academics0": "Classes",
-    "academics1": "Teachers",
-    "academics2": "Examinations",
-    "finance0": "Collection rate",
-    "finance1": "Pending balances",
-    "finance2": "Receipts"
-  },
+  "contactUnavailable": "Online contact is currently unavailable. Please try again later.",
   "lightMode": "Switch to light mode",
   "darkMode": "Switch to dark mode",
-  "contactUnavailable": "Online contact is currently unavailable. Please try again later.",
-  "pauseBackground": "Pause background animation",
-  "resumeBackground": "Resume background animation"
+  "mySpace": "My space",
+  "poweredBy": "Powered by {product}",
+  "forInstitutions": "Software for schools",
+  "loading": "Loading…",
+  "footerBody": "Results, payments and school life — in one secure space.",
+  "meta": {
+    "title": "Digital campus",
+    "description": "Results, timetables, payments and school life in one secure space for students and families."
+  },
+  "nav": {
+    "benefits": "For families",
+    "spaces": "Spaces",
+    "campuses": "Campuses",
+    "faq": "FAQ"
+  },
+  "hero": {
+    "eyebrow": "Digital campus",
+    "title": "{institution}, connected to every family",
+    "titleNoName": "Your school, connected to every family",
+    "body": "Results as soon as they are published, reminders before each payment is due, timetables, documents and announcements: every student and every family has a secure space, in their own language.",
+    "enroll": "Enroll my child",
+    "enrollChoose": "Choose a campus",
+    "signIn": "Sign in",
+    "mySpace": "Go to my space",
+    "notesLabel": "Highlights",
+    "notePortal": "A personal space for every family",
+    "noteLanguages": "Available in 10 languages",
+    "noteSecure": "Data visible only to those concerned"
+  },
+  "figures": {
+    "label": "Key figures",
+    "students": "Students",
+    "teachers": "Teachers",
+    "campuses": "Campuses",
+    "atLeast": "{value}+"
+  },
+  "benefits": {
+    "eyebrow": "For families",
+    "title": "Follow your child's schooling without chasing information",
+    "body": "What matters reaches you as soon as it happens, in your space and in your language.",
+    "results": {
+      "title": "Results as soon as they are published",
+      "body": "Every grade the school publishes appears in the student's and the parents' space, with a notification."
+    },
+    "reminders": {
+      "title": "Reminders before the due date",
+      "body": "Fee reminders reach the student seven days and three days before each due date, and on the day itself."
+    },
+    "receipts": {
+      "title": "A receipt for every payment",
+      "body": "The school issues a PDF receipt for each recorded payment, in the student's language."
+    },
+    "timetable": {
+      "title": "The timetable at hand",
+      "body": "Classes, rooms and times can be checked at any moment, from a computer or a phone."
+    },
+    "documents": {
+      "title": "School documents",
+      "body": "Certificates and official documents are issued by the school with a verification QR code."
+    },
+    "languages": {
+      "title": "Ten languages",
+      "body": "Everyone chooses their own language — Arabic included, read from right to left."
+    }
+  },
+  "roles": {
+    "eyebrow": "One space per person",
+    "title": "Each person sees what concerns them — and only that",
+    "body": "Parents, students, teachers and partners each have their own space, designed for what they do every day.",
+    "tabsLabel": "Spaces by role",
+    "parent": {
+      "tab": "Parents",
+      "title": "The parent space",
+      "body": "Follow each of your children from a single account.",
+      "points": [
+        "Results and averages, subject by subject",
+        "Announcements and messages from the school",
+        "One account for all your children"
+      ]
+    },
+    "student": {
+      "tab": "Students",
+      "title": "The student space",
+      "body": "Everything a student needs for the week, in one place.",
+      "points": [
+        "Today's timetable",
+        "Grades as soon as they are published",
+        "Exams and online submissions"
+      ]
+    },
+    "teacher": {
+      "tab": "Teachers",
+      "title": "The teacher space",
+      "body": "Less paperwork, more time for teaching.",
+      "points": [
+        "Attendance in a few taps",
+        "Grade entry by class and subject",
+        "Timetable and exams at a glance"
+      ]
+    },
+    "partner": {
+      "tab": "Partners",
+      "title": "The partner space",
+      "body": "For those who recommend the school.",
+      "points": [
+        "A personal referral link and QR code",
+        "Applications followed step by step",
+        "Commissions tracked transparently"
+      ]
+    }
+  },
+  "illustration": {
+    "example": "Example",
+    "latestResults": "Latest results",
+    "grade": "{score}/20",
+    "today": "Today",
+    "newResult": "New result published",
+    "attendance": "Attendance — Class 6B",
+    "student": "Student {n}",
+    "present": "Present",
+    "absent": "Absent",
+    "gradesEntered": "Grades entered: {done}/{total}",
+    "applications": "Applications",
+    "stages": {
+      "new": "New",
+      "contacted": "Contacted",
+      "enrolled": "Enrolled"
+    },
+    "referralLink": "Your referral link is active",
+    "subjects": {
+      "math": "Mathematics",
+      "language": "Literature",
+      "science": "Sciences"
+    },
+    "newAnnouncement": "New announcement from the school"
+  },
+  "campuses": {
+    "eyebrow": "Our campuses",
+    "title": "Find the campus near you",
+    "body": "Each campus has its own page to learn more and apply online.",
+    "enroll": "Apply",
+    "visit": "Visit"
+  },
+  "trust": {
+    "eyebrow": "Privacy and security",
+    "title": "Your family's data stays your family's",
+    "body": "Protection is built into the platform, not added afterwards.",
+    "isolation": {
+      "title": "Strict separation",
+      "body": "Each campus and each role sees only its own data. A family never sees another family's information."
+    },
+    "sessions": {
+      "title": "Sessions under control",
+      "body": "Connections expire on their own and can be closed remotely, on every device."
+    },
+    "lockout": {
+      "title": "Protection against intrusion",
+      "body": "After five failed sign-in attempts, the account is locked for fifteen minutes."
+    },
+    "deletion": {
+      "title": "Nothing disappears silently",
+      "body": "A permanent deletion requires several confirmations and leaves a lasting record."
+    }
+  },
+  "faq": {
+    "eyebrow": "Questions",
+    "title": "Questions families ask",
+    "body": "Can't find your answer? The school's administration is there to help.",
+    "access": {
+      "q": "How do I get my access?",
+      "a": "When your account is created, the school sends you an activation link. You choose your password and your space is ready."
+    },
+    "languages": {
+      "q": "Which languages are available?",
+      "a": "Ten: English, French, Spanish, Arabic, Chinese, German, Portuguese, Italian, Russian and Japanese. Everyone chooses their own."
+    },
+    "privacy": {
+      "q": "Can other families see my information?",
+      "a": "No. Each person sees only what concerns them: a parent sees their own children, a student their own results."
+    },
+    "enroll": {
+      "q": "How do I enroll my child?",
+      "a": "When a campus accepts online applications, apply from its page; otherwise, contact the school. The school then contacts you to complete the enrollment."
+    },
+    "forgot": {
+      "q": "I forgot my password. What should I do?",
+      "a": "Contact the school's administration: it can reset your password and send you new access."
+    }
+  },
+  "closing": {
+    "title": "Your space is waiting for you",
+    "body": "Sign in to follow results, announcements and school life.",
+    "enrollTitle": "Ready to join us?",
+    "enrollBody": "Applications are made online, in a few minutes."
+  },
+  "signIn": {
+    "title": "Welcome to {institution}",
+    "titleNoName": "Welcome",
+    "body": "Sign in to reach your space."
+  }
 }

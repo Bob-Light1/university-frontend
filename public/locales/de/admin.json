@@ -16,7 +16,9 @@
     "faq": "FAQ",
     "coursePreviews": "Kursvorschauen",
     "competition": "Wettbewerb",
-    "applications": "Bewerbungen"
+    "applications": "Bewerbungen",
+    "showcase": "Startseite",
+    "value": "Erbrachter Nutzen"
   },
   "dashboard": {
     "welcome": "Willkommen zurück, {name}",
@@ -374,6 +376,86 @@
       "inscription": "Anmeldung",
       "tarifs": "Preise",
       "formations": "Programme"
+    }
+  },
+  "showcase": {
+    "title": "Öffentliche Startseite",
+    "subtitle": "Was Besucher, Familien und Partner unter der Adresse der Einrichtung sehen. Nur ein Plattformadministrator kann sie ändern, und jede Änderung wird im Audit-Journal festgehalten.",
+    "lastSaved": "Zuletzt gespeichert am {date} · Revision {revision}",
+    "neverSaved": "Standardeinstellungen — nie geändert.",
+    "save": "Speichern",
+    "saving": "Wird gespeichert…",
+    "discard": "Änderungen verwerfen",
+    "saved": "Startseite gespeichert. Besucher sehen sie in etwa 5 Minuten.",
+    "saveError": "Die Startseite konnte nicht gespeichert werden.",
+    "loadError": "Die Einstellungen der Startseite konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "propagation": "Gespeicherte Änderungen erreichen die Besucher in etwa 5 Minuten: Die Seite wird zwischengespeichert, damit sie für alle schnell bleibt.",
+    "conflict": "Jemand anderes hat die Startseite inzwischen gespeichert. Laden Sie neu, um diese Version zu sehen — Ihre nicht gespeicherten Änderungen gehen verloren.",
+    "reload": "Neu laden",
+    "refused": "Einige Einstellungen wurden abgelehnt:",
+    "mode": {
+      "title": "Darstellung",
+      "full": {
+        "label": "Vollständiges Schaufenster",
+        "body": "Die Präsentation der Einrichtung mit dem dezenten Hinweis „Bereitgestellt von {product}“."
+      },
+      "institution": {
+        "label": "Nur die Einrichtung",
+        "body": "Dieselbe Präsentation, ohne jeden Hinweis auf die Plattform."
+      },
+      "login": {
+        "label": "Nur Anmeldung",
+        "body": "Die Startseite zeigt nur den Zugang zur Anmeldung."
+      }
+    },
+    "sections": {
+      "title": "Abschnitte",
+      "loginHint": "Im Modus „Nur Anmeldung“ werden keine Abschnitte angezeigt.",
+      "figures": "Kennzahlen",
+      "benefits": "Was Familien gewinnen",
+      "roles": "Ein Bereich für jeden",
+      "campuses": "Unsere Standorte",
+      "trust": "Datenschutz und Sicherheit",
+      "faq": "Fragen der Familien",
+      "closing": "Abschließender Aufruf"
+    },
+    "figures": {
+      "students": "Schüler",
+      "teachers": "Lehrkräfte",
+      "campuses": "Standorte",
+      "hint": "Zahlen werden abgerundet und erst ab einem Mindestwert veröffentlicht; darunter erscheint die Zahl nicht."
+    },
+    "texts": {
+      "title": "Eigene Texte",
+      "summary": "Ersetzen Sie die Standardformulierung der Einleitung und des abschließenden Aufrufs, Sprache für Sprache.",
+      "body": "Ein leeres Feld behält den Standardtext, in alle Sprachen übersetzt. Eine Sprache ohne eigenen Text verwendet die Ersatzsprache.",
+      "edit": "Texte bearbeiten",
+      "none": "Kein eigener Text — die Standardformulierung wird verwendet.",
+      "count": "{count, plural, one {# Text} other {# Texte}}",
+      "invalid": "Einige Texte sind zu lang. Kürzen Sie sie, um zu speichern.",
+      "defaultLocale": "Ersatzsprache",
+      "defaultLocaleHint": "Wird für eine Sprache ohne eigenen Text verwendet.",
+      "drawerTitle": "Eigene Texte",
+      "locale": "Sprache",
+      "heroTitle": "Titel der Einleitung",
+      "heroBody": "Text der Einleitung",
+      "closingTitle": "Titel des Aufrufs",
+      "closingBody": "Text des Aufrufs",
+      "standard": "Leer: Standardtext",
+      "counter": "{count}/{max}",
+      "tooLong": "Höchstens {max} Zeichen.",
+      "done": "Fertig"
+    },
+    "preview": {
+      "title": "Vorschau",
+      "draft": "Nicht gespeicherter Entwurf",
+      "locale": "Sprache",
+      "desktop": "Desktop",
+      "mobile": "Mobil",
+      "frameTitle": "Vorschau der öffentlichen Startseite",
+      "unavailable": "Die Vorschau konnte nicht erstellt werden.",
+      "fixErrors": "Korrigieren Sie die markierten Texte, um die Vorschau zu aktualisieren."
     }
   }
 }

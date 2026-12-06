@@ -13,6 +13,7 @@ import { getStaffDashboard }   from '../../../services/staffService';
 import { useAppTranslation }   from '../../../hooks/useAppTranslation';
 
 import { staffPrimary } from '../../../theme/staffTokens';
+import YourSpaceCard from '../../../components/shared/YourSpaceCard';
 
 const STAFF_GRADIENT = 'linear-gradient(135deg, #00695C 0%, #26A69A 100%)';
 
@@ -122,6 +123,9 @@ export default function StaffDashboard() {
           <DashboardCustomize sx={{ fontSize: 48, opacity: 0.3 }} />
         </Stack>
       </Paper>
+
+      {/* What this space offers — the entries the navigation shows. */}
+      <YourSpaceCard />
 
       {error && <Alert severity="error" sx={{ mb: 2, borderRadius: 2 }}>{error}</Alert>}
 

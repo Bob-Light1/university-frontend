@@ -1,0 +1,141 @@
+{
+  "title": "您的空间",
+  "subtitle": "您在这里可以做的一切，集中在一处。",
+  "show": "展开",
+  "hide": "收起",
+  "items": {
+    "results": {
+      "title": "成绩",
+      "body": "向学生和家庭发布的成绩、平均分和成绩单。",
+      "parent": "孩子的成绩和平均分，一经发布即可查看。",
+      "student": "您的成绩和平均分，一经发布即可查看。",
+      "teacher": "录入所教班级的成绩并跟踪平均分。"
+    },
+    "attendance": {
+      "title": "考勤",
+      "body": "点名与考勤记录。",
+      "parent": "孩子的缺勤和迟到情况。",
+      "student": "您的考勤记录。",
+      "teacher": "为所教班级点名。"
+    },
+    "schedule": {
+      "title": "课表",
+      "body": "按周查看课程、教室和时间。",
+      "parent": "孩子的每周课表。",
+      "student": "您的每周课表：课程、教室和时间。",
+      "teacher": "您的授课课表，按周查看。"
+    },
+    "transcripts": {
+      "title": "成绩单",
+      "body": "成绩单与学业记录。",
+      "parent": "孩子各学期的成绩单。"
+    },
+    "examination": {
+      "title": "考试",
+      "body": "考试场次、试卷与阅卷。",
+      "student": "您的在线考试及其结果。",
+      "teacher": "创建、组织并批改考试。"
+    },
+    "courses": {
+      "title": "课程",
+      "body": "课程资料与教学大纲。",
+      "student": "您的课程资料。",
+      "teacher": "与所教班级共享的课程资料。"
+    },
+    "documents": {
+      "title": "文件",
+      "body": "正式文件、证明和模板。",
+      "student": "您的证明和学校文件。",
+      "teacher": "您的文件以及与您共享的文件。"
+    },
+    "finance": {
+      "title": "费用与缴费",
+      "body": "费用、缴费、收据和支出。",
+      "student": "您的费用、缴费和截止日期。"
+    },
+    "kit": {
+      "title": "推荐工具包",
+      "body": "您的推荐链接和二维码，随时可分享。"
+    },
+    "leads": {
+      "title": "我的推荐",
+      "body": "您带来的申请以及每份申请的进展。"
+    },
+    "commissions": {
+      "title": "佣金",
+      "body": "通过推荐获得的佣金。"
+    },
+    "notifications": {
+      "title": "通知",
+      "body": "学校发来的消息。"
+    },
+    "students": {
+      "title": "学生",
+      "body": "学生档案、注册和账户。"
+    },
+    "teachers": {
+      "title": "教师",
+      "body": "教师档案与任课安排。"
+    },
+    "parents": {
+      "title": "家长",
+      "body": "家长账户及其关注的孩子。"
+    },
+    "classes": {
+      "title": "班级",
+      "body": "班级、年级及其学生。"
+    },
+    "subjects": {
+      "title": "科目",
+      "body": "科目、权重和院系。"
+    },
+    "gaet": {
+      "title": "自动排课",
+      "body": "根据您的约束生成、无冲突的课表。"
+    },
+    "partners": {
+      "title": "合作伙伴",
+      "body": "推荐合作伙伴及其申请和佣金。"
+    },
+    "staff": {
+      "title": "职员",
+      "body": "职员及其权限。"
+    },
+    "mentors": {
+      "title": "导师",
+      "body": "导师及其指导的学生。"
+    },
+    "mentees": {
+      "title": "我的学生",
+      "body": "您指导的学生。"
+    },
+    "ai": {
+      "title": "AI 助手",
+      "body": "基于学校文件和数据的回答。"
+    },
+    "announcements": {
+      "title": "公告",
+      "body": "面向学生、家庭和职员的公告。"
+    },
+    "deliveryLog": {
+      "title": "发送记录",
+      "body": "发送了什么、发给了谁、是否送达。"
+    },
+    "settings": {
+      "title": "设置",
+      "body": "校区偏好、语言和格式。"
+    },
+    "print": {
+      "title": "打印",
+      "body": "批量打印成绩单和学业文件。"
+    },
+    "campuses": {
+      "title": "校区",
+      "body": "学校所有校区，一览无余。"
+    },
+    "value": {
+      "title": "已交付价值",
+      "body": "平台为校区所做的工作，按周期计量。"
+    }
+  }
+}

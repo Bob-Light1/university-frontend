@@ -1,0 +1,111 @@
+{
+  "title": "Valor aportado",
+  "subtitle": "Lo que la plataforma hizo por {campus}, contado a partir de sus propios registros.",
+  "subtitleNoCampus": "Lo que la plataforma hizo por el campus, contado a partir de sus propios registros.",
+  "periodLabel": "Periodo",
+  "periods": {
+    "30d": "30 días",
+    "90d": "90 días",
+    "365d": "12 meses"
+  },
+  "window": "Del {from} al {to} (UTC).",
+  "change": "{change} respecto a los {period} anteriores",
+  "same": "Igual que los {period} anteriores",
+  "previousZero": "Ninguno en el periodo anterior",
+  "unused": "Disponible: sin uso en este periodo.",
+  "readOnly": "Solo lectura",
+  "incomplete": "Algunas cifras no se han podido medir ahora; las demás están completas. Recargue en un momento.",
+  "notComparable": "Aún no hay comparación: el campus no existía durante todo el periodo anterior.",
+  "empty": "Ningún módulo medido forma parte de la oferta de este campus.",
+  "method": "Las cifras proceden de los registros de la plataforma en el periodo mostrado; se excluyen los elementos eliminados. No se estima nada.",
+  "error": "No se pudo cargar el informe.",
+  "forbidden": "Este informe corresponde a otro campus.",
+  "retry": "Reintentar",
+  "campus": "Campus",
+  "noCampus": "No se encontró ningún campus",
+  "summaryTitle": "Valor aportado",
+  "summarySubtitle": "Medido en los últimos {period}.",
+  "seeAll": "Ver todo",
+  "modules": {
+    "notification": "Comunicación con las familias",
+    "finance": "Cuotas",
+    "result": "Resultados",
+    "student": "Asistencia de alumnos",
+    "teacher": "Asistencia de docentes",
+    "document": "Documentos",
+    "exam": "Exámenes",
+    "gaet": "Horarios",
+    "partner": "Admisiones",
+    "announcement": "Anuncios"
+  },
+  "metrics": {
+    "familyNotifications": {
+      "label": "Mensajes entregados a las familias",
+      "hint": "Notificaciones entregadas a alumnos y padres en su espacio."
+    },
+    "paymentReminders": {
+      "label": "Recordatorios y avisos de pago",
+      "hint": "Recordatorios de cuotas y avisos de pago entregados."
+    },
+    "paymentsRecorded": {
+      "label": "Pagos registrados",
+      "hint": "Cada uno con un recibo disponible a petición."
+    },
+    "resultsPublished": {
+      "label": "Resultados publicados",
+      "hint": "Notas visibles para alumnos y familias."
+    },
+    "studentAttendance": {
+      "label": "Registros de asistencia de alumnos",
+      "hint": "Entradas de asistencia registradas para alumnos."
+    },
+    "teacherAttendance": {
+      "label": "Registros de asistencia de docentes",
+      "hint": "Entradas de asistencia registradas para docentes."
+    },
+    "documentsCreated": {
+      "label": "Documentos producidos",
+      "hint": "Creados, generados desde una plantilla o duplicados."
+    },
+    "documentsShared": {
+      "label": "Documentos compartidos",
+      "hint": "Enlaces para compartir emitidos."
+    },
+    "documentsDownloaded": {
+      "label": "Documentos descargados o impresos",
+      "hint": "Descargas e impresiones de documentos."
+    },
+    "examsHeld": {
+      "label": "Exámenes realizados",
+      "hint": "Sesiones de examen finalizadas."
+    },
+    "examSubmissions": {
+      "label": "Ejercicios recibidos",
+      "hint": "Ejercicios entregados en línea."
+    },
+    "timetablesPublished": {
+      "label": "Horarios publicados",
+      "hint": "Horarios generados puestos en vigor."
+    },
+    "sessionsScheduled": {
+      "label": "Sesiones programadas",
+      "hint": "Sesiones colocadas por el generador de horarios."
+    },
+    "applicationsReceived": {
+      "label": "Solicitudes recibidas",
+      "hint": "Preinscripciones en línea, referidos incluidos."
+    },
+    "enrollments": {
+      "label": "Matrículas",
+      "hint": "Solicitudes convertidas en alumnos matriculados."
+    },
+    "announcementsPublished": {
+      "label": "Anuncios publicados",
+      "hint": "Anuncios difundidos en el campus."
+    },
+    "announcementReads": {
+      "label": "Lecturas de anuncios",
+      "hint": "Como mínimo: una lectura se cuenta una vez por persona."
+    }
+  }
+}

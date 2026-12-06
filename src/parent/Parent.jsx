@@ -54,10 +54,10 @@ export default function Parent() {
   const navItems = [
     { link: '/',                     label: 'Home',       icon: HomeIcon,               disabled: false },
     { link: '/parent',               label: 'Dashboard',  icon: DashboardCustomizeIcon, disabled: false },
-    { link: childLink('results'),    label: 'Results',    icon: TrendingUpIcon,         disabled: !firstChildId, feature: 'result' },
-    { link: childLink('attendance'), label: 'Attendance', icon: AccessTimeIcon,         disabled: !firstChildId },
-    { link: childLink('schedule'),   label: 'Schedule',   icon: EventNoteIcon,          disabled: !firstChildId },
-    { link: childLink('transcripts'),label: 'Transcripts',icon: DescriptionIcon,        disabled: !firstChildId, feature: 'result' },
+    { link: childLink('results'),    label: 'Results',    icon: TrendingUpIcon,         disabled: !firstChildId, feature: 'result', space: 'results' },
+    { link: childLink('attendance'), label: 'Attendance', icon: AccessTimeIcon,         disabled: !firstChildId, space: 'attendance' },
+    { link: childLink('schedule'),   label: 'Schedule',   icon: EventNoteIcon,          disabled: !firstChildId, space: 'schedule' },
+    { link: childLink('transcripts'),label: 'Transcripts',icon: DescriptionIcon,        disabled: !firstChildId, feature: 'result', space: 'transcripts' },
   ];
 
   return (

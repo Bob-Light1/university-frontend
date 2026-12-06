@@ -13,18 +13,20 @@
  */
 
 import { useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Box, CircularProgress, Typography } from '@mui/material';
-import { PORTAL_URL } from '../../../config/env';
+import { BRAND } from '../../../config/brand';
 
 const BRAND_GRADIENT = 'linear-gradient(135deg, #ff7f3e 0%, #ff9f5a 100%)';
 
 /**
  * Builds the portal destination for a legacy ERP referral visit.
  * With a code → portal short link `/r/{CODE}`; without one → portal home.
+ * Null when the deployment has no valid portal origin.
  */
 function buildPortalTarget(ref, src) {
-  const base = String(PORTAL_URL || '').replace(/\/+$/, '');
+  const base = BRAND.portal;
+  if (!base) return null;
   if (!ref) return `${base}/`;
   const code = encodeURIComponent(ref.toUpperCase().trim());
   const query = src ? `?src=${encodeURIComponent(src)}` : '';
@@ -33,13 +35,16 @@ function buildPortalTarget(ref, src) {
 
 export default function PreRegistration() {
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const ref = searchParams.get('ref') || '';
   const src = searchParams.get('src') || '';
 
   useEffect(() => {
+    const target = buildPortalTarget(ref, src);
     // Replace (not push) so the back button skips this transient redirect.
-    window.location.replace(buildPortalTarget(ref, src));
-  }, [ref, src]);
+    if (target) window.location.replace(target);
+    else navigate('/', { replace: true });
+  }, [ref, src, navigate]);
 
   return (
     <Box

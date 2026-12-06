@@ -7,128 +7,213 @@
   "menu": "Menu",
   "language": "Lingua",
   "login": "Accedi",
-  "features": "Funzionalità",
-  "preview": "Anteprima",
-  "faq": "Domande frequenti",
-  "requestDemo": "Richiedi una demo",
-  "explore": "Esplora la piattaforma",
   "contact": "Contatti",
   "privacy": "Privacy",
   "terms": "Condizioni",
   "enrollment": "Vuoi iscriverti?",
-  "eyebrow": "Per gli istituti di formazione",
-  "heroTitle": "Il tuo istituto.",
-  "heroAccent": "Un unico spazio connesso.",
-  "heroBody": "Riunisci didattica, finanze e team dei campus. Offri a ogni persona gli strumenti necessari per lavorare meglio.",
-  "roleAccess": "Accesso per ruolo",
-  "multiCampus": "Gestione multicampus",
-  "previewEyebrow": "Uno sguardo al tuo spazio di lavoro",
-  "tryTabs": "Prova le schede",
-  "previewFootnote": "Una visione chiara delle attività quotidiane.",
-  "workspace": "Spazio di lavoro",
-  "overview": "Panoramica",
-  "academics": "Didattica",
-  "finance": "Finanze",
-  "sampleCampus": "Campus di esempio",
-  "illustration": "Illustrazione",
-  "sampleData": "Dati fittizi",
-  "sampleRecord": "Attività illustrativa",
-  "chartDescription": "Attività illustrativa su sette periodi",
-  "previewDisclaimer": "Anteprima interattiva · Dati fittizi · Nessun account reale",
-  "featuresEyebrow": "L'essenziale, connesso",
-  "featuresTitle": "Meno frammentazione. Più chiarezza.",
-  "featuresBody": "Dall'amministrazione quotidiana al coordinamento dei campus, riunisci le attività importanti.",
-  "availability": "I moduli disponibili dipendono dalla configurazione e dall'offerta del campus.",
-  "rolesEyebrow": "Una piattaforma, uno spazio per ciascuno",
-  "rolesTitle": "Gli strumenti giusti per ogni ruolo.",
-  "rolesBody": "Collega direzione, team e famiglie con accessi adeguati alle loro responsabilità.",
-  "accessWorkspace": "Accedi al tuo spazio",
-  "faqEyebrow": "Risposte utili",
-  "faqTitle": "Chiarezza fin dall'inizio.",
-  "faqBody": "Scopri come la piattaforma si adatta al tuo istituto.",
-  "closingEyebrow": "Spazio a ciò che conta",
-  "closingTitle": "Connetti i tuoi team.",
-  "closingBody": "Scopri una gestione più integrata del tuo istituto.",
-  "footerBody": "Didattica, persone e campus. Connessi.",
   "contactTitle": "Parliamo del tuo istituto.",
   "contactBody": "Parlaci del tuo istituto e delle tue esigenze. Il nostro team è qui per aiutarti.",
-  "facts": {
-    "title0": "Pensata per più campus",
-    "body0": "Mantieni connessi i tuoi istituti.",
-    "title1": "Spazi multilingue",
-    "body1": "Lavora nella tua lingua.",
-    "title2": "Accessi adatti ai ruoli",
-    "body2": "Strumenti per ogni responsabilità."
-  },
-  "featureTitles": {
-    "0": "Amministrazione accademica",
-    "1": "Orari e presenze",
-    "2": "Risultati ed esami",
-    "3": "Monitoraggio finanziario",
-    "4": "Documenti e comunicazione",
-    "5": "Supervisione dei campus"
-  },
-  "featureBodies": {
-    "0": "Organizza fascicoli, classi, materie e team didattici.",
-    "1": "Coordina gli orari e registra le presenze nello stesso spazio.",
-    "2": "Gestisci esami, voti e pubblicazione dei risultati.",
-    "3": "Monitora rette, pagamenti registrati, saldi e ricevute.",
-    "4": "Rendi documenti e comunicazioni accessibili ai tuoi team.",
-    "5": "Riunisci le attività dei campus con accessi delimitati."
-  },
-  "roleTitles": {
-    "0": "Direzione e responsabili",
-    "1": "Docenti e amministrazione",
-    "2": "Studenti e famiglie"
-  },
-  "roleBodies": {
-    "0": "Segui le attività dei campus e coordina i team.",
-    "1": "Organizza lezioni, presenze, risultati e documenti in spazi dedicati.",
-    "2": "Consulta orari, risultati pubblicati e informazioni disponibili per il tuo ruolo."
-  },
-  "questions": {
-    "0": "Posso gestire più campus?",
-    "1": "Tutti vedono le stesse informazioni?",
-    "2": "Quali lingue sono disponibili?",
-    "3": "Tutti possono accedere a tutti i moduli?",
-    "4": "Dove si iscrivono i candidati?"
-  },
-  "answers": {
-    "0": "Sì. La piattaforma offre supervisione multicampus e spazi riservati a ogni campus.",
-    "1": "No. Gli accessi dipendono dal ruolo autenticato, dal campus e dalle regole di appartenenza.",
-    "2": "L’ERP supporta dieci lingue, incluso l’arabo con layout da destra a sinistra. Usa il selettore per scoprirle.",
-    "3": "La disponibilità dipende dall’offerta e dalla configurazione del campus. Le illustrazioni non concedono accesso ai moduli.",
-    "4": "Candidature, programmi e attività dei candidati appartengono al portale pubblico separato. Usa il link di iscrizione nel piè di pagina."
-  },
-  "previewTitles": {
-    "overview": "Il tuo campus a colpo d’occhio",
-    "academics": "Attività accademica",
-    "finance": "Panoramica finanziaria"
-  },
-  "charts": {
-    "overview": "Attività del campus",
-    "academics": "Panoramica presenze",
-    "finance": "Pagamenti registrati"
-  },
-  "records": {
-    "overview": "Fascicoli aggiornati",
-    "academics": "Risultati pubblicati",
-    "finance": "Ricevuta di pagamento emessa"
-  },
-  "metricLabels": {
-    "overview0": "Studenti",
-    "overview1": "Classi",
-    "overview2": "Campus",
-    "academics0": "Classi",
-    "academics1": "Docenti",
-    "academics2": "Esami",
-    "finance0": "Tasso di riscossione",
-    "finance1": "Saldi in sospeso",
-    "finance2": "Ricevute"
-  },
+  "contactUnavailable": "Il contatto online non è al momento disponibile. Riprova più tardi.",
   "lightMode": "Passa alla modalità chiara",
   "darkMode": "Passa alla modalità scura",
-  "contactUnavailable": "Il contatto online non è al momento disponibile. Riprova più tardi.",
-  "pauseBackground": "Metti in pausa l’animazione dello sfondo",
-  "resumeBackground": "Riprendi l’animazione dello sfondo"
+  "mySpace": "Il mio spazio",
+  "poweredBy": "Realizzato con {product}",
+  "forInstitutions": "Software per istituti scolastici",
+  "loading": "Caricamento…",
+  "footerBody": "Voti, pagamenti e vita scolastica — in uno spazio sicuro.",
+  "meta": {
+    "title": "Campus digitale",
+    "description": "Voti, orari, pagamenti e vita scolastica in uno spazio sicuro per studenti e famiglie."
+  },
+  "nav": {
+    "benefits": "Per le famiglie",
+    "spaces": "Spazi",
+    "campuses": "Sedi",
+    "faq": "Domande"
+  },
+  "hero": {
+    "eyebrow": "Campus digitale",
+    "title": "{institution}, in contatto con ogni famiglia",
+    "titleNoName": "La vostra scuola, in contatto con ogni famiglia",
+    "body": "I voti appena pubblicati, promemoria prima di ogni scadenza, orari, documenti e avvisi: ogni studente e ogni famiglia ha uno spazio sicuro, nella propria lingua.",
+    "enroll": "Iscrivere mio figlio",
+    "enrollChoose": "Scegliere una sede",
+    "signIn": "Accedi",
+    "mySpace": "Vai al mio spazio",
+    "notesLabel": "In evidenza",
+    "notePortal": "Uno spazio personale per ogni famiglia",
+    "noteLanguages": "Disponibile in 10 lingue",
+    "noteSecure": "Dati visibili solo alle persone interessate"
+  },
+  "figures": {
+    "label": "Dati principali",
+    "students": "Studenti",
+    "teachers": "Docenti",
+    "campuses": "Sedi",
+    "atLeast": "{value}+"
+  },
+  "benefits": {
+    "eyebrow": "Per le famiglie",
+    "title": "Seguire il percorso scolastico di vostro figlio senza rincorrere le informazioni",
+    "body": "Ciò che conta vi raggiunge appena accade, nel vostro spazio e nella vostra lingua.",
+    "results": {
+      "title": "I voti appena pubblicati",
+      "body": "Ogni voto pubblicato dalla scuola compare nello spazio dello studente e dei genitori, con una notifica."
+    },
+    "reminders": {
+      "title": "Promemoria prima della scadenza",
+      "body": "I promemoria di pagamento raggiungono lo studente sette e tre giorni prima di ogni scadenza, e il giorno stesso."
+    },
+    "receipts": {
+      "title": "Una ricevuta per ogni pagamento",
+      "body": "La scuola emette una ricevuta in PDF per ogni pagamento registrato, nella lingua dello studente."
+    },
+    "timetable": {
+      "title": "L'orario sempre a portata di mano",
+      "body": "Lezioni, aule e orari si consultano in qualsiasi momento, dal computer o dal telefono."
+    },
+    "documents": {
+      "title": "Documenti scolastici",
+      "body": "Certificati e documenti ufficiali sono rilasciati con un codice QR di verifica."
+    },
+    "languages": {
+      "title": "Dieci lingue",
+      "body": "Ognuno sceglie la propria lingua — compreso l'arabo, letto da destra a sinistra."
+    }
+  },
+  "roles": {
+    "eyebrow": "Uno spazio per ciascuno",
+    "title": "Ognuno vede ciò che lo riguarda — e solo quello",
+    "body": "Genitori, studenti, docenti e partner hanno ciascuno il proprio spazio, pensato per ciò che fanno ogni giorno.",
+    "tabsLabel": "Spazi per ruolo",
+    "parent": {
+      "tab": "Genitori",
+      "title": "Lo spazio genitori",
+      "body": "Seguite ciascuno dei vostri figli da un unico account.",
+      "points": [
+        "Voti e medie, materia per materia",
+        "Avvisi e messaggi della scuola",
+        "Un solo account per tutti i vostri figli"
+      ]
+    },
+    "student": {
+      "tab": "Studenti",
+      "title": "Lo spazio studente",
+      "body": "Tutto ciò che serve a uno studente per la settimana, in un unico posto.",
+      "points": [
+        "L'orario del giorno",
+        "I voti appena pubblicati",
+        "Esami e consegne online"
+      ]
+    },
+    "teacher": {
+      "tab": "Docenti",
+      "title": "Lo spazio docente",
+      "body": "Meno burocrazia, più tempo per insegnare.",
+      "points": [
+        "L'appello in pochi tocchi",
+        "Inserimento dei voti per classe e materia",
+        "Orario ed esami a colpo d'occhio"
+      ]
+    },
+    "partner": {
+      "tab": "Partner",
+      "title": "Lo spazio partner",
+      "body": "Per chi raccomanda la scuola.",
+      "points": [
+        "Un link di segnalazione e un codice QR personali",
+        "Candidature seguite passo dopo passo",
+        "Commissioni monitorate in trasparenza"
+      ]
+    }
+  },
+  "illustration": {
+    "example": "Esempio",
+    "latestResults": "Ultimi voti",
+    "grade": "{score}/20",
+    "newAnnouncement": "Nuovo avviso della scuola",
+    "today": "Oggi",
+    "newResult": "Nuovo voto pubblicato",
+    "attendance": "Appello — Classe 1ª B",
+    "student": "Studente {n}",
+    "present": "Presente",
+    "absent": "Assente",
+    "gradesEntered": "Voti inseriti: {done}/{total}",
+    "applications": "Candidature",
+    "stages": {
+      "new": "Nuove",
+      "contacted": "Contattate",
+      "enrolled": "Iscritte"
+    },
+    "referralLink": "Il vostro link di segnalazione è attivo",
+    "subjects": {
+      "math": "Matematica",
+      "language": "Italiano",
+      "science": "Scienze"
+    }
+  },
+  "campuses": {
+    "eyebrow": "Le nostre sedi",
+    "title": "Trovate la sede più vicina",
+    "body": "Ogni sede ha la propria pagina per saperne di più e candidarsi online.",
+    "enroll": "Candidati",
+    "visit": "Scopri"
+  },
+  "trust": {
+    "eyebrow": "Riservatezza e sicurezza",
+    "title": "I dati della vostra famiglia restano vostri",
+    "body": "La protezione è integrata nella piattaforma, non aggiunta dopo.",
+    "isolation": {
+      "title": "Separazione rigorosa",
+      "body": "Ogni sede e ogni ruolo vede solo i propri dati. Una famiglia non vede mai le informazioni di un'altra."
+    },
+    "sessions": {
+      "title": "Sessioni sotto controllo",
+      "body": "Gli accessi scadono da soli e possono essere chiusi a distanza, su tutti i dispositivi."
+    },
+    "lockout": {
+      "title": "Protezione dalle intrusioni",
+      "body": "Dopo cinque tentativi di accesso falliti, l'account viene bloccato per quindici minuti."
+    },
+    "deletion": {
+      "title": "Niente scompare in silenzio",
+      "body": "Una cancellazione definitiva richiede più conferme e lascia una traccia duratura."
+    }
+  },
+  "faq": {
+    "eyebrow": "Domande",
+    "title": "Le domande delle famiglie",
+    "body": "Non trovate la risposta? La segreteria della scuola è a vostra disposizione.",
+    "access": {
+      "q": "Come ottengo il mio accesso?",
+      "a": "Alla creazione del vostro account, la scuola vi invia un link di attivazione. Scegliete la password e il vostro spazio è pronto."
+    },
+    "languages": {
+      "q": "In quali lingue è disponibile?",
+      "a": "Dieci: inglese, francese, spagnolo, arabo, cinese, tedesco, portoghese, italiano, russo e giapponese. Ognuno sceglie la propria."
+    },
+    "privacy": {
+      "q": "Altre famiglie possono vedere le mie informazioni?",
+      "a": "No. Ognuno vede solo ciò che lo riguarda: un genitore vede i propri figli, uno studente i propri voti."
+    },
+    "enroll": {
+      "q": "Come iscrivo mio figlio?",
+      "a": "Quando una sede accetta candidature online, candidatevi dalla sua pagina; altrimenti contattate la scuola. La scuola vi ricontatterà per completare l'iscrizione."
+    },
+    "forgot": {
+      "q": "Ho dimenticato la password. Cosa faccio?",
+      "a": "Contattate la segreteria della scuola: può reimpostare la password e inviarvi un nuovo accesso."
+    }
+  },
+  "closing": {
+    "title": "Il vostro spazio vi aspetta",
+    "body": "Accedete per seguire voti, avvisi e vita scolastica.",
+    "enrollTitle": "Pronti a unirvi a noi?",
+    "enrollBody": "Le candidature si presentano online, in pochi minuti."
+  },
+  "signIn": {
+    "title": "Benvenuti a {institution}",
+    "titleNoName": "Benvenuti",
+    "body": "Accedete per raggiungere il vostro spazio."
+  }
 }

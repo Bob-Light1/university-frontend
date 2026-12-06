@@ -1,0 +1,111 @@
+{
+  "title": "Valor entregue",
+  "subtitle": "O que a plataforma fez por {campus}, contado a partir dos seus próprios registos.",
+  "subtitleNoCampus": "O que a plataforma fez pelo campus, contado a partir dos seus próprios registos.",
+  "periodLabel": "Período",
+  "periods": {
+    "30d": "30 dias",
+    "90d": "90 dias",
+    "365d": "12 meses"
+  },
+  "window": "De {from} a {to} (UTC).",
+  "change": "{change} face aos {period} anteriores",
+  "same": "Igual aos {period} anteriores",
+  "previousZero": "Nenhum no período anterior",
+  "unused": "Disponível — não utilizado neste período.",
+  "readOnly": "Só de leitura",
+  "incomplete": "Não foi possível medir alguns números agora; os restantes estão completos. Recarregue dentro de momentos.",
+  "notComparable": "Ainda sem comparação: o campus não existia durante todo o período anterior.",
+  "empty": "Nenhum módulo medido faz parte da oferta deste campus.",
+  "method": "Os números provêm dos registos da plataforma no período apresentado; os elementos eliminados são excluídos. Nada é estimado.",
+  "error": "Não foi possível carregar o relatório.",
+  "forbidden": "Este relatório pertence a outro campus.",
+  "retry": "Tentar novamente",
+  "campus": "Campus",
+  "noCampus": "Nenhum campus encontrado",
+  "summaryTitle": "Valor entregue",
+  "summarySubtitle": "Medido nos últimos {period}.",
+  "seeAll": "Ver tudo",
+  "modules": {
+    "notification": "Comunicação com as famílias",
+    "finance": "Propinas",
+    "result": "Resultados",
+    "student": "Assiduidade dos alunos",
+    "teacher": "Assiduidade dos professores",
+    "document": "Documentos",
+    "exam": "Exames",
+    "gaet": "Horários",
+    "partner": "Admissões",
+    "announcement": "Avisos"
+  },
+  "metrics": {
+    "familyNotifications": {
+      "label": "Mensagens entregues às famílias",
+      "hint": "Notificações entregues a alunos e encarregados no seu espaço."
+    },
+    "paymentReminders": {
+      "label": "Lembretes e avisos de pagamento",
+      "hint": "Lembretes de propinas e avisos de pagamento entregues."
+    },
+    "paymentsRecorded": {
+      "label": "Pagamentos registados",
+      "hint": "Cada um com recibo disponível a pedido."
+    },
+    "resultsPublished": {
+      "label": "Resultados publicados",
+      "hint": "Notas tornadas visíveis para alunos e famílias."
+    },
+    "studentAttendance": {
+      "label": "Registos de assiduidade dos alunos",
+      "hint": "Presenças registadas para os alunos."
+    },
+    "teacherAttendance": {
+      "label": "Registos de assiduidade dos professores",
+      "hint": "Presenças registadas para os professores."
+    },
+    "documentsCreated": {
+      "label": "Documentos produzidos",
+      "hint": "Criados, gerados a partir de um modelo ou duplicados."
+    },
+    "documentsShared": {
+      "label": "Documentos partilhados",
+      "hint": "Ligações de partilha emitidas."
+    },
+    "documentsDownloaded": {
+      "label": "Documentos descarregados ou impressos",
+      "hint": "Transferências e impressões de documentos."
+    },
+    "examsHeld": {
+      "label": "Exames realizados",
+      "hint": "Sessões de exame concluídas."
+    },
+    "examSubmissions": {
+      "label": "Provas recebidas",
+      "hint": "Provas entregues online."
+    },
+    "timetablesPublished": {
+      "label": "Horários publicados",
+      "hint": "Horários gerados postos em vigor."
+    },
+    "sessionsScheduled": {
+      "label": "Aulas agendadas",
+      "hint": "Aulas colocadas pelo gerador de horários."
+    },
+    "applicationsReceived": {
+      "label": "Candidaturas recebidas",
+      "hint": "Pré-inscrições online, recomendações incluídas."
+    },
+    "enrollments": {
+      "label": "Matrículas",
+      "hint": "Candidaturas que se tornaram alunos matriculados."
+    },
+    "announcementsPublished": {
+      "label": "Avisos publicados",
+      "hint": "Avisos difundidos no campus."
+    },
+    "announcementReads": {
+      "label": "Leituras de avisos",
+      "hint": "Pelo menos este número: cada leitura conta uma vez por pessoa."
+    }
+  }
+}

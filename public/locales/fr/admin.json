@@ -16,7 +16,9 @@
     "faq": "FAQ",
     "coursePreviews": "Aperçus de cours",
     "competition": "Concours",
-    "applications": "Candidatures"
+    "applications": "Candidatures",
+    "showcase": "Page d'accueil",
+    "value": "Valeur délivrée"
   },
   "dashboard": {
     "welcome": "Bon retour, {name}",
@@ -374,6 +376,86 @@
       "inscription": "Inscription",
       "tarifs": "Tarifs",
       "formations": "Formations"
+    }
+  },
+  "showcase": {
+    "title": "Page d'accueil publique",
+    "subtitle": "Ce que voient les visiteurs, les familles et les partenaires à l'adresse de l'établissement. Seul un administrateur de la plateforme peut la modifier, et chaque modification est consignée dans le journal d'audit.",
+    "lastSaved": "Dernier enregistrement le {date} · révision {revision}",
+    "neverSaved": "Réglages par défaut — jamais modifiés.",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "discard": "Annuler les modifications",
+    "saved": "Page d'accueil enregistrée. Les visiteurs la verront d'ici 5 minutes environ.",
+    "saveError": "La page d'accueil n'a pas pu être enregistrée.",
+    "loadError": "Les réglages de la page d'accueil n'ont pas pu être chargés.",
+    "retry": "Réessayer",
+    "propagation": "Les modifications enregistrées sont visibles par les visiteurs sous 5 minutes environ : la page est mise en cache pour rester rapide pour tous.",
+    "conflict": "Quelqu'un d'autre a enregistré la page d'accueil entre-temps. Rechargez pour voir sa version — vos modifications non enregistrées seront perdues.",
+    "reload": "Recharger",
+    "refused": "Certains réglages ont été refusés :",
+    "mode": {
+      "title": "Présentation",
+      "full": {
+        "label": "Vitrine complète",
+        "body": "La présentation de l'établissement, avec la mention discrète « Propulsé par {product} »."
+      },
+      "institution": {
+        "label": "Établissement seul",
+        "body": "La même présentation, sans aucune mention de la plateforme."
+      },
+      "login": {
+        "label": "Connexion seule",
+        "body": "La page d'accueil se limite à l'accès à la connexion."
+      }
+    },
+    "sections": {
+      "title": "Sections",
+      "loginHint": "Les sections ne sont pas affichées en mode connexion seule.",
+      "figures": "Chiffres clés",
+      "benefits": "Ce que les familles y gagnent",
+      "roles": "Un espace pour chacun",
+      "campuses": "Nos campus",
+      "trust": "Confidentialité et sécurité",
+      "faq": "Questions des familles",
+      "closing": "Appel final"
+    },
+    "figures": {
+      "students": "Élèves",
+      "teachers": "Enseignants",
+      "campuses": "Campus",
+      "hint": "Les chiffres sont arrondis à l'inférieur et publiés seulement au-delà d'un seuil minimal ; en dessous, le chiffre n'apparaît pas."
+    },
+    "texts": {
+      "title": "Textes personnalisés",
+      "summary": "Remplacez la formulation standard de l'ouverture et de l'appel final, langue par langue.",
+      "body": "Un champ vide conserve le texte standard, traduit dans toutes les langues. Une langue sans texte propre utilise la langue de repli.",
+      "edit": "Modifier les textes",
+      "none": "Aucun texte personnalisé — la formulation standard est utilisée.",
+      "count": "{count, plural, one {# texte} other {# textes}}",
+      "invalid": "Certains textes sont trop longs. Raccourcissez-les pour enregistrer.",
+      "defaultLocale": "Langue de repli",
+      "defaultLocaleHint": "Utilisée pour une langue sans texte propre.",
+      "drawerTitle": "Textes personnalisés",
+      "locale": "Langue",
+      "heroTitle": "Titre d'ouverture",
+      "heroBody": "Texte d'ouverture",
+      "closingTitle": "Titre de l'appel final",
+      "closingBody": "Texte de l'appel final",
+      "standard": "Vide : texte standard",
+      "counter": "{count}/{max}",
+      "tooLong": "{max} caractères au maximum.",
+      "done": "Terminé"
+    },
+    "preview": {
+      "title": "Aperçu",
+      "draft": "Brouillon non enregistré",
+      "locale": "Langue",
+      "desktop": "Ordinateur",
+      "mobile": "Mobile",
+      "frameTitle": "Aperçu de la page d'accueil publique",
+      "unavailable": "L'aperçu n'a pas pu être construit.",
+      "fixErrors": "Corrigez les textes signalés pour mettre l'aperçu à jour."
     }
   }
 }

@@ -30,6 +30,7 @@ import { useAppTranslation } from '../../../hooks/useAppTranslation';
 import {
   DIRECTOR_PRIMARY, DIRECTOR_GRADIENT, CAMPUS_STATUS_COLOR, directorPrimary,
 } from '../../../theme/directorTokens';
+import YourSpaceCard from '../../../components/shared/YourSpaceCard';
 
 // ─── KPI Card ─────────────────────────────────────────────────────────────────
 
@@ -124,6 +125,9 @@ export default function DirectorDashboard() {
           </Typography>
         </Box>
       </Stack>
+
+      {/* What this space offers — the entries the navigation shows. */}
+      <YourSpaceCard />
 
       {error && <Alert severity="error" sx={{ mb: 2, borderRadius: 2 }}>{error}</Alert>}
 

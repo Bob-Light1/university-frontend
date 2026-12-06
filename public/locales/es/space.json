@@ -1,0 +1,141 @@
+{
+  "title": "Tu espacio",
+  "subtitle": "Todo lo que puedes hacer aquí, en un solo lugar.",
+  "show": "Mostrar",
+  "hide": "Plegar",
+  "items": {
+    "results": {
+      "title": "Resultados",
+      "body": "Notas, promedios y boletines, publicados para alumnos y familias.",
+      "parent": "Las notas y promedios de tus hijos, en cuanto se publican.",
+      "student": "Tus notas y promedios, en cuanto se publican.",
+      "teacher": "Introduce las notas de tus clases y sigue sus promedios."
+    },
+    "attendance": {
+      "title": "Asistencia",
+      "body": "Pases de lista e historial de asistencia.",
+      "parent": "Las ausencias y retrasos de tus hijos.",
+      "student": "Tu registro de asistencia.",
+      "teacher": "Pasa lista en tus clases."
+    },
+    "schedule": {
+      "title": "Horario",
+      "body": "Clases, aulas y horas, semana a semana.",
+      "parent": "El horario semanal de tus hijos.",
+      "student": "Tu horario semanal: clases, aulas y horas.",
+      "teacher": "Tu horario de clases, semana a semana."
+    },
+    "transcripts": {
+      "title": "Boletines",
+      "body": "Boletines y expedientes de notas.",
+      "parent": "Los boletines de tus hijos, periodo a periodo."
+    },
+    "examination": {
+      "title": "Exámenes",
+      "body": "Sesiones de examen, ejercicios y corrección.",
+      "student": "Tus exámenes en línea y sus resultados.",
+      "teacher": "Crea, aplica y corrige tus exámenes."
+    },
+    "courses": {
+      "title": "Cursos",
+      "body": "Materiales y programas de los cursos.",
+      "student": "Tus materiales de curso.",
+      "teacher": "Tus materiales de curso, compartidos con tus clases."
+    },
+    "documents": {
+      "title": "Documentos",
+      "body": "Documentos oficiales, certificados y plantillas.",
+      "student": "Tus certificados y documentos escolares.",
+      "teacher": "Tus documentos y los compartidos contigo."
+    },
+    "finance": {
+      "title": "Cuotas y pagos",
+      "body": "Cuotas, pagos, recibos y gastos.",
+      "student": "Tus cuotas, pagos y vencimientos."
+    },
+    "kit": {
+      "title": "Kit de referidos",
+      "body": "Tu enlace de referido y tu código QR, listos para compartir."
+    },
+    "leads": {
+      "title": "Mis referidos",
+      "body": "Las solicitudes que has aportado y en qué punto está cada una."
+    },
+    "commissions": {
+      "title": "Comisiones",
+      "body": "Las comisiones obtenidas por tus referidos."
+    },
+    "notifications": {
+      "title": "Notificaciones",
+      "body": "Los mensajes del centro."
+    },
+    "students": {
+      "title": "Alumnos",
+      "body": "Fichas, matrículas y cuentas de los alumnos."
+    },
+    "teachers": {
+      "title": "Docentes",
+      "body": "Fichas y asignaciones de los docentes."
+    },
+    "parents": {
+      "title": "Padres",
+      "body": "Cuentas de padres y los hijos que siguen."
+    },
+    "classes": {
+      "title": "Clases",
+      "body": "Clases, niveles y sus alumnos."
+    },
+    "subjects": {
+      "title": "Asignaturas",
+      "body": "Asignaturas, coeficientes y departamentos."
+    },
+    "gaet": {
+      "title": "Horarios automáticos",
+      "body": "Horarios generados a partir de tus restricciones, sin conflictos."
+    },
+    "partners": {
+      "title": "Socios",
+      "body": "Socios de referidos, sus solicitudes y comisiones."
+    },
+    "staff": {
+      "title": "Personal",
+      "body": "Miembros del personal y sus permisos."
+    },
+    "mentors": {
+      "title": "Mentores",
+      "body": "Los mentores y los alumnos que acompañan."
+    },
+    "mentees": {
+      "title": "Mis alumnos",
+      "body": "Los alumnos que acompañas."
+    },
+    "ai": {
+      "title": "Asistente de IA",
+      "body": "Respuestas basadas en los documentos y las cifras de tu centro."
+    },
+    "announcements": {
+      "title": "Anuncios",
+      "body": "Anuncios para alumnos, familias y personal."
+    },
+    "deliveryLog": {
+      "title": "Registro de envíos",
+      "body": "Qué se envió, a quién y si llegó."
+    },
+    "settings": {
+      "title": "Ajustes",
+      "body": "Preferencias del campus, idiomas y formatos."
+    },
+    "print": {
+      "title": "Impresión",
+      "body": "Impresión por lotes de boletines y documentos académicos."
+    },
+    "campuses": {
+      "title": "Campus",
+      "body": "Todos los campus del centro, uno al lado del otro."
+    },
+    "value": {
+      "title": "Valor aportado",
+      "body": "Lo que la plataforma hizo por el campus, medido periodo a periodo."
+    }
+  }
+}

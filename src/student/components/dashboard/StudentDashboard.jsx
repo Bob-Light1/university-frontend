@@ -33,6 +33,7 @@ import StudentDashboardSkeleton from './StudentDashboardSkeleton';
 import { fTime, fDateWeekday, fDateWeekdayLong } from '../../../utils/dateFormat';
 import useStudentLedger from '../../../hooks/useStudentLedger';
 import { formatMoney } from '../../../campus/components/finance/financeConstants';
+import YourSpaceCard from '../../../components/shared/YourSpaceCard';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -311,6 +312,9 @@ export default function StudentDashboard() {
           </Typography>
         </Box>
       </Paper>
+
+      {/* What this space offers — the entries the navigation shows. */}
+      <YourSpaceCard />
 
       {/* ── KPI strip ── */}
       <Grid container spacing={2} sx={{ mb: 3 }}>

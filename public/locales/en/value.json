@@ -1,0 +1,111 @@
+{
+  "title": "Value delivered",
+  "subtitle": "What the platform did for {campus}, counted from its own records.",
+  "subtitleNoCampus": "What the platform did for the campus, counted from its own records.",
+  "periodLabel": "Period",
+  "periods": {
+    "30d": "30 days",
+    "90d": "90 days",
+    "365d": "12 months"
+  },
+  "window": "From {from} to {to} (UTC).",
+  "change": "{change} vs the previous {period}",
+  "same": "Same as the previous {period}",
+  "previousZero": "None in the previous period",
+  "unused": "Available — not used in this period.",
+  "readOnly": "Read only",
+  "incomplete": "Some figures could not be measured just now; the others are complete. Reload in a moment.",
+  "notComparable": "No comparison yet: the campus did not exist for the whole previous period.",
+  "empty": "No measured module is part of this campus's offer.",
+  "method": "Counts come from the platform's own records over the period shown; deleted items are excluded. Nothing is estimated.",
+  "error": "The report could not be loaded.",
+  "forbidden": "This report belongs to another campus.",
+  "retry": "Retry",
+  "campus": "Campus",
+  "noCampus": "No campus found",
+  "summaryTitle": "Value delivered",
+  "summarySubtitle": "Measured over the last {period}.",
+  "seeAll": "See everything",
+  "modules": {
+    "notification": "Family communication",
+    "finance": "Fees",
+    "result": "Results",
+    "student": "Student attendance",
+    "teacher": "Teacher attendance",
+    "document": "Documents",
+    "exam": "Exams",
+    "gaet": "Timetables",
+    "partner": "Admissions",
+    "announcement": "Announcements"
+  },
+  "metrics": {
+    "familyNotifications": {
+      "label": "Messages delivered to families",
+      "hint": "In-app notifications delivered to students and parents."
+    },
+    "paymentReminders": {
+      "label": "Payment reminders and notices",
+      "hint": "Fee reminders and payment notices delivered."
+    },
+    "paymentsRecorded": {
+      "label": "Payments recorded",
+      "hint": "Each with a receipt available on request."
+    },
+    "resultsPublished": {
+      "label": "Results published",
+      "hint": "Grades made visible to students and families."
+    },
+    "studentAttendance": {
+      "label": "Student attendance records",
+      "hint": "Attendance entries recorded for students."
+    },
+    "teacherAttendance": {
+      "label": "Teacher attendance records",
+      "hint": "Attendance entries recorded for teachers."
+    },
+    "documentsCreated": {
+      "label": "Documents produced",
+      "hint": "Created, generated from a template or duplicated."
+    },
+    "documentsShared": {
+      "label": "Documents shared",
+      "hint": "Share links issued."
+    },
+    "documentsDownloaded": {
+      "label": "Documents downloaded or printed",
+      "hint": "Downloads and prints of documents."
+    },
+    "examsHeld": {
+      "label": "Exams held",
+      "hint": "Exam sessions completed."
+    },
+    "examSubmissions": {
+      "label": "Exam papers received",
+      "hint": "Papers submitted online."
+    },
+    "timetablesPublished": {
+      "label": "Timetables published",
+      "hint": "Generated timetables put into effect."
+    },
+    "sessionsScheduled": {
+      "label": "Sessions scheduled",
+      "hint": "Class sessions placed by the timetable generator."
+    },
+    "applicationsReceived": {
+      "label": "Applications received",
+      "hint": "Online pre-registrations, referrals included."
+    },
+    "enrollments": {
+      "label": "Enrollments",
+      "hint": "Applications that became enrolled students."
+    },
+    "announcementsPublished": {
+      "label": "Announcements published",
+      "hint": "Announcements sent to the campus."
+    },
+    "announcementReads": {
+      "label": "Announcement reads",
+      "hint": "At least this many: a read is counted once per person."
+    }
+  }
+}

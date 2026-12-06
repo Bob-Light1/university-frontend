@@ -85,6 +85,7 @@ const CampusSettings = lazy(() =>
 const ScheduleGaet = lazy(() =>
   import('../campus/components/schedule/ScheduleGaet')
 );
+const ValueDeliveredPage = lazy(() => import('../components/value/ValueDeliveredPage'));
 const AiAssistant = lazy(() =>
   import('../components/ai/AiAssistant')
 );
@@ -113,6 +114,8 @@ export const campusRoutes = (
     <Route path="staff"         element={<FeatureGuard feature="staff"><CampusStaff /></FeatureGuard>} />
     <Route path="mentors"       element={<FeatureGuard feature="mentor"><CampusMentors /></FeatureGuard>} />
     <Route path="settings"      element={<CampusSettings />} />
+    {/* Measured value of the platform for this campus (no feature key: campus core). */}
+    <Route path="value"         element={<ValueDeliveredPage />} />
     <Route path="ai"            element={<FeatureGuard feature="ai"><AiAssistant /></FeatureGuard>} />
   </>
 );

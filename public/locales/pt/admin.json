@@ -16,7 +16,9 @@
     "faq": "Perguntas frequentes",
     "coursePreviews": "Prévias de cursos",
     "competition": "Concurso",
-    "applications": "Candidaturas"
+    "applications": "Candidaturas",
+    "showcase": "Página inicial",
+    "value": "Valor entregue"
   },
   "dashboard": {
     "welcome": "Bem-vindo de volta, {name}",
@@ -374,6 +376,86 @@
       "inscription": "Inscrição",
       "tarifs": "Preços",
       "formations": "Programas"
+    }
+  },
+  "showcase": {
+    "title": "Página inicial pública",
+    "subtitle": "O que os visitantes, as famílias e os parceiros veem no endereço do estabelecimento. Apenas um administrador da plataforma a pode alterar, e cada alteração fica registada no diário de auditoria.",
+    "lastSaved": "Guardado pela última vez em {date} · revisão {revision}",
+    "neverSaved": "Definições predefinidas — nunca alteradas.",
+    "save": "Guardar",
+    "saving": "A guardar…",
+    "discard": "Descartar alterações",
+    "saved": "Página inicial guardada. Os visitantes vão vê-la dentro de cerca de 5 minutos.",
+    "saveError": "Não foi possível guardar a página inicial.",
+    "loadError": "Não foi possível carregar as definições da página inicial.",
+    "retry": "Tentar novamente",
+    "propagation": "As alterações guardadas chegam aos visitantes dentro de cerca de 5 minutos: a página é guardada em cache para continuar rápida para todos.",
+    "conflict": "Outra pessoa guardou a página inicial entretanto. Recarregue para ver a versão dela — as suas alterações não guardadas serão perdidas.",
+    "reload": "Recarregar",
+    "refused": "Algumas definições foram recusadas:",
+    "mode": {
+      "title": "Apresentação",
+      "full": {
+        "label": "Montra completa",
+        "body": "A apresentação do estabelecimento, com a menção discreta «Com tecnologia {product}»."
+      },
+      "institution": {
+        "label": "Apenas o estabelecimento",
+        "body": "A mesma apresentação, sem qualquer menção à plataforma."
+      },
+      "login": {
+        "label": "Apenas início de sessão",
+        "body": "A página inicial mostra apenas o acesso para iniciar sessão."
+      }
+    },
+    "sections": {
+      "title": "Secções",
+      "loginHint": "As secções não são mostradas no modo apenas início de sessão.",
+      "figures": "Números-chave",
+      "benefits": "O que as famílias ganham",
+      "roles": "Um espaço para cada um",
+      "campuses": "Os nossos campus",
+      "trust": "Privacidade e segurança",
+      "faq": "Perguntas das famílias",
+      "closing": "Apelo final"
+    },
+    "figures": {
+      "students": "Alunos",
+      "teachers": "Professores",
+      "campuses": "Campus",
+      "hint": "Os números são arredondados por defeito e só são publicados acima de um limiar mínimo; abaixo dele, o número não aparece."
+    },
+    "texts": {
+      "title": "Textos personalizados",
+      "summary": "Substitua a redação padrão da abertura e do apelo final, idioma a idioma.",
+      "body": "Um campo vazio mantém o texto padrão, traduzido para todos os idiomas. Um idioma sem texto próprio usa o idioma de recurso.",
+      "edit": "Editar textos",
+      "none": "Nenhum texto personalizado — é usada a redação padrão.",
+      "count": "{count, plural, one {# texto} other {# textos}}",
+      "invalid": "Alguns textos são demasiado longos. Encurte-os para guardar.",
+      "defaultLocale": "Idioma de recurso",
+      "defaultLocaleHint": "Usado para um idioma sem texto próprio.",
+      "drawerTitle": "Textos personalizados",
+      "locale": "Idioma",
+      "heroTitle": "Título de abertura",
+      "heroBody": "Texto de abertura",
+      "closingTitle": "Título do apelo final",
+      "closingBody": "Texto do apelo final",
+      "standard": "Vazio: texto padrão",
+      "counter": "{count}/{max}",
+      "tooLong": "No máximo {max} caracteres.",
+      "done": "Concluído"
+    },
+    "preview": {
+      "title": "Pré-visualização",
+      "draft": "Rascunho não guardado",
+      "locale": "Idioma",
+      "desktop": "Computador",
+      "mobile": "Telemóvel",
+      "frameTitle": "Pré-visualização da página inicial pública",
+      "unavailable": "Não foi possível gerar a pré-visualização.",
+      "fixErrors": "Corrija os textos assinalados para atualizar a pré-visualização."
     }
   }
 }

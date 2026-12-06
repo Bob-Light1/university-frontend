@@ -1,0 +1,141 @@
+{
+  "title": "Your space",
+  "subtitle": "Everything you can do here, in one place.",
+  "show": "Show",
+  "hide": "Fold away",
+  "items": {
+    "results": {
+      "title": "Results",
+      "body": "Grades, averages and report cards, published to students and families.",
+      "parent": "Your children's grades and averages, as soon as they are published.",
+      "student": "Your grades and averages, as soon as they are published.",
+      "teacher": "Enter your classes' grades and follow their averages."
+    },
+    "attendance": {
+      "title": "Attendance",
+      "body": "Roll calls and attendance history.",
+      "parent": "Your children's absences and late arrivals.",
+      "student": "Your attendance record.",
+      "teacher": "Take the roll for your classes."
+    },
+    "schedule": {
+      "title": "Timetable",
+      "body": "Classes, rooms and times, week by week.",
+      "parent": "Your children's weekly timetable.",
+      "student": "Your weekly timetable: classes, rooms and times.",
+      "teacher": "Your teaching timetable, week by week."
+    },
+    "transcripts": {
+      "title": "Report cards",
+      "body": "Report cards and transcripts.",
+      "parent": "Your children's report cards, term by term."
+    },
+    "examination": {
+      "title": "Exams",
+      "body": "Exam sessions, papers and grading.",
+      "student": "Your online exams and their results.",
+      "teacher": "Create, run and grade your exams."
+    },
+    "courses": {
+      "title": "Courses",
+      "body": "Course materials and syllabi.",
+      "student": "Your course materials.",
+      "teacher": "Your course materials, shared with your classes."
+    },
+    "documents": {
+      "title": "Documents",
+      "body": "Official documents, certificates and templates.",
+      "student": "Your certificates and school documents.",
+      "teacher": "Your documents and those shared with you."
+    },
+    "finance": {
+      "title": "Fees and payments",
+      "body": "Fees, payments, receipts and expenses.",
+      "student": "Your fees, payments and due dates."
+    },
+    "kit": {
+      "title": "Referral kit",
+      "body": "Your referral link and QR code, ready to share."
+    },
+    "leads": {
+      "title": "My referrals",
+      "body": "The applications you brought in, and where each one stands."
+    },
+    "commissions": {
+      "title": "Commissions",
+      "body": "Commissions earned on your referrals."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "body": "Messages from the establishment."
+    },
+    "students": {
+      "title": "Students",
+      "body": "Student records, enrollment and accounts."
+    },
+    "teachers": {
+      "title": "Teachers",
+      "body": "Teacher records and assignments."
+    },
+    "parents": {
+      "title": "Parents",
+      "body": "Parent accounts and the children they follow."
+    },
+    "classes": {
+      "title": "Classes",
+      "body": "Classes, levels and their students."
+    },
+    "subjects": {
+      "title": "Subjects",
+      "body": "Subjects, coefficients and departments."
+    },
+    "gaet": {
+      "title": "Automatic timetables",
+      "body": "Timetables generated from your constraints, without conflicts."
+    },
+    "partners": {
+      "title": "Partners",
+      "body": "Referral partners, their applications and commissions."
+    },
+    "staff": {
+      "title": "Staff",
+      "body": "Staff members and their permissions."
+    },
+    "mentors": {
+      "title": "Mentors",
+      "body": "Mentors and the students they follow."
+    },
+    "mentees": {
+      "title": "My students",
+      "body": "The students you mentor."
+    },
+    "ai": {
+      "title": "AI assistant",
+      "body": "Answers drawn from your establishment's documents and figures."
+    },
+    "announcements": {
+      "title": "Announcements",
+      "body": "Announcements to students, families and staff."
+    },
+    "deliveryLog": {
+      "title": "Delivery log",
+      "body": "What was sent to whom, and whether it arrived."
+    },
+    "settings": {
+      "title": "Settings",
+      "body": "Campus preferences, languages and formats."
+    },
+    "print": {
+      "title": "Printing",
+      "body": "Batch printing of report cards and academic documents."
+    },
+    "campuses": {
+      "title": "Campuses",
+      "body": "Every campus of the establishment, side by side."
+    },
+    "value": {
+      "title": "Value delivered",
+      "body": "What the platform did for the campus, measured period by period."
+    }
+  }
+}

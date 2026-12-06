@@ -1,0 +1,109 @@
+/**
+ * @file showcase.css
+ * @description Sections of the institution showcase (home page). Builds on the
+ * tokens and scaffolding of public-shell.css; logical properties throughout so
+ * Arabic mirrors without overrides.
+ */
+.showcase ul{list-style:none;margin:0;padding:0}
+.product-feature-icon{inline-size:max-content;margin-bottom:18px}
+.product-button-small{padding:10px 14px;font-size:12px;gap:8px}
+
+/* ── Hero ─────────────────────────────────────────────────────────────────── */
+.showcase-hero{padding-block:88px 64px;max-inline-size:860px;position:relative}
+.showcase-hero::before{content:"";position:absolute;z-index:-1;inset-block-start:30px;inset-inline-end:-260px;inline-size:520px;block-size:520px;border-radius:50%;background:radial-gradient(circle,#e7f0ee 0,#e7f0ee00 68%);pointer-events:none}
+.showcase{position:relative;isolation:isolate}
+.showcase-hero h1{font-size:clamp(36px,4.4vw,60px);font-weight:650;line-height:1.08;letter-spacing:-.05em;max-inline-size:820px}
+.showcase-hero .product-lead{max-inline-size:640px;font-size:17px}
+.product-hero-notes{list-style:none;margin:0;padding:0}
+.showcase-enroll-choices{position:relative}
+.showcase-enroll-choices>summary{list-style:none;cursor:pointer}
+.showcase-enroll-choices>summary::-webkit-details-marker{display:none}
+.showcase-enroll-choices>ul{position:absolute;z-index:5;inset-block-start:calc(100% + 8px);inset-inline-start:0;min-inline-size:260px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 14px 30px #153b5614;padding:6px!important}
+.showcase-enroll-choices>ul a{display:block;padding:10px 12px;border-radius:6px;font-size:13px;font-weight:600}
+.showcase-enroll-choices>ul a:hover{background:#f1f6f6;color:var(--accent)}
+
+/* ── Figures ──────────────────────────────────────────────────────────────── */
+.showcase-figures{border-block:1px solid var(--line);background:#f8fafa}
+.showcase-figures dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;margin-block:0;padding-block:30px}
+.showcase-figures dl>div{display:flex;flex-direction:column-reverse;gap:4px}
+.showcase-figures dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-weight:650}
+.showcase-figures dd{margin:0;font-size:clamp(30px,3vw,42px);font-weight:650;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+
+/* ── Roles ────────────────────────────────────────────────────────────────── */
+.showcase-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.showcase-tabs button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:9px 18px;font-size:13px;font-weight:650;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.showcase-tabs button:hover{border-color:#a7c4c3}
+.showcase-tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.showcase-role-panel{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.showcase-role-panel h3{font-size:22px;font-weight:650;letter-spacing:-.03em;margin-bottom:12px}
+.showcase-role-panel>div>p{color:var(--muted);font-size:14px;line-height:1.85}
+.showcase-role-panel>div>ul{margin-top:20px!important;display:grid;gap:12px}
+.showcase-role-panel>div>li,.showcase-role-panel>div>ul>li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.showcase-role-panel>div>ul svg{color:#47776b;margin-top:3px;flex-shrink:0}
+
+.showcase-illustration{margin:0;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 22px 50px #153b5612;overflow:hidden}
+.showcase-ill-chrome{display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line);background:#f6f9f9}
+.showcase-ill-chrome span{inline-size:9px;block-size:9px;border-radius:50%;background:#d3dfe2}
+.showcase-ill-body{padding:22px 24px 8px}
+.showcase-ill-body h4{margin:0 0 14px;font-size:14px;font-weight:650}
+.showcase-ill-rows{display:grid;gap:8px}
+.showcase-ill-rows>li{position:relative;display:flex;justify-content:space-between;gap:14px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:13px;overflow:hidden}
+.showcase-ill-rows>li>span{color:var(--muted)}
+.showcase-ill-rows>li>strong{font-weight:650;font-variant-numeric:tabular-nums}
+.showcase-ill-rows>li>i{position:absolute;inset-block:0;inset-inline-start:0;background:#e7f0ee;z-index:-1}
+.showcase-ill-rows>li{isolation:isolate}
+.showcase-ill-rows .is-present{color:#2f6f5e}
+.showcase-ill-rows .is-absent{color:#b4471d}
+.showcase-ill-bars{display:flex;gap:14px;align-items:flex-end;block-size:96px;margin-top:16px;padding-inline:4px}
+.showcase-ill-bars>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;block-size:100%}
+.showcase-ill-bars span{display:block;inline-size:100%;max-inline-size:42px;border-radius:5px 5px 2px 2px;background:#8fbbb6}
+.showcase-ill-bars>div:last-child span{background:var(--accent)}
+.showcase-ill-bars small{font-size:10px;color:var(--muted)}
+.showcase-ill-pill{display:inline-block;margin:16px 0 14px!important;padding:6px 12px;border-radius:999px;background:#fdf0e9;color:#9a3a13;font-size:12px;font-weight:650}
+.showcase-illustration figcaption{padding:10px 24px 14px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+
+/* ── Campuses ─────────────────────────────────────────────────────────────── */
+.showcase-campuses{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.showcase-campuses>li{display:flex;gap:16px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:10px;flex-wrap:wrap}
+.showcase-campuses>li>div{flex:1;min-inline-size:140px}
+.showcase-campuses h3{font-size:16px;font-weight:650}
+.showcase-campuses p{display:flex;gap:4px;align-items:center;margin-top:4px!important;font-size:12px;color:var(--muted)}
+.showcase-campus-visual{display:grid;place-items:center;inline-size:52px;block-size:52px;border-radius:10px;background:#edf3f2;color:#4b756f;overflow:hidden;flex-shrink:0}
+.showcase-campus-visual img{inline-size:100%;block-size:100%;object-fit:cover}
+
+/* ── Trust ────────────────────────────────────────────────────────────────── */
+.showcase-trust .product-role-list>li>svg{margin-inline-start:0;order:-1;font-size:22px;color:#47776b}
+
+/* ── Sign-in only and loading ─────────────────────────────────────────────── */
+.showcase-signin>section{min-block-size:58vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding-block:80px}
+.showcase-signin h1{font-size:clamp(32px,4vw,52px);font-weight:650;letter-spacing:-.045em;line-height:1.1}
+.showcase-signin .product-button{margin-top:28px}
+.showcase-skeleton>section{padding-block:96px;display:grid;gap:18px;min-block-size:58vh;align-content:start}
+.showcase-skeleton>section>div{block-size:22px;border-radius:6px;background:linear-gradient(90deg,#eef3f4,#f7fafa,#eef3f4);background-size:200% 100%;animation:showcase-shimmer 1.4s linear infinite}
+.showcase-skeleton>section>div:first-of-type{block-size:56px;inline-size:min(640px,90%)}
+.showcase-skeleton>section>div:nth-of-type(2){inline-size:min(520px,80%)}
+.showcase-skeleton>section>div:nth-of-type(3){inline-size:min(220px,50%);block-size:46px;margin-top:12px}
+@keyframes showcase-shimmer{to{background-position:-200% 0}}
+
+.product-powered{color:var(--muted)}
+
+/* ── Dark theme ───────────────────────────────────────────────────────────── */
+html[data-theme=dark] .showcase-hero::before{background:radial-gradient(circle,#1d3a3b 0,#1d3a3b00 68%)}
+html[data-theme=dark] :is(.showcase-figures,.showcase-ill-chrome){background:#152434}
+html[data-theme=dark] :is(.showcase-illustration,.showcase-enroll-choices>ul){background:#172838;box-shadow:none}
+html[data-theme=dark] .showcase-ill-chrome span{background:#3a5163}
+html[data-theme=dark] .showcase-ill-rows>li>i{background:#24403f}
+html[data-theme=dark] .showcase-ill-rows .is-present{color:#8fd1bb}
+html[data-theme=dark] .showcase-ill-rows .is-absent{color:#f2a27b}
+html[data-theme=dark] .showcase-ill-pill{background:#3a2a22;color:#f6c3a6}
+html[data-theme=dark] .showcase-tabs button[aria-selected=true]{background:#e0edf5;border-color:#e0edf5;color:#101d2a}
+html[data-theme=dark] :is(.showcase-campus-visual){background:#2c494b;color:#c2e4db}
+html[data-theme=dark] :is(.showcase-role-panel>div>ul svg,.showcase-trust .product-role-list>li>svg){color:#a1cfc2}
+html[data-theme=dark] .showcase-enroll-choices>ul a:hover{background:#1f3446}
+html[data-theme=dark] .showcase-skeleton>section>div{background:linear-gradient(90deg,#1a2a3a,#22364a,#1a2a3a);background-size:200% 100%}
+
+/* ── Layout breakpoints ───────────────────────────────────────────────────── */
+@media(max-width:900px){.showcase-role-panel{grid-template-columns:1fr;gap:32px}.showcase-hero::before{display:none}}
+@media(max-width:800px){.showcase-hero{padding-block:52px 44px}.showcase-hero .product-lead{font-size:15px}}
+@media(max-width:480px){.showcase-hero h1{font-size:34px}.showcase-campuses{grid-template-columns:1fr}.showcase-ill-body{padding:18px 16px 4px}.showcase-tabs button{padding:8px 14px;font-size:12px}.showcase-figures dl{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.showcase-skeleton>section>div{animation:none}}

@@ -1,0 +1,111 @@
+{
+  "title": "Valore generato",
+  "subtitle": "Ciò che la piattaforma ha fatto per {campus}, contato dai suoi stessi dati.",
+  "subtitleNoCampus": "Ciò che la piattaforma ha fatto per la sede, contato dai suoi stessi dati.",
+  "periodLabel": "Periodo",
+  "periods": {
+    "30d": "30 giorni",
+    "90d": "90 giorni",
+    "365d": "12 mesi"
+  },
+  "window": "Dal {from} al {to} (UTC).",
+  "change": "{change} rispetto ai {period} precedenti",
+  "same": "Come nei {period} precedenti",
+  "previousZero": "Nessuno nel periodo precedente",
+  "unused": "Disponibile — non usato in questo periodo.",
+  "readOnly": "Sola lettura",
+  "incomplete": "Alcuni dati non sono misurabili al momento; gli altri sono completi. Ricarica tra poco.",
+  "notComparable": "Nessun confronto ancora: la sede non esisteva per tutto il periodo precedente.",
+  "empty": "Nessun modulo misurato fa parte dell'offerta di questa sede.",
+  "method": "I dati provengono dai registri della piattaforma nel periodo indicato; gli elementi eliminati sono esclusi. Nulla è stimato.",
+  "error": "Impossibile caricare il rapporto.",
+  "forbidden": "Questo rapporto riguarda un'altra sede.",
+  "retry": "Riprova",
+  "campus": "Sede",
+  "noCampus": "Nessuna sede trovata",
+  "summaryTitle": "Valore generato",
+  "summarySubtitle": "Misurato negli ultimi {period}.",
+  "seeAll": "Vedi tutto",
+  "modules": {
+    "notification": "Comunicazione con le famiglie",
+    "finance": "Rette",
+    "result": "Risultati",
+    "student": "Presenze degli studenti",
+    "teacher": "Presenze dei docenti",
+    "document": "Documenti",
+    "exam": "Esami",
+    "gaet": "Orari",
+    "partner": "Ammissioni",
+    "announcement": "Annunci"
+  },
+  "metrics": {
+    "familyNotifications": {
+      "label": "Messaggi consegnati alle famiglie",
+      "hint": "Notifiche consegnate a studenti e genitori nella loro area."
+    },
+    "paymentReminders": {
+      "label": "Promemoria e avvisi di pagamento",
+      "hint": "Promemoria delle rette e avvisi di pagamento consegnati."
+    },
+    "paymentsRecorded": {
+      "label": "Pagamenti registrati",
+      "hint": "Ognuno con una ricevuta disponibile su richiesta."
+    },
+    "resultsPublished": {
+      "label": "Risultati pubblicati",
+      "hint": "Voti resi visibili a studenti e famiglie."
+    },
+    "studentAttendance": {
+      "label": "Registrazioni presenze studenti",
+      "hint": "Presenze registrate per gli studenti."
+    },
+    "teacherAttendance": {
+      "label": "Registrazioni presenze docenti",
+      "hint": "Presenze registrate per i docenti."
+    },
+    "documentsCreated": {
+      "label": "Documenti prodotti",
+      "hint": "Creati, generati da un modello o duplicati."
+    },
+    "documentsShared": {
+      "label": "Documenti condivisi",
+      "hint": "Link di condivisione emessi."
+    },
+    "documentsDownloaded": {
+      "label": "Documenti scaricati o stampati",
+      "hint": "Download e stampe di documenti."
+    },
+    "examsHeld": {
+      "label": "Esami svolti",
+      "hint": "Sessioni d'esame concluse."
+    },
+    "examSubmissions": {
+      "label": "Elaborati ricevuti",
+      "hint": "Elaborati consegnati online."
+    },
+    "timetablesPublished": {
+      "label": "Orari pubblicati",
+      "hint": "Orari generati messi in vigore."
+    },
+    "sessionsScheduled": {
+      "label": "Lezioni pianificate",
+      "hint": "Lezioni collocate dal generatore di orari."
+    },
+    "applicationsReceived": {
+      "label": "Candidature ricevute",
+      "hint": "Preiscrizioni online, segnalazioni comprese."
+    },
+    "enrollments": {
+      "label": "Iscrizioni",
+      "hint": "Candidature diventate studenti iscritti."
+    },
+    "announcementsPublished": {
+      "label": "Annunci pubblicati",
+      "hint": "Annunci diffusi nella sede."
+    },
+    "announcementReads": {
+      "label": "Letture degli annunci",
+      "hint": "Almeno questo numero: una lettura conta una volta per persona."
+    }
+  }
+}
