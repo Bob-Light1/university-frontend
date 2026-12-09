@@ -3,6 +3,8 @@
  * @description Accessible public navigation. Its anchors follow the sections the
  * showcase actually renders; a signed-in visitor gets "My space" instead of
  * "Sign in". No sales link: platform promotion lives in the footer, FULL mode only.
+ * The bar turns to frosted glass once the page scrolls; on the home page a thin
+ * line shows the reading progress (written directly, no re-render per scroll).
  */
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -33,7 +35,29 @@ export default function Navbar() {
   const open = openAt === key;
   const header = useRef(null);
   const toggle = useRef(null);
+  const progress = useRef(null);
   const close = () => setOpenAt(null);
+  useEffect(() => {
+    const nav = header.current;
+    if (!nav) return undefined;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      nav.toggleAttribute('data-scrolled', window.scrollY > 8);
+      if (progress.current) progress.current.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1).toFixed(4) : 0})`;
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    // First reading on the next frame, not during the commit: it reads layout,
+    // which here forced a full layout of the just-mounted page, done again once
+    // the other mount effects had run (home-perf-qa, throttled phone).
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
   useEffect(() => {
     if (!open) return undefined;
     header.current?.querySelector('#product-navigation a')?.focus({ preventScroll: true });
@@ -66,5 +90,6 @@ export default function Navbar() {
       <button ref={toggle} className="product-menu-toggle" type="button" data-testid="home-menu" aria-label={t('menu')} aria-expanded={open} aria-controls="product-navigation" onClick={() => setOpenAt(open ? null : key)}>{open ? <Close /> : <Menu />}</button>
       </div>
     </div>
+    {pathname === '/' && <span ref={progress} className="product-progress" aria-hidden="true" />}
   </header>;
 }

@@ -33,9 +33,9 @@
   },
   "hero": {
     "eyebrow": "Digital campus",
-    "title": "{institution}, connected to every family",
-    "titleNoName": "Your school, connected to every family",
-    "body": "Results as soon as they are published, reminders before each payment is due, timetables, documents and announcements: every student and every family has a secure space, in their own language.",
+    "title": "{institution}, in the hands of every family",
+    "titleNoName": "Your whole school, in the hands of every family",
+    "body": "Grades the moment they are published. A reminder before every due date. Timetables, receipts and official documents — one secure space for every family, in their own language.",
     "enroll": "Enroll my child",
     "enrollChoose": "Choose a campus",
     "signIn": "Sign in",
@@ -43,7 +43,10 @@
     "notesLabel": "Highlights",
     "notePortal": "A personal space for every family",
     "noteLanguages": "Available in 10 languages",
-    "noteSecure": "Data visible only to those concerned"
+    "noteSecure": "Data visible only to those concerned",
+    "discover": "Discover",
+    "motionPause": "Pause the animation",
+    "motionPlay": "Play the animation"
   },
   "figures": {
     "label": "Key figures",
@@ -54,8 +57,8 @@
   },
   "benefits": {
     "eyebrow": "For families",
-    "title": "Follow your child's schooling without chasing information",
-    "body": "What matters reaches you as soon as it happens, in your space and in your language.",
+    "title": "Stop chasing school information",
+    "body": "What matters reaches you the moment it happens — in your space, in your language.",
     "results": {
       "title": "Results as soon as they are published",
       "body": "Every grade the school publishes appears in the student's and the parents' space, with a notification."
@@ -206,14 +209,17 @@
     }
   },
   "closing": {
-    "title": "Your space is waiting for you",
+    "title": "Your space is ready.",
     "body": "Sign in to follow results, announcements and school life.",
-    "enrollTitle": "Ready to join us?",
-    "enrollBody": "Applications are made online, in a few minutes."
+    "enrollTitle": "Their next chapter starts here.",
+    "enrollBody": "Apply online in a few minutes — the school takes it from there."
   },
   "signIn": {
     "title": "Welcome to {institution}",
     "titleNoName": "Welcome",
     "body": "Sign in to reach your space."
+  },
+  "sticky": {
+    "label": "Quick actions"
   }
 }

@@ -33,9 +33,9 @@
   },
   "hero": {
     "eyebrow": "Campus digital",
-    "title": "{institution}, ligado a cada família",
-    "titleNoName": "A sua escola, ligada a cada família",
-    "body": "As notas assim que são publicadas, lembretes antes de cada vencimento, horários, documentos e avisos: cada aluno e cada família tem um espaço seguro, no seu próprio idioma.",
+    "title": "{institution}, nas mãos de cada família",
+    "titleNoName": "Toda a vida escolar, nas mãos de cada família",
+    "body": "As notas assim que são publicadas. Um lembrete antes de cada vencimento. Horários, recibos e documentos oficiais — um espaço seguro para cada família, no seu próprio idioma.",
     "enroll": "Matricular o meu filho",
     "enrollChoose": "Escolher um campus",
     "signIn": "Entrar",
@@ -43,7 +43,10 @@
     "notesLabel": "Destaques",
     "notePortal": "Um espaço pessoal para cada família",
     "noteLanguages": "Disponível em 10 idiomas",
-    "noteSecure": "Dados visíveis apenas para quem diz respeito"
+    "noteSecure": "Dados visíveis apenas para quem diz respeito",
+    "discover": "Descobrir",
+    "motionPause": "Pausar a animação",
+    "motionPlay": "Retomar a animação"
   },
   "figures": {
     "label": "Números-chave",
@@ -54,8 +57,8 @@
   },
   "benefits": {
     "eyebrow": "Para as famílias",
-    "title": "Acompanhe a vida escolar do seu filho sem correr atrás da informação",
-    "body": "O que importa chega até si assim que acontece, no seu espaço e no seu idioma.",
+    "title": "Chega de correr atrás da informação",
+    "body": "O que importa chega até si no momento em que acontece — no seu espaço, no seu idioma.",
     "results": {
       "title": "As notas assim que são publicadas",
       "body": "Cada nota publicada pela escola aparece no espaço do aluno e dos pais, com uma notificação."
@@ -206,14 +209,17 @@
     }
   },
   "closing": {
-    "title": "O seu espaço está à sua espera",
+    "title": "O seu espaço está pronto.",
     "body": "Entre para acompanhar as notas, os avisos e a vida escolar.",
-    "enrollTitle": "Pronto para se juntar a nós?",
-    "enrollBody": "As candidaturas fazem-se online, em poucos minutos."
+    "enrollTitle": "O próximo capítulo começa aqui.",
+    "enrollBody": "Candidate-se online em poucos minutos — a escola trata do resto."
   },
   "signIn": {
     "title": "Bem-vindo a {institution}",
     "titleNoName": "Bem-vindo",
     "body": "Entre para aceder ao seu espaço."
+  },
+  "sticky": {
+    "label": "Ações rápidas"
   }
 }

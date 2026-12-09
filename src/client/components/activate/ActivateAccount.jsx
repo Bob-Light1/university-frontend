@@ -1,12 +1,8 @@
 /**
  * @file ActivateAccount.jsx
- * @description Application component with shared deployment branding.
- */
-import Brand from '../../../components/shared/Brand';
-import { usePublicIdentity } from '../../../context/ShowcaseContext';
-/**
- * @file ActivateAccount.jsx
- * @description Public account-activation page.
+ * @description Public account-activation page, under the deployment's branding
+ * and the night "vault" shared with administrator sign-in (EntrySky): the first
+ * screen a new parent, student or teacher sees, in their own language.
  *
  *   Two modes:
  *     - link mode    : URL = /activate/:token — the token is validated on mount,
@@ -17,7 +13,6 @@ import { usePublicIdentity } from '../../../context/ShowcaseContext';
  *
  *   On success the user is redirected to /login.
  */
-
 import { useEffect, useState }            from 'react';
 import { useParams, useNavigate }         from 'react-router-dom';
 import { useFormik }                      from 'formik';
@@ -32,6 +27,10 @@ import {
   PersonOutline, VpnKeyOutlined, CheckCircleOutline,
 } from '@mui/icons-material';
 
+import Brand from '../../../components/shared/Brand';
+import EntrySky from '../entry/EntrySky';
+import { usePublicIdentity } from '../../../context/ShowcaseContext';
+import { useAppTranslation } from '../../../hooks/useAppTranslation';
 import { inspectActivationToken, activateAccount } from '../../../services/accountService';
 import { activateLinkSchema, activateCodeSchema }  from '../../../yupSchema/activateSchema';
 
@@ -40,6 +39,7 @@ export default function ActivateAccount() {
   const navigate   = useNavigate();
   const linkMode   = Boolean(token);
   const identity   = usePublicIdentity();
+  const { t }      = useAppTranslation(['auth', 'common']);
 
   const [checking, setChecking]   = useState(linkMode);
   const [tokenValid, setTokenVal] = useState(!linkMode);
@@ -79,13 +79,13 @@ export default function ActivateAccount() {
           ? { token, password: values.password }
           : { identifier: values.identifier.trim(), code: values.code.trim(), password: values.password };
         await activateAccount(payload);
-        notify('success', 'Your account has been activated. Redirecting to sign in…');
+        notify('success', t('activate.success'));
         setTimeout(() => navigate('/login'), 1600);
       } catch (err) {
         const message =
           err?.response?.data?.message ||
           err?.response?.data?.errors?.[0]?.message ||
-          'Activation failed. Please check your details and try again.';
+          t('activate.failed');
         notify('error', message);
       } finally {
         setSubmitting(false);
@@ -99,40 +99,37 @@ export default function ActivateAccount() {
   // ── Loading / invalid-token states (link mode) ──────────────────────────────
   if (checking) {
     return (
-      <CenterBox>
-        <CircularProgress />
-        <Typography sx={{ mt: 2 }} color="text.secondary">Validating your activation link…</Typography>
-      </CenterBox>
+      <EntryShell>
+        <Paper elevation={3} sx={{ ...cardSx, p: 4, textAlign: 'center' }}>
+          <CircularProgress />
+          <Typography sx={{ mt: 2 }} color="text.secondary">{t('activate.validating')}</Typography>
+        </Paper>
+      </EntryShell>
     );
   }
 
   if (linkMode && !tokenValid) {
     return (
-      <CenterBox>
-        <Paper elevation={3} sx={{ p: 4, maxWidth: 440, textAlign: 'center' }}>
-          <Typography variant="h6" gutterBottom>Link invalid or expired</Typography>
-          <Typography color="text.secondary" sx={{ mb: 3 }}>
-            This activation link is no longer valid. Ask an administrator to re-issue one,
-            or activate your account with the code they provided.
-          </Typography>
-          <Button variant="outlined" onClick={() => navigate('/activate')}>
-            Use an activation code instead
-          </Button>
+      <EntryShell>
+        <Paper elevation={3} sx={{ ...cardSx, p: 4, textAlign: 'center' }}>
+          <Typography variant="h6" component="h1" gutterBottom>{t('activate.invalidTitle')}</Typography>
+          <Typography color="text.secondary" sx={{ mb: 3 }}>{t('activate.invalidBody')}</Typography>
+          <Button variant="outlined" onClick={() => navigate('/activate')}>{t('activate.useCode')}</Button>
         </Paper>
-      </CenterBox>
+      </EntryShell>
     );
   }
 
   // ── Form ─────────────────────────────────────────────────────────────────────
   return (
-    <CenterBox>
-      <Paper elevation={3} sx={{ p: { xs: 3, sm: 4 }, width: '100%', maxWidth: 460 }}>
+    <EntryShell>
+      <Paper elevation={3} sx={{ ...cardSx, p: { xs: 3, sm: 4 } }}>
         <Stack spacing={1} alignItems="center" sx={{ mb: 2 }}>
           <Brand name={identity.name} product={identity.product} />
           <CheckCircleOutline color="primary" sx={{ fontSize: 44 }} />
-          <Typography variant="h5" fontWeight={700}>Activate your account</Typography>
+          <Typography variant="h5" component="h1" fontWeight={700} textAlign="center">{t('activate.title')}</Typography>
           <Typography color="text.secondary" textAlign="center">
-            {greeting ? `Hello ${greeting}, ` : ''}choose a password to finish setting up your account.
+            {greeting ? t('activate.greeting', { name: greeting }) : t('activate.lead')}
           </Typography>
         </Stack>
 
@@ -141,11 +138,12 @@ export default function ActivateAccount() {
             {!linkMode && (
               <>
                 <FormControl variant="outlined" error={fieldError('identifier')} fullWidth>
-                  <InputLabel htmlFor="identifier">Username, email or matricule</InputLabel>
+                  <InputLabel htmlFor="identifier">{t('activate.identifier')}</InputLabel>
                   <OutlinedInput
                     id="identifier"
                     name="identifier"
-                    label="Username, email or matricule"
+                    label={t('activate.identifier')}
+                    autoComplete="username"
                     value={formik.values.identifier}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
@@ -155,11 +153,12 @@ export default function ActivateAccount() {
                 </FormControl>
 
                 <FormControl variant="outlined" error={fieldError('code')} fullWidth>
-                  <InputLabel htmlFor="code">Activation code</InputLabel>
+                  <InputLabel htmlFor="code">{t('activate.code')}</InputLabel>
                   <OutlinedInput
                     id="code"
                     name="code"
-                    label="Activation code"
+                    label={t('activate.code')}
+                    autoComplete="one-time-code"
                     value={formik.values.code}
                     onChange={(e) => formik.setFieldValue('code', e.target.value.toUpperCase())}
                     onBlur={formik.handleBlur}
@@ -171,19 +170,21 @@ export default function ActivateAccount() {
             )}
 
             <FormControl variant="outlined" error={fieldError('password')} fullWidth>
-              <InputLabel htmlFor="password">New password</InputLabel>
+              <InputLabel htmlFor="password">{t('activate.newPassword')}</InputLabel>
               <OutlinedInput
                 id="password"
                 name="password"
                 type={showPw ? 'text' : 'password'}
-                label="New password"
+                label={t('activate.newPassword')}
+                autoComplete="new-password"
                 value={formik.values.password}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
                 startAdornment={<InputAdornment position="start"><LockOutlined /></InputAdornment>}
                 endAdornment={
                   <InputAdornment position="end">
-                    <IconButton onClick={() => setShowPw((v) => !v)} edge="end">
+                    <IconButton onClick={() => setShowPw((v) => !v)} edge="end"
+                      aria-label={showPw ? t('common:a11y.hidePassword') : t('common:a11y.showPassword')}>
                       {showPw ? <VisibilityOff /> : <Visibility />}
                     </IconButton>
                   </InputAdornment>
@@ -193,12 +194,13 @@ export default function ActivateAccount() {
             </FormControl>
 
             <FormControl variant="outlined" error={fieldError('confirmPassword')} fullWidth>
-              <InputLabel htmlFor="confirmPassword">Confirm password</InputLabel>
+              <InputLabel htmlFor="confirmPassword">{t('activate.confirmPassword')}</InputLabel>
               <OutlinedInput
                 id="confirmPassword"
                 name="confirmPassword"
                 type={showPw ? 'text' : 'password'}
-                label="Confirm password"
+                label={t('activate.confirmPassword')}
+                autoComplete="new-password"
                 value={formik.values.confirmPassword}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
@@ -213,8 +215,9 @@ export default function ActivateAccount() {
               size="large"
               disabled={formik.isSubmitting}
               startIcon={formik.isSubmitting ? <CircularProgress size={18} color="inherit" /> : null}
+              sx={{ py: 1.5, borderRadius: 2, fontWeight: 700, textTransform: 'none', fontSize: '1rem' }}
             >
-              {formik.isSubmitting ? 'Activating…' : 'Activate account'}
+              {formik.isSubmitting ? t('activate.submitting') : t('activate.submit')}
             </Button>
           </Stack>
         </form>
@@ -230,24 +233,23 @@ export default function ActivateAccount() {
           {snack.message}
         </Alert>
       </Snackbar>
-    </CenterBox>
+    </EntryShell>
   );
 }
 
-function CenterBox({ children }) {
+/** The card rising under the vault's core. */
+const cardSx = { width: '100%', borderRadius: 4, boxShadow: '0 34px 80px -34px rgba(0,0,0,0.6)' };
+
+/** The vault: night page, ambient constellation, the card in its light. */
+function EntryShell({ children }) {
   return (
-    <Box
-      sx={{
-        minHeight: '100vh',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        p: 2,
-        bgcolor: (t) => t.palette.grey[100],
-      }}
-    >
-      {children}
+    <Box className="entry-page is-vault is-activate" sx={{
+      '& *, & *::before, & *::after': {
+        '@media (prefers-reduced-motion: reduce)': { animation: 'none !important', transition: 'none !important' },
+      },
+    }}>
+      <EntrySky variant="full" />
+      <Box className="entry-body">{children}</Box>
     </Box>
   );
 }

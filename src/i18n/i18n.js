@@ -33,6 +33,16 @@ export const LANGUAGE_META = {
   ja:      { nativeName: '日本語',      flagCode: 'JP' },
 };
 
+/*
+ * Namespaces the public entry pages render with, beyond the eager ones. On those
+ * landing URLs they are requested together at startup: otherwise each layer
+ * asks for its own once it renders (common → home → auth), one network round
+ * trip after another. The pages' chunks are preloaded likewise, in
+ * routes/ClientRoutes.jsx. Measured with scripts/home-perf-qa.cjs.
+ */
+const ENTRY_NAMESPACES = Object.freeze({ '/': ['home'], '/login': ['home', 'auth'] });
+const landingNamespaces = typeof window === 'undefined' ? [] : ENTRY_NAMESPACES[window.location.pathname] ?? [];
+
 i18n
   .use(Backend)
   .use(LanguageDetector)
@@ -42,9 +52,15 @@ i18n
     fallbackLng:   DEFAULT_LANG,
     supportedLngs: SUPPORTED_LANGUAGES,
 
-    // Always-eager namespaces — loaded at startup
-    ns:        ['common', 'errors'],
+    // Always-eager namespaces — loaded at startup (plus the landing page's own)
+    ns:        ['common', 'errors', ...landingNamespaces],
     defaultNS: 'common',
+
+    // Start loading during this evaluation rather than on a later task: the
+    // requests then leave in a microtask, ahead of the page chunks that
+    // ClientRoutes preloads one task later, whatever the module order. Behind
+    // them, common.json waited 4 s on "Fast 3G" (home-perf-qa).
+    initAsync: false,
 
     backend: {
       loadPath:          '/locales/{{lng}}/{{ns}}.json',

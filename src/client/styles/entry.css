@@ -1,0 +1,68 @@
+/**
+ * @file entry.css
+ * @description Sign-in, administrator sign-in and account-activation pages: the
+ * night band (EntrySky) with the ambient constellation, the card that rises from
+ * its horizon, the role cards' entrance and the side panel's orbit emblem.
+ *
+ * The band's solid night colour is what the browser contrast checks compose
+ * against — the gradients only add light on top of it. Every entrance here is
+ * finite: these pages carry no continuous animation.
+ */
+.entry-page{display:flex;flex-direction:column;align-items:center;position:relative}
+/* The public pages' self-hosted faces (main.jsx), over MUI's own font stack. */
+.entry-page,.entry-page .MuiTypography-root,.entry-page .MuiButton-root,.entry-page .MuiInputBase-root,.entry-page .MuiInputLabel-root,.entry-page .MuiFormHelperText-root,.entry-page .MuiTab-root{font-family:"Inter Variable",Inter,"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+
+/* ── Night band ─────────────────────────────────────────────────────────────── */
+.entry-sky{position:relative;isolation:isolate;overflow:clip;align-self:stretch;background-color:#0b1b2c;background-image:radial-gradient(60% 130% at 100% 0%,#1d4a7499,transparent 70%),radial-gradient(50% 100% at 0% 100%,#6a32204d,transparent 70%);color:#f4f8fb}
+html[data-theme=dark] .entry-sky{background-color:#07121f}
+[dir=rtl] .entry-sky{background-image:radial-gradient(60% 130% at 0% 0%,#1d4a7499,transparent 70%),radial-gradient(50% 100% at 100% 100%,#6a32204d,transparent 70%)}
+/* The reading side stays dark under the constellation. */
+.entry-sky.is-band::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#0b1b2cf0 0%,#0b1b2cb3 40%,transparent 72%)}
+[dir=rtl] .entry-sky.is-band::before{background:linear-gradient(270deg,#0b1b2cf0 0%,#0b1b2cb3 40%,transparent 72%)}
+/* Planet horizon the card rises from: the page's own colour, rimmed with dawn. */
+.entry-sky.is-band::after,.entry-sky.is-backdrop::after{content:"";position:absolute;z-index:1;inset-inline:-12%;inset-block-end:-2px;block-size:clamp(28px,5vw,56px);border-radius:50% 50% 0 0/100% 100% 0 0;background:var(--entry-bg,#f4f7f7);box-shadow:0 -12px 36px -10px #ff9a6266,0 -1px 0 #ffc59e59}
+.entry-sky.is-backdrop{min-block-size:clamp(210px,32vh,300px)}
+.entry-sky.is-full{position:absolute;inset:0}
+
+.entry-sky-art .hero3d-anchor{inset-block-start:50%;inset-inline-end:max(-4vw,-60px);inline-size:min(62vw,820px);translate:0 -50%}
+/* The vault: the core rises above the form, its orbits wrap around it. */
+.entry-sky.is-full .entry-sky-art .hero3d-anchor{--w:min(110vw,1200px);inset-block-start:calc(clamp(64px,11vh,100px) - var(--w) * .36);inset-inline-end:auto;inset-inline-start:50%;inline-size:var(--w);translate:-50% 0}
+[dir=rtl] .entry-sky.is-full .entry-sky-art .hero3d-anchor{translate:50% 0}
+
+.entry-sky-copy{position:relative;z-index:2;inline-size:min(1000px,calc(100% - 32px));margin-inline:auto;padding-block:clamp(40px,6vw,76px) clamp(100px,11vw,136px)}
+/* Slide only: the title is the sign-in LCP element. Faded in from opacity 0 on the compositor, it is never
+   recorded as painted until some later repaint — up to 1.7 s on desktop in home-perf-qa. */
+.entry-sky-copy>*{animation:entry-rise .8s cubic-bezier(.16,1,.3,1) backwards}
+.entry-sky-copy>*+*{animation-delay:.08s}
+@keyframes entry-rise{from{transform:translateY(12px)}}
+
+/* ── The page's card(s), rising from the horizon ───────────────────────────── */
+.entry-body{position:relative;z-index:2;inline-size:min(1000px,calc(100% - 32px));margin-block:calc(-1 * clamp(64px,8vw,96px)) clamp(32px,6vw,64px)}
+.entry-page[data-step=form] .entry-body{inline-size:min(980px,calc(100% - 32px));margin-block-start:calc(-1 * clamp(150px,25vh,236px))}
+.entry-page.is-vault{min-block-size:100dvh;background:#07121f;overflow:clip}
+.entry-page.is-vault .entry-body{inline-size:min(1000px,calc(100% - 32px));margin-block:clamp(150px,21vh,200px) clamp(32px,6vw,64px)}
+.entry-page.is-activate .entry-body{inline-size:min(460px,calc(100% - 32px))}
+
+.entry-role{animation:entry-role-in .6s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i,0) * 45ms + .1s)}
+@keyframes entry-role-in{from{opacity:0;transform:translateY(16px) scale(.98)}}
+
+/* ── Side panel emblem: the role at the core of a small orbital system ─────── */
+.entry-orbit{position:relative;inline-size:184px;aspect-ratio:1;margin-inline:auto;color:#fff}
+.entry-orbit>svg{position:absolute;inset:0;inline-size:100%;block-size:100%;overflow:visible}
+.entry-orbit-ring{fill:none;stroke:#ffffff3d;stroke-width:1.4}
+.entry-orbit-ring.is-tilted{stroke:#ffffff5c}
+.entry-orbit-ring.is-inner{stroke:#ffffff2e}
+.entry-orbit-bodies{fill:#fff;transform-origin:0 0;animation:entry-orbit-settle 1.8s cubic-bezier(.16,1,.3,1) backwards}
+.entry-orbit-bodies .is-warm{fill:#ffc59e}
+@keyframes entry-orbit-settle{from{opacity:0;transform:rotate(-140deg)}}
+.entry-orbit-core{position:absolute;inset:29%;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff4d,#ffffff14 70%);box-shadow:inset 0 0 0 1px #ffffff40,0 10px 30px #0000002e,0 0 44px #ffffff26;animation:entry-orbit-core 1.1s cubic-bezier(.16,1,.3,1) backwards}
+.entry-orbit-core>svg{font-size:44px}
+@keyframes entry-orbit-core{from{opacity:0;transform:scale(.6)}}
+
+@media(max-width:700px){
+  .entry-sky.is-band::before{background:linear-gradient(180deg,transparent 0,transparent 36%,#0b1b2cc7 60%,#0b1b2cf0 100%)}
+  .entry-sky:not(.is-full) .entry-sky-art .hero3d-anchor,[dir=rtl] .entry-sky:not(.is-full) .entry-sky-art .hero3d-anchor{inset-block-start:clamp(-70px,-12vw,-30px);inset-inline-end:auto;inset-inline-start:50%;inline-size:min(122vw,620px);translate:-50% 0}
+  [dir=rtl] .entry-sky:not(.is-full) .entry-sky-art .hero3d-anchor{translate:50% 0}
+  .entry-sky.is-band .entry-sky-copy{padding-block-start:clamp(150px,44vw,230px)}
+}
+@media(prefers-reduced-motion:reduce){.entry-sky-copy>*,.entry-role,.entry-orbit-bodies,.entry-orbit-core{animation:none}}

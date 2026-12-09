@@ -33,9 +33,9 @@
   },
   "hero": {
     "eyebrow": "Campus digital",
-    "title": "{institution}, conectado con cada familia",
-    "titleNoName": "Su centro educativo, conectado con cada familia",
-    "body": "Los resultados en cuanto se publican, recordatorios antes de cada vencimiento, horarios, documentos y anuncios: cada estudiante y cada familia tiene un espacio seguro, en su propio idioma.",
+    "title": "{institution}, en las manos de cada familia",
+    "titleNoName": "Toda la vida escolar, en las manos de cada familia",
+    "body": "Las notas en cuanto se publican. Un recordatorio antes de cada vencimiento. Horarios, recibos y documentos oficiales: un espacio seguro para cada familia, en su propio idioma.",
     "enroll": "Inscribir a mi hijo",
     "enrollChoose": "Elegir un campus",
     "signIn": "Iniciar sesión",
@@ -43,7 +43,10 @@
     "notesLabel": "Lo esencial",
     "notePortal": "Un espacio personal para cada familia",
     "noteLanguages": "Disponible en 10 idiomas",
-    "noteSecure": "Datos visibles solo para las personas implicadas"
+    "noteSecure": "Datos visibles solo para las personas implicadas",
+    "discover": "Descubrir",
+    "motionPause": "Pausar la animación",
+    "motionPlay": "Reanudar la animación"
   },
   "figures": {
     "label": "Cifras clave",
@@ -54,8 +57,8 @@
   },
   "benefits": {
     "eyebrow": "Para las familias",
-    "title": "Siga la escolaridad de su hijo sin perseguir la información",
-    "body": "Lo importante le llega en cuanto ocurre, en su espacio y en su idioma.",
+    "title": "Se acabó perseguir la información",
+    "body": "Lo importante le llega en cuanto ocurre: en su espacio, en su idioma.",
     "results": {
       "title": "Los resultados en cuanto se publican",
       "body": "Cada nota que publica el centro aparece en el espacio del estudiante y de sus padres, con una notificación."
@@ -206,14 +209,17 @@
     }
   },
   "closing": {
-    "title": "Su espacio le espera",
+    "title": "Su espacio está listo.",
     "body": "Inicie sesión para seguir los resultados, los anuncios y la vida escolar.",
-    "enrollTitle": "¿Listo para unirse a nosotros?",
-    "enrollBody": "Las solicitudes se presentan en línea, en pocos minutos."
+    "enrollTitle": "Su próximo capítulo empieza aquí.",
+    "enrollBody": "Presente la solicitud en línea en unos minutos: el centro se encarga del resto."
   },
   "signIn": {
     "title": "Bienvenido a {institution}",
     "titleNoName": "Bienvenido",
     "body": "Inicie sesión para acceder a su espacio."
+  },
+  "sticky": {
+    "label": "Acciones rápidas"
   }
 }

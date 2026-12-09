@@ -33,9 +33,9 @@
   },
   "hero": {
     "eyebrow": "Campus numérique",
-    "title": "{institution}, connecté à chaque famille",
-    "titleNoName": "Votre établissement, connecté à chaque famille",
-    "body": "Les résultats dès leur publication, des rappels avant chaque échéance, les emplois du temps, les documents et les annonces : chaque élève et chaque famille dispose d'un espace sécurisé, dans sa langue.",
+    "title": "{institution}, dans la main de chaque famille",
+    "titleNoName": "Toute la vie scolaire, dans la main de chaque famille",
+    "body": "Les notes dès leur publication. Un rappel avant chaque échéance. Emplois du temps, reçus et documents officiels — un espace sécurisé pour chaque famille, dans sa propre langue.",
     "enroll": "Inscrire mon enfant",
     "enrollChoose": "Choisir un campus",
     "signIn": "Se connecter",
@@ -43,7 +43,10 @@
     "notesLabel": "Points clés",
     "notePortal": "Un espace personnel pour chaque famille",
     "noteLanguages": "Disponible en 10 langues",
-    "noteSecure": "Des données visibles des seules personnes concernées"
+    "noteSecure": "Des données visibles des seules personnes concernées",
+    "discover": "Découvrir",
+    "motionPause": "Mettre l'animation en pause",
+    "motionPlay": "Relancer l'animation"
   },
   "figures": {
     "label": "Chiffres clés",
@@ -54,8 +57,8 @@
   },
   "benefits": {
     "eyebrow": "Pour les familles",
-    "title": "Suivre la scolarité de votre enfant sans courir après l'information",
-    "body": "Ce qui compte vous parvient dès que cela se produit, dans votre espace et dans votre langue.",
+    "title": "Fini de courir après l'information",
+    "body": "Ce qui compte vous parvient dès que cela arrive — dans votre espace, dans votre langue.",
     "results": {
       "title": "Les résultats dès leur publication",
       "body": "Chaque note publiée par l'établissement apparaît dans l'espace de l'élève et de ses parents, avec une notification."
@@ -206,14 +209,17 @@
     }
   },
   "closing": {
-    "title": "Votre espace vous attend",
+    "title": "Votre espace est prêt.",
     "body": "Connectez-vous pour suivre les résultats, les annonces et la vie scolaire.",
-    "enrollTitle": "Prêt à nous rejoindre ?",
-    "enrollBody": "Les candidatures se font en ligne, en quelques minutes."
+    "enrollTitle": "Leur prochain chapitre commence ici.",
+    "enrollBody": "Candidatez en ligne en quelques minutes — l'établissement s'occupe de la suite."
   },
   "signIn": {
     "title": "Bienvenue à {institution}",
     "titleNoName": "Bienvenue",
     "body": "Connectez-vous pour accéder à votre espace."
+  },
+  "sticky": {
+    "label": "Actions rapides"
   }
 }
