@@ -1,8 +1,18 @@
 /**
  * @file LoginPage.jsx
- * @description Application component with shared deployment branding.
+ * @description Sign-in for the seven public spaces (`/login`: role picker, then
+ * the credential form) and for administrators (`/admin/login`), under the
+ * deployment's branding.
+ *
+ * Both variants sit under the night band shared with account activation
+ * (EntrySky), mounted once for the whole page so the ambient constellation is
+ * not rebuilt between steps. The role picker's title is set on the band; the
+ * cards and the form rise from its horizon. The administrator variant is the
+ * night "vault": the band fills the page behind the form.
  */
 import Brand from './shared/Brand';
+import EntrySky from '../client/components/entry/EntrySky';
+import RoleOrbit from '../client/components/entry/RoleOrbit';
 import { usePublicIdentity } from '../context/ShowcaseContext';
 import { roleHome } from '../config/roleHome';
 import { useEffect, useRef, useState }                   from 'react';
@@ -77,7 +87,6 @@ const USER_TYPES = [
 
 // ── Admin theme ───────────────────────────────────────────────────────────────
 
-const ADMIN_GRADIENT = 'linear-gradient(135deg, #003285 0%, #2a629a 100%)';
 const ADMIN_COLOR    = '#003285';
 
 /**
@@ -133,7 +142,6 @@ export default function LoginPage({ variant = 'public' }) {
   const roleLabel   = t(`login.roles.${userType}.label`);
   const roleTagline = t(`login.roles.${userType}.tagline`);
   const roleSub     = t(`login.roles.${userType}.sub`);
-  const activeGrad  = isAdmin ? ADMIN_GRADIENT : currentType.gradient;
   const activeColor = isAdmin ? ADMIN_COLOR    : currentType.color;
   // Same hue, but legible when it lands on the `paper` surface (form panel,
   // dialog) instead of on the brand gradient.
@@ -205,13 +213,11 @@ export default function LoginPage({ variant = 'public' }) {
     '&.Mui-focused:not(.Mui-error) .MuiOutlinedInput-notchedOutline': { borderColor: activeAccent },
   };
 
-  // ── Shared background wrapper ─────────────────────────────────────────────
+  // ── Shared page wrapper (layout and the band's colours live in entry.css) ──
 
   const bgSx = {
     minHeight: isAdmin ? '100dvh' : 'calc(100dvh - 80px)',
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
-    px: { xs: 2, sm: 3 }, py: { xs: isAdmin ? 8 : 4, sm: 6 }, position: 'relative',
-    background: isAdmin ? activeGrad : 'var(--entry-bg)',
+    ...(!isAdmin && { background: 'var(--entry-bg)' }),
     '& *, & *::before, & *::after': {
       '@media (prefers-reduced-motion: reduce)': { animation: 'none !important', transition: 'none !important' },
     },
@@ -225,58 +231,68 @@ export default function LoginPage({ variant = 'public' }) {
   // STEP 1 — Role picker (public variant only)
   // ─────────────────────────────────────────────────────────────────────────
 
-  if (!isAdmin && step === 1) {
-    return (
-      <Box className="product-login-page" sx={bgSx}>
-        <Box sx={{ width: '100%', maxWidth: 1000, textAlign: 'center' }}>
-          <Typography component="h1" variant="h3" fontWeight={700}
-            sx={{ color: 'var(--ink)', fontSize: { xs: '2rem', sm: '2.6rem' }, mb: 1 }}>
-            {t('login.title')}
-          </Typography>
-          <Typography sx={{ color: 'var(--muted)', mb: { xs: 3, sm: 4 } }}>{t('login.step1.whoAreYou')}</Typography>
-          <Box sx={{
-            display: 'grid', gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', sm: 'repeat(3, minmax(0, 1fr))', md: 'repeat(4, minmax(0, 1fr))' },
-            gap: { xs: 1.5, sm: 2 }, mb: 3,
-            '@media (max-width: 359px)': { gridTemplateColumns: '1fr' },
+  const picking = !isAdmin && step === 1;
+
+  // Title of the picker, set on the night band.
+  const skyCopy = picking && <>
+    <Typography component="h1" variant="h3" fontWeight={700}
+      sx={{ color: '#fff', fontSize: { xs: '2rem', sm: '2.75rem' }, letterSpacing: '-0.03em', mb: 1 }}>
+      {t('login.title')}
+    </Typography>
+    <Typography sx={{ color: '#c9d8e4', fontSize: { xs: '1rem', sm: '1.08rem' }, maxWidth: 520 }}>{t('login.step1.whoAreYou')}</Typography>
+  </>;
+
+  const rolePicker = picking && <>
+    <Box sx={{
+      display: 'grid', gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', sm: 'repeat(3, minmax(0, 1fr))', md: 'repeat(4, minmax(0, 1fr))' },
+      gap: { xs: 1.5, sm: 2 }, mb: 3,
+      '@media (max-width: 359px)': { gridTemplateColumns: '1fr' },
+    }}>
+      {USER_TYPES.map((type, index) => {
+        const { value, icon: Icon, color, gradient } = type;
+        const cardAccent = roleAccent(mode, color);
+        return <Box component="button" type="button" key={value} data-login-role={value}
+          className="entry-role" style={{ '--i': index }}
+          ref={element => { roleButtons.current[value] = element; }} onClick={() => selectRole(value)}
+          sx={{
+            cursor: 'pointer', font: 'inherit', textAlign: 'center', minWidth: 0,
+            bgcolor: 'background.paper', color: 'text.primary', borderRadius: 4,
+            p: { xs: 2, sm: 3 }, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1.5,
+            border: '1px solid', borderColor: 'divider', boxShadow: '0 14px 34px -24px rgba(11,27,44,0.45)',
+            transition: 'border-color .25s, box-shadow .25s, transform .3s cubic-bezier(.16,1,.3,1)',
+            '&:hover': {
+              borderColor: cardAccent, transform: 'translateY(-4px)',
+              boxShadow: `0 24px 44px -24px ${alpha(cardAccent, 0.6)}, 0 0 0 1px ${alpha(cardAccent, 0.35)}`,
+            },
+            '&:focus-visible': { outline: `3px solid ${cardAccent}`, outlineOffset: 3 },
           }}>
-            {USER_TYPES.map(type => {
-              const { value, icon: Icon, color } = type;
-              const cardAccent = roleAccent(mode, color);
-              return <Box component="button" type="button" key={value} data-login-role={value}
-                ref={element => { roleButtons.current[value] = element; }} onClick={() => selectRole(value)}
-                sx={{
-                  cursor: 'pointer', font: 'inherit', textAlign: 'center', minWidth: 0,
-                  bgcolor: 'background.paper', color: 'text.primary', borderRadius: 3,
-                  p: { xs: 2, sm: 3 }, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1.5,
-                  border: '1px solid', borderColor: 'divider', boxShadow: '0 3px 12px rgba(0,0,0,0.03)',
-                  transition: 'border-color .2s, box-shadow .2s',
-                  '&:hover': { borderColor: cardAccent, boxShadow: `0 5px 18px ${alpha(cardAccent, 0.15)}` },
-                  '&:focus-visible': { outline: `3px solid ${cardAccent}`, outlineOffset: 3 },
-                }}>
-                <Box component="span" sx={{ width: 48, height: 48, borderRadius: 2, bgcolor: alpha(cardAccent, 0.1), display: 'grid', placeItems: 'center' }}>
-                  <Icon sx={{ fontSize: 26, color: cardAccent }} />
-                </Box>
-                <Typography component="span" fontWeight={700} sx={{ overflowWrap: 'anywhere' }}>{t(`login.roles.${value}.label`)}</Typography>
-                <Typography component="span" variant="body2" color="text.secondary" sx={{ lineHeight: 1.55, fontSize: '0.82rem' }}>{t(`login.roles.${value}.description`)}</Typography>
-              </Box>;
-            })}
-            <Box component={Link} to="/" aria-label={identity.name ? t('login.step1.backToHomeAria', { brand: identity.name }) : t('login.step1.backToHome')}
-              sx={{ p: 3, borderRadius: 3, border: '1px dashed', borderColor: 'divider', color: 'var(--muted)', textDecoration: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 1.5, '&:hover': { color: 'var(--ink)', bgcolor: 'action.hover' }, '&:focus-visible': { outline: '3px solid', outlineColor: 'primary.main', outlineOffset: 3 } }}>
-              <HomeIcon /><Typography component="span" variant="body2">{t('login.step1.backToHome')}</Typography>
-            </Box>
+          <Box component="span" sx={{
+            width: 52, height: 52, borderRadius: '15px', background: gradient, display: 'grid', placeItems: 'center',
+            boxShadow: `0 12px 24px -12px ${alpha(color, 0.8)}`,
+          }}>
+            <Icon sx={{ fontSize: 26, color: '#fff' }} />
           </Box>
-          <Typography variant="body2" sx={{ color: 'var(--muted)' }}>{t('login.step1.clickRole')}</Typography>
-        </Box>
+          <Typography component="span" fontWeight={700} sx={{ overflowWrap: 'anywhere' }}>{t(`login.roles.${value}.label`)}</Typography>
+          <Typography component="span" variant="body2" color="text.secondary" sx={{ lineHeight: 1.55, fontSize: '0.82rem' }}>{t(`login.roles.${value}.description`)}</Typography>
+        </Box>;
+      })}
+      <Box component={Link} to="/" aria-label={identity.name ? t('login.step1.backToHomeAria', { brand: identity.name }) : t('login.step1.backToHome')}
+        sx={{ p: 3, borderRadius: 4, border: '1px dashed', borderColor: 'divider', color: 'var(--muted)', textDecoration: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 1.5, '&:hover': { color: 'var(--ink)', bgcolor: 'action.hover' }, '&:focus-visible': { outline: '3px solid', outlineColor: 'primary.main', outlineOffset: 3 } }}>
+        <HomeIcon /><Typography component="span" variant="body2">{t('login.step1.backToHome')}</Typography>
       </Box>
-    );
-  }
+    </Box>
+    <Typography variant="body2" sx={{ color: 'var(--muted)', textAlign: 'center' }}>{t('login.step1.clickRole')}</Typography>
+  </>;
 
   // ─────────────────────────────────────────────────────────────────────────
   // STEP 2 — Login form (both variants)
   // ─────────────────────────────────────────────────────────────────────────
 
   return (
-    <Box className={isAdmin ? undefined : "product-login-page"} sx={bgSx}>
+    <Box className={isAdmin ? 'entry-page is-vault' : 'product-login-page entry-page'} data-step={picking ? 'roles' : 'form'} sx={bgSx}>
+      <EntrySky variant={isAdmin ? 'full' : picking ? 'band' : 'backdrop'} pageSelector={isAdmin ? undefined : '.product-login-page'}>
+        {skyCopy}
+      </EntrySky>
 
       {/* Back to site — admin only */}
       {isAdmin && (
@@ -290,7 +306,8 @@ export default function LoginPage({ variant = 'public' }) {
         </Button>
       )}
 
-      <Fade key={`step2-${userType}`} in timeout={400}>
+      <Box className="entry-body">
+      {picking ? rolePicker : <Fade key={`step2-${userType}`} in timeout={400}>
         <Paper elevation={24} sx={{
           display: 'flex', width: '100%',
           maxWidth: isAdmin ? 1000 : 980,
@@ -298,31 +315,21 @@ export default function LoginPage({ variant = 'public' }) {
           minHeight: { xs: 'auto', md: 560 },
           zIndex: 2, position: 'relative',
           backgroundColor: (t) => alpha(t.palette.background.paper, 0.98),
-          boxShadow: '0 16px 48px rgba(0,0,0,0.10)', border: '1px solid', borderColor: 'divider',
+          boxShadow: '0 34px 80px -34px rgba(11,27,44,0.6)', border: '1px solid', borderColor: 'divider',
         }}>
 
           {/* ── Left branding panel (md+) ─────────────────────────────── */}
           <Box sx={{
             flex: 1, display: { xs: 'none', md: 'flex' },
             flexDirection: 'column', justifyContent: 'center', alignItems: 'center',
-            background: activeColor, color: 'white',
+            backgroundColor: activeColor, color: 'white',
+            backgroundImage: 'radial-gradient(120% 70% at 0% 0%, rgba(255,255,255,0.14), transparent 60%), radial-gradient(90% 60% at 100% 100%, rgba(11,27,44,0.35), transparent 70%)',
             p: 6, textAlign: 'center',
             position: 'relative', overflow: 'hidden',
-            transition: 'background 0.5s ease',
+            transition: 'background-color 0.5s ease',
           }}>
             <Fade in timeout={600}>
               <Box sx={{ position: 'relative', zIndex: 1 }}>
-
-                {isAdmin && (
-                  <Box sx={{
-                    width: 72, height: 72, borderRadius: '50%',
-                    bgcolor: 'rgba(255,255,255,0.15)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    mx: 'auto', mb: 3,
-                  }}>
-                    <Shield sx={{ fontSize: 40 }} />
-                  </Box>
-                )}
 
                 <Typography variant="h2" fontWeight={900} gutterBottom><Brand name={identity.name} product={identity.product} /></Typography>
 
@@ -338,22 +345,8 @@ export default function LoginPage({ variant = 'public' }) {
                   </Box>
                 </Fade>
 
-                {/* Static emblem */}
-                <Box sx={{ width: 170, height: 170, mx: 'auto', position: 'relative' }}>
-                  <Box sx={{ position: 'absolute', inset: 0,  borderRadius: '50%', border: '1.5px solid rgba(255,255,255,0.2)' }} />
-                  <Box sx={{ position: 'absolute', inset: 20, borderRadius: '50%', border: '1.5px solid rgba(255,255,255,0.3)', bgcolor: 'rgba(255,255,255,0.05)' }} />
-                  <Box sx={{
-                    position: 'absolute', inset: 44, borderRadius: '50%',
-                    bgcolor: 'rgba(255,255,255,0.18)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    boxShadow: '0 8px 32px rgba(0,0,0,0.18)',
-                    backdropFilter: 'blur(4px)',
-                  }}>
-                    {isAdmin
-                      ? <Shield sx={{ fontSize: 44, color: 'white' }} />
-                      : <School  sx={{ fontSize: 44, color: 'white' }} />}
-                  </Box>
-                </Box>
+                {/* The space at the core of its orbit (the shield for administrators) */}
+                <RoleOrbit icon={isAdmin ? Shield : RoleIcon} />
 
               </Box>
             </Fade>
@@ -552,7 +545,8 @@ export default function LoginPage({ variant = 'public' }) {
           </Box>
 
         </Paper>
-      </Fade>
+      </Fade>}
+      </Box>
 
       {/* ── Forgot password modal ─────────────────────────────────────────── */}
       <Dialog open={forgotOpen} onClose={() => setForgotOpen(false)} maxWidth="xs" fullWidth
