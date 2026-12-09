@@ -33,9 +33,9 @@
   },
   "hero": {
     "eyebrow": "Campus digitale",
-    "title": "{institution}, in contatto con ogni famiglia",
-    "titleNoName": "La vostra scuola, in contatto con ogni famiglia",
-    "body": "I voti appena pubblicati, promemoria prima di ogni scadenza, orari, documenti e avvisi: ogni studente e ogni famiglia ha uno spazio sicuro, nella propria lingua.",
+    "title": "{institution}, nelle mani di ogni famiglia",
+    "titleNoName": "Tutta la vita scolastica, nelle mani di ogni famiglia",
+    "body": "I voti appena vengono pubblicati. Un promemoria prima di ogni scadenza. Orari, ricevute e documenti ufficiali: uno spazio sicuro per ogni famiglia, nella propria lingua.",
     "enroll": "Iscrivere mio figlio",
     "enrollChoose": "Scegliere una sede",
     "signIn": "Accedi",
@@ -43,7 +43,10 @@
     "notesLabel": "In evidenza",
     "notePortal": "Uno spazio personale per ogni famiglia",
     "noteLanguages": "Disponibile in 10 lingue",
-    "noteSecure": "Dati visibili solo alle persone interessate"
+    "noteSecure": "Dati visibili solo alle persone interessate",
+    "discover": "Scopri",
+    "motionPause": "Metti in pausa l'animazione",
+    "motionPlay": "Riprendi l'animazione"
   },
   "figures": {
     "label": "Dati principali",
@@ -54,8 +57,8 @@
   },
   "benefits": {
     "eyebrow": "Per le famiglie",
-    "title": "Seguire il percorso scolastico di vostro figlio senza rincorrere le informazioni",
-    "body": "Ciò che conta vi raggiunge appena accade, nel vostro spazio e nella vostra lingua.",
+    "title": "Basta rincorrere le informazioni",
+    "body": "Ciò che conta vi raggiunge nel momento in cui accade: nel vostro spazio, nella vostra lingua.",
     "results": {
       "title": "I voti appena pubblicati",
       "body": "Ogni voto pubblicato dalla scuola compare nello spazio dello studente e dei genitori, con una notifica."
@@ -206,14 +209,17 @@
     }
   },
   "closing": {
-    "title": "Il vostro spazio vi aspetta",
+    "title": "Il vostro spazio è pronto.",
     "body": "Accedete per seguire voti, avvisi e vita scolastica.",
-    "enrollTitle": "Pronti a unirvi a noi?",
-    "enrollBody": "Le candidature si presentano online, in pochi minuti."
+    "enrollTitle": "Il prossimo capitolo inizia qui.",
+    "enrollBody": "Candidatevi online in pochi minuti: la scuola si occupa del resto."
   },
   "signIn": {
     "title": "Benvenuti a {institution}",
     "titleNoName": "Benvenuti",
     "body": "Accedete per raggiungere il vostro spazio."
+  },
+  "sticky": {
+    "label": "Azioni rapide"
   }
 }

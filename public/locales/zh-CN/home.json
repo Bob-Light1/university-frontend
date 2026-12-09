@@ -33,9 +33,9 @@
   },
   "hero": {
     "eyebrow": "数字校园",
-    "title": "{institution}，与每个家庭紧密相连",
-    "titleNoName": "您的学校，与每个家庭紧密相连",
-    "body": "成绩一经发布即可查看，每笔费用到期前都有提醒，课表、文件和公告一应俱全：每位学生和每个家庭都拥有安全的专属空间，使用自己的语言。",
+    "title": "{institution}，尽在每个家庭掌中",
+    "titleNoName": "整个校园生活，尽在每个家庭掌中",
+    "body": "成绩一经发布即刻可见。每笔缴费到期前都有提醒。课表、收据与官方文件——每个家庭都有专属的安全空间，使用自己的语言。",
     "enroll": "为孩子报名",
     "enrollChoose": "选择校区",
     "signIn": "登录",
@@ -43,7 +43,10 @@
     "notesLabel": "亮点",
     "notePortal": "每个家庭都有专属空间",
     "noteLanguages": "支持 10 种语言",
-    "noteSecure": "数据仅对相关人员可见"
+    "noteSecure": "数据仅对相关人员可见",
+    "discover": "了解更多",
+    "motionPause": "暂停动画",
+    "motionPlay": "继续播放动画"
   },
   "figures": {
     "label": "关键数据",
@@ -54,8 +57,8 @@
   },
   "benefits": {
     "eyebrow": "家庭服务",
-    "title": "轻松掌握孩子的学业，无需四处打听",
-    "body": "重要信息第一时间送达您的空间，并使用您的语言。",
+    "title": "告别四处打听",
+    "body": "重要信息第一时间送达——在您的空间里，用您的语言。",
     "results": {
       "title": "成绩一经发布即可查看",
       "body": "学校发布的每一项成绩都会出现在学生和家长的空间中，并附有通知。"
@@ -206,14 +209,17 @@
     }
   },
   "closing": {
-    "title": "您的空间正在等您",
+    "title": "您的空间已准备就绪。",
     "body": "登录即可关注成绩、公告和校园生活。",
-    "enrollTitle": "准备好加入我们了吗？",
-    "enrollBody": "在线申请，只需几分钟。"
+    "enrollTitle": "新的篇章，从这里开始。",
+    "enrollBody": "几分钟即可在线申请，后续由学校跟进。"
   },
   "signIn": {
     "title": "欢迎来到 {institution}",
     "titleNoName": "欢迎",
     "body": "登录以进入您的空间。"
+  },
+  "sticky": {
+    "label": "快捷操作"
   }
 }

@@ -33,9 +33,9 @@
   },
   "hero": {
     "eyebrow": "Digitaler Campus",
-    "title": "{institution} – mit jeder Familie verbunden",
-    "titleNoName": "Ihre Schule – mit jeder Familie verbunden",
-    "body": "Noten, sobald sie veröffentlicht sind, Erinnerungen vor jeder Fälligkeit, Stundenpläne, Dokumente und Mitteilungen: Alle Lernenden und alle Familien haben einen sicheren Bereich in ihrer eigenen Sprache.",
+    "title": "{institution} – in den Händen jeder Familie",
+    "titleNoName": "Das ganze Schulleben – in den Händen jeder Familie",
+    "body": "Noten, sobald sie veröffentlicht sind. Eine Erinnerung vor jeder Fälligkeit. Stundenpläne, Quittungen und offizielle Dokumente – ein sicherer Bereich für jede Familie, in ihrer eigenen Sprache.",
     "enroll": "Mein Kind anmelden",
     "enrollChoose": "Standort wählen",
     "signIn": "Anmelden",
@@ -43,7 +43,10 @@
     "notesLabel": "Auf einen Blick",
     "notePortal": "Ein persönlicher Bereich für jede Familie",
     "noteLanguages": "In 10 Sprachen verfügbar",
-    "noteSecure": "Daten nur für die Betroffenen sichtbar"
+    "noteSecure": "Daten nur für die Betroffenen sichtbar",
+    "discover": "Entdecken",
+    "motionPause": "Animation anhalten",
+    "motionPlay": "Animation fortsetzen"
   },
   "figures": {
     "label": "Kennzahlen",
@@ -54,8 +57,8 @@
   },
   "benefits": {
     "eyebrow": "Für Familien",
-    "title": "Die Schullaufbahn Ihres Kindes verfolgen, ohne Informationen hinterherzulaufen",
-    "body": "Was wichtig ist, erreicht Sie sofort – in Ihrem Bereich und in Ihrer Sprache.",
+    "title": "Nie wieder Informationen hinterherlaufen",
+    "body": "Was zählt, erreicht Sie in dem Moment, in dem es geschieht – in Ihrem Bereich, in Ihrer Sprache.",
     "results": {
       "title": "Noten, sobald sie veröffentlicht sind",
       "body": "Jede von der Schule veröffentlichte Note erscheint im Bereich der Lernenden und ihrer Eltern, mit einer Benachrichtigung."
@@ -206,14 +209,17 @@
     }
   },
   "closing": {
-    "title": "Ihr Bereich wartet auf Sie",
+    "title": "Ihr Bereich ist bereit.",
     "body": "Melden Sie sich an, um Noten, Mitteilungen und das Schulleben zu verfolgen.",
-    "enrollTitle": "Bereit, zu uns zu kommen?",
-    "enrollBody": "Bewerbungen erfolgen online, in wenigen Minuten."
+    "enrollTitle": "Das nächste Kapitel beginnt hier.",
+    "enrollBody": "Bewerben Sie sich in wenigen Minuten online – die Schule kümmert sich um den Rest."
   },
   "signIn": {
     "title": "Willkommen bei {institution}",
     "titleNoName": "Willkommen",
     "body": "Melden Sie sich an, um Ihren Bereich zu öffnen."
+  },
+  "sticky": {
+    "label": "Schnellaktionen"
   }
 }

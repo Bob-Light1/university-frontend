@@ -23,6 +23,7 @@ import FaqSection from './sections/FaqSection';
 import ClosingSection from './sections/ClosingSection';
 import SignInOnly from './sections/SignInOnly';
 import HomeSkeleton from './sections/HomeSkeleton';
+import StickyCta from './sections/StickyCta';
 import '../../styles/showcase.css';
 
 /** Scroll to the requested section once it exists (e.g. /#campuses from the old /allcampus). */
@@ -55,5 +56,6 @@ export default function Home() {
     {sections.trust && <TrustSection />}
     {sections.faq && <FaqSection />}
     {sections.closing && <ClosingSection data={data} />}
+    <StickyCta data={data} />
   </div>;
 }
