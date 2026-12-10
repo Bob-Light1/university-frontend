@@ -28,7 +28,7 @@ The backend must be running (default `http://localhost:5000/api`) for anything p
 |---|---|
 | `npm run dev` | Vite dev server with HMR |
 | `npm run build` | Production build — **the verification step for any change** |
-| `npm run lint` | ESLint over the whole tree (see *Known debt*) |
+| `npm run lint` | ESLint over the whole tree — blocking in CI on any error |
 | `npm run preview` | Serve the production build locally |
 | `node scripts/check-missing-keys.js` | Cross-check every locale against `en/`; exits 1 on a missing key |
 
@@ -76,14 +76,14 @@ i18n conventions — is in [`CLAUDE.md`](CLAUDE.md). Read it before adding a mod
 ## CI & deployment
 
 GitHub Actions ([`.github/workflows/frontend.yml`](.github/workflows/frontend.yml)) on push/PR to `main`:
-`npm ci` → `npm run build` → `npm audit --audit-level=high` (blocking). Deployed on Vercel with an SPA
+`npm ci` → `npm run lint` → `npm run build` → `npm audit --audit-level=high` (all blocking). Deployed on Vercel with an SPA
 rewrite to `index.html`.
 
-### Known debt
+### Lint
 
-Existing lint debt is recorded in the engineering guide; historical totals are not a current
-baseline. CI does not run lint. Lint touched files (`npx eslint <file>`) and compare any
-failures with the existing code before attributing them to the change.
+The tree has carried no ESLint error since 2026-12-05, and CI keeps it that way: any error fails
+the job. Warnings are reported but not blocking; 10 `react-hooks/exhaustive-deps` warnings remain
+(2026-12-10).
 
 ## Product home and deployment identity
 

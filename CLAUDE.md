@@ -290,19 +290,19 @@ scrolls, which silently disables every `position: sticky` inside a page.
 ```bash
 npm run dev       # Vite dev server (:5173, not pinned)
 npm run build     # THE verification step
-npm run lint      # eslint . — read the debt note first
+npm run lint      # eslint . — blocking in CI: 0 errors
 npm run preview   # serve the production build
 node scripts/check-missing-keys.js   # locale cross-check against en/, exit 1 on a missing key
 ```
 
 - **No test file and no test runner exist in this repository.** Do not invent `npm test`, do not assume Vitest/Jest.
   **`npm run build` is the verification** for any change.
-- **CI** (`.github/workflows/frontend.yml`, push/PR to `main`): `npm ci` → `npm run build` → `npm audit --audit-level=high`
-  (blocking; inspect the current run for its result).
+- **CI** (`.github/workflows/frontend.yml`, push/PR to `main`): `npm ci` → `npm run lint` → `npm run build` →
+  `npm audit --audit-level=high` (all blocking; inspect the current run for its result).
   The repo root **is** the frontend: a workflow filtering on a `frontend/` sub-path can never trigger.
-- **Existing lint debt is documented; historical counts are not a current baseline** — which is why CI runs no lint step.
-  **Lint only the files you touched** (`npx eslint <file>`) and never add a new error. A full-tree run looks like a
-  regression you just caused; it isn't.
+- **Lint is a CI gate.** The tree has carried 0 ESLint errors since 2026-12-05; any new error fails the job. Run
+  `npm run lint` before handing off. Warnings do not fail it: 10 `react-hooks/exhaustive-deps` warnings remain
+  (2026-12-10) — do not add to them.
 - Deploy: Vercel (`vercel.json`, SPA rewrite to `index.html`). Node pinned by `.nvmrc`.
 
 ---
