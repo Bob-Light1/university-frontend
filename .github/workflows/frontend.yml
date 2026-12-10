@@ -29,9 +29,13 @@ jobs:
         run: npm ci
 
       # No test step: this codebase carries no test file and no test runner.
-      # No lint step either — `npx eslint .` currently reports 91 errors, so
-      # adding it would make the build red before it has ever been green.
-      # Both are tracked as work, not hidden here.
+      # Tracked as work, not hidden here.
+
+      # The lint backlog (91 errors in 2026-08) reached zero on 2026-12-05; this
+      # step keeps it there. Errors fail the job; warnings are reported only.
+      - name: Lint
+        run: npm run lint
+
       - name: Build project
         run: npm run build
         env:

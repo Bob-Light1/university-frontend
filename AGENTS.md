@@ -23,7 +23,7 @@
 - Localization: §9 and `src/i18n/i18n.js`; use the live locale/namespace lists, English reference keys and ICU formatting. Preserve RTL and every locale.
 - Environment: §11, `src/config/env.js`, `src/config/brand.js` and `.env.example`. Keep applicant intake in the separate portal.
 - Feature delivery across repositories follows [backend CLAUDE.md](../backend/CLAUDE.md) §12, including required design, tests, audit, browser QA and registry/status updates. Read the relevant design note before changing its subsystem.
-- For application changes, run `npm run build`, lint touched code, and run `node scripts/check-missing-keys.js` for localization. No `npm test` script exists. Historical lint counts and CI results are not current evidence.
+- For application changes, run `npm run build` and `npm run lint` (blocking in CI: no error allowed), and run `node scripts/check-missing-keys.js` for localization. No `npm test` script exists. Historical lint counts and CI results are not current evidence.
 
 ## Manual QA Workbench
 
